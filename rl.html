@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>AI31201: Reinforcement Learning (Autumn 2026) – RHPI Lab, IIT Kharagpur</title>
+  <meta name="description" content="AI31201 Reinforcement Learning at IIT Kharagpur, Autumn 2026: slides, exercises and coding tutorials, topic by topic.">
+  <link rel="canonical" href="https://rhpilab.in/rl.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rhpilab.in/rl.html">
+  <meta property="og:title" content="AI31201: Reinforcement Learning, IIT Kharagpur (Autumn 2026)">
+  <meta property="og:description" content="Slides, exercises and coding tutorials, topic by topic.">
+  <meta property="og:image" content="https://rhpilab.in/assets/img/hero-carousel/banner.jpeg">
+
+  <!-- Favicons -->
+  <link href="assets/img/apple-touch-icon.png" rel="icon" type="image/png">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i|Montserrat:300,400,500,700" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/academicons-1.7.0/css/academicons.min.css">
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
+
+  <style>
+    #rl h1 { font-size: 26px; margin-top: 36px; }
+    #rl .course-meta { color: #666; margin-top: -10px; margin-bottom: 20px; }
+    #rl .course-meta span { margin-right: 18px; white-space: nowrap; }
+    #rl .course-meta i { color: #18d26e; margin-right: 4px; }
+
+    /* Schedule table: topic | slides | exercises | coding tutorial */
+    #rl .table-note { color: #666; font-size: 14px; }
+    .rl-schedule { border: 1px solid #e5e5e5; font-size: 14px; }
+    .rl-schedule thead th { background: #18d26e; color: #fff; font-family: "Montserrat", sans-serif; font-weight: 600; border: 0; padding: 12px 14px; white-space: nowrap; }
+    .rl-schedule td { padding: 12px 14px; vertical-align: top; border-color: #eee; line-height: 1.9; }
+    .rl-schedule tbody tr:nth-child(even) { background: #f9fbfa; }
+    .rl-schedule tbody tr:hover { background: #eefaf3; }
+    .rl-schedule td.topic { width: 34%; line-height: 1.4; }
+    .rl-schedule .topic-inner { display: flex; gap: 12px; }
+    .rl-schedule td.topic strong { display: block; color: #333; font-size: 15px; }
+    .rl-schedule td.topic small { display: block; color: #777; margin-top: 3px; }
+    .rl-schedule .num { flex: 0 0 28px; height: 28px; border-radius: 50%; background: #eefaf3; color: #13a456; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+    .rl-schedule a.mat { color: #13a456; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .rl-schedule a.mat:hover { text-decoration: underline; }
+    .rl-schedule .pages { color: #888; font-size: 12px; white-space: nowrap; }
+    .rl-schedule .reading { color: #666; font-style: italic; }
+    .rl-schedule .tut a.mat { white-space: normal; }
+    .rl-schedule a.colab { display: inline-block; margin-left: 6px; padding: 0 7px; font-size: 11px; line-height: 18px; font-weight: 700; border: 1px solid #f9ab00; color: #e37400; border-radius: 3px; text-decoration: none; vertical-align: 1px; }
+    .rl-schedule a.colab:hover { background: #f9ab00; color: #fff; }
+    .rl-schedule .none { color: #ccc; }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="fixed-top d-flex align-items-center">
+    <div class="container-fluid">
+
+      <div class="row justify-content-center align-items-center">
+        <div class="col-xl-11 d-flex align-items-center justify-content-between">
+          <a href="index.html" class="logo"><img src="assets/img/lab_logo.png" alt="RHPI Lab logo" class="img-fluid"></a>
+
+          <nav id="navbar" class="navbar">
+            <ul>
+              <li><a class="nav-link scrollto" href="./index.html">Home</a></li>
+              <li><a class="nav-link scrollto" href="./people.html">People</a></li>
+              <li class="dropdown"><a class="nav-link scrollto"><span>Research</span> <i class="bi bi-chevron-down"></i></a>
+                <ul>
+                  <li><a class="nav-link scrollto" href="./research_projects.html">Projects</a></li>
+                  <li><a class="nav-link scrollto" href="./publications.html">Publications</a></li>
+                </ul>
+              </li>
+              <li><a class="nav-link scrollto" href="./resources.html">Facilities</a></li>
+              <li class="dropdown"><a class="nav-link scrollto active"><span>Training</span> <i class="bi bi-chevron-down"></i></a>
+                <ul>
+                  <li><a class="nav-link scrollto" href="./rl.html">Reinforcement Learning</a></li>
+                  <li><a class="nav-link scrollto" href="./robot_autonomy.html">AI/ML for Robot autonomy</a></li>
+                  <li><a class="nav-link scrollto" href="./cps.html">AI for Cyber Physical Systems</a></li>
+                  <li><a class="nav-link scrollto" href="./la.html">Linear Algebra for AI/ML</a></li>
+                  <li><a class="nav-link scrollto" href="./sciml.html">Scientific Machine Learning</a></li>
+                  <li><a class="nav-link scrollto" href="./projects.html">Student Projects</a></li>
+                </ul>
+              </li>
+              <li><a class="nav-link scrollto" href="#footer">Contact</a></li>
+            </ul>
+            <i class="bi bi-list mobile-nav-toggle"></i>
+          </nav>
+          <!-- .navbar -->
+        </div>
+      </div>
+
+    </div>
+  </header><!-- End Header -->
+
+  <main id="main">
+
+    <!-- spacer under the fixed header, as on the other course pages -->
+    <section class="breadcrumbs">
+      <div class="container"></div>
+    </section>
+
+    <!-- ======= Course ======= -->
+    <section id="rl">
+      <div class="container" data-aos="fade-up">
+        <header class="section-header">
+          <h3>AI31201: Reinforcement Learning</h3>
+        </header>
+        <p class="course-meta">
+          <span><i class="bi bi-calendar3"></i>Autumn 2026</span>
+          <span><i class="bi bi-person-badge"></i>Instructor: <a href="./pkmishra.html">Prabhat Kumar Mishra</a></span>
+          <span><i class="bi bi-people"></i>Teaching assistants: Ranjan Sarkar, Samarth Gupta</span>
+        </p>
+
+        <!-- DRAFT objective written from the course material: please review. -->
+        <h1>Objective</h1>
+        <p>This course builds reinforcement learning (RL) from its mathematical foundations to modern deep RL.
+          Students first study convergent sequences and series and dynamic programming, the tools needed to prove
+          that RL algorithms converge. The course then develops value-based methods (policy iteration, value
+          iteration, Monte Carlo, temporal-difference learning, Q-learning and deep Q-networks) and policy-based
+          methods (REINFORCE to actor-critic). Every topic is paired with pen-and-paper exercises and a Python
+          coding tutorial, and the course ends with a project in which each team trains an agent on a MuJoCo
+          robotics benchmark.</p>
+
+        <h1>Grading</h1>
+        <ul>
+          <li>Mid-sem examination: 30%</li>
+          <li>End-sem examination: 30%</li>
+          <li>Course project: 20%</li>
+          <li>Discussion forum: 10%</li>
+          <li>Weekly quizzes: 5%</li>
+          <li>Attendance: 5%</li>
+        </ul>
+
+        <!-- TODO: pre-requisites, as on sciml.html. Add here once confirmed. -->
+
+        <h1>Schedule and materials</h1>
+        <p class="table-note">Slides and exercises open as PDF. Coding tutorials download as Jupyter notebooks, or open them directly in Google Colab.</p>
+        <div class="table-responsive">
+        <table class="table rl-schedule">
+          <thead>
+            <tr><th scope="col">Topic</th><th scope="col">Slides</th><th scope="col">Exercises</th><th scope="col">Coding tutorial</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="topic"><div class="topic-inner"><span class="num">1</span><div><strong>Introduction to reinforcement learning</strong><small>Agent and environment, Markov decision processes, discount factor, exploration and exploitation</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/RL/Slides/01_Intro_RL.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Introduction</a></td>
+              <td><span class="none">–</span></td>
+              <td><span class="tut"><a class="mat" href="assets/Academics/RL/Coding%20Tutorials/RL_T1_Introduction.ipynb" download><i class="bi bi-journal-code" aria-hidden="true"></i> T1: Python toolkit (NumPy, SymPy, CasADi, Gymnasium)</a><a class="colab" href="https://colab.research.google.com/github/RHPILab/rhpilab.github.io/blob/main/assets/Academics/RL/Coding%20Tutorials/RL_T1_Introduction.ipynb" title="Open Tutorial 1 in Google Colab" aria-label="Open Tutorial 1 in Google Colab">Colab</a></span></td>
+            </tr>
+            <tr>
+              <td class="topic"><div class="topic-inner"><span class="num">2</span><div><strong>Convergent sequences and series</strong><small>Convergence, rearranging series, Banach spaces: the tools behind convergence proofs in RL</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/RL/Slides/02_convergent_sequences_series.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Sequences and series</a></td>
+              <td><a class="mat" href="assets/Academics/RL/Exercises/2026_RL_Ex_01.pdf" title="Convergent sequence and series"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Exercise 1</a></td>
+              <td><span class="none">–</span></td>
+            </tr>
+            <tr>
+              <td class="topic"><div class="topic-inner"><span class="num">3</span><div><strong>Dynamic programming</strong><small>Principle of optimality, the DP algorithm, inventory control, LQR, Bellman equation</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/RL/Slides/03_DP.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Dynamic programming</a></td>
+              <td><a class="mat" href="assets/Academics/RL/Exercises/2026_RL_Ex_02.pdf" title="Dynamic programming"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Exercise 2</a></td>
+              <td><span class="none">–</span></td>
+            </tr>
+            <tr>
+              <td class="topic"><div class="topic-inner"><span class="num">4</span><div><strong>Policy iteration and value iteration</strong><small>Policy evaluation and improvement, value iteration, contraction mappings</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/RL/Slides/03_DP.pdf#page=38"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Bellman equation</a> <span class="pages">pp. 38–44</span><br><span class="reading"><i class="bi bi-book" aria-hidden="true"></i> Reading: Sutton &amp; Barto, Ch. 4</span></td>
+              <td><a class="mat" href="assets/Academics/RL/Exercises/2026_RL_Ex_03.pdf" title="Policy and value iteration"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Exercise 3</a><br><a class="mat" href="assets/Academics/RL/Exercises/2026_RL_Ex_06.pdf" title="Value iteration"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Exercise 6</a><br><a class="mat" href="assets/Academics/RL/Exercises/2026_RL_Ex_07.pdf" title="Policy iteration"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Exercise 7</a></td>
+              <td><span class="tut"><a class="mat" href="assets/Academics/RL/Coding%20Tutorials/RL_T3_Policy_Iteration.ipynb" download><i class="bi bi-journal-code" aria-hidden="true"></i> T3: Policy iteration on Gridworld</a><a class="colab" href="https://colab.research.google.com/github/RHPILab/rhpilab.github.io/blob/main/assets/Academics/RL/Coding%20Tutorials/RL_T3_Policy_Iteration.ipynb" title="Open Tutorial 3 in Google Colab" aria-label="Open Tutorial 3 in Google Colab">Colab</a></span><br><span class="tut"><a class="mat" href="assets/Academics/RL/Coding%20Tutorials/RL_T4_Value_Iteration.ipynb" download><i class="bi bi-journal-code" aria-hidden="true"></i> T4: Value iteration on the Gambler's problem</a><a class="colab" href="https://colab.research.google.com/github/RHPILab/rhpilab.github.io/blob/main/assets/Academics/RL/Coding%20Tutorials/RL_T4_Value_Iteration.ipynb" title="Open Tutorial 4 in Google Colab" aria-label="Open Tutorial 4 in Google Colab">Colab</a></span></td>
+            </tr>
+            <tr>
+              <td class="topic"><div class="topic-inner"><span class="num">5</span><div><strong>Revision</strong><small>Mixed problems: Bellman equations, TD update, gradient descent, shortest path by DP</small></div></div></td>
+              <td><span class="none">–</span></td>
+              <td><a class="mat" href="assets/Academics/RL/Exercises/2026_RL_Ex_04.pdf" title="Miscellaneous problems"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Exercise 4</a></td>
+              <td><span class="none">–</span></td>
+            </tr>
+            <tr>
+              <td class="topic"><div class="topic-inner"><span class="num">6</span><div><strong>Monte Carlo and temporal-difference learning</strong><small>Stochastic approximation, Monte Carlo prediction, TD(0)</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/RL/Slides/04_RL_value_based.pdf#page=13"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Value-based methods</a> <span class="pages">pp. 13–18</span></td>
+              <td><a class="mat" href="assets/Academics/RL/Exercises/2026_RL_Ex_05.pdf" title="Monte Carlo and Temporal Difference"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Exercise 5</a></td>
+              <td><span class="tut"><a class="mat" href="assets/Academics/RL/Coding%20Tutorials/RL_T5_Monte_Carlo_Blackjack.ipynb" download><i class="bi bi-journal-code" aria-hidden="true"></i> T5: Monte Carlo on Blackjack</a><a class="colab" href="https://colab.research.google.com/github/RHPILab/rhpilab.github.io/blob/main/assets/Academics/RL/Coding%20Tutorials/RL_T5_Monte_Carlo_Blackjack.ipynb" title="Open Tutorial 5 in Google Colab" aria-label="Open Tutorial 5 in Google Colab">Colab</a></span></td>
+            </tr>
+            <tr>
+              <td class="topic"><div class="topic-inner"><span class="num">7</span><div><strong>Q-learning and SARSA</strong><small>Q-tables, off-policy and on-policy control</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/RL/Slides/04_RL_value_based.pdf#page=19"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Value-based methods</a> <span class="pages">pp. 19–31</span></td>
+              <td><a class="mat" href="assets/Academics/RL/Exercises/2026_RL_Ex_11.pdf" title="Q learning, DQN and DDQN"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Exercise 11</a></td>
+              <td><span class="tut"><a class="mat" href="assets/Academics/RL/Coding%20Tutorials/RL_T2_Q-Learning.ipynb" download><i class="bi bi-journal-code" aria-hidden="true"></i> T2: Q-learning on MountainCar</a><a class="colab" href="https://colab.research.google.com/github/RHPILab/rhpilab.github.io/blob/main/assets/Academics/RL/Coding%20Tutorials/RL_T2_Q-Learning.ipynb" title="Open Tutorial 2 in Google Colab" aria-label="Open Tutorial 2 in Google Colab">Colab</a></span></td>
+            </tr>
+            <tr>
+              <td class="topic"><div class="topic-inner"><span class="num">8</span><div><strong>Deep Q-networks</strong><small>From Q-learning to deep Q-learning, neural networks, DQN, Double DQN</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/RL/Slides/04_RL_value_based.pdf#page=32"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Value-based methods</a> <span class="pages">pp. 32–46</span></td>
+              <td><a class="mat" href="assets/Academics/RL/Exercises/2026_RL_Ex_11.pdf" title="Q learning, DQN and DDQN"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Exercise 11</a></td>
+              <td><span class="tut"><a class="mat" href="assets/Academics/RL/Coding%20Tutorials/RL_T6_DQN.ipynb" download><i class="bi bi-journal-code" aria-hidden="true"></i> T6: DQN on CartPole</a><a class="colab" href="https://colab.research.google.com/github/RHPILab/rhpilab.github.io/blob/main/assets/Academics/RL/Coding%20Tutorials/RL_T6_DQN.ipynb" title="Open Tutorial 6 in Google Colab" aria-label="Open Tutorial 6 in Google Colab">Colab</a></span></td>
+            </tr>
+            <tr>
+              <td class="topic"><div class="topic-inner"><span class="num">9</span><div><strong>Policy-based methods</strong><small>Policy gradient, REINFORCE, REINFORCE with baseline, actor-critic</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/RL/Slides/05_RL_Policy_Based.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> REINFORCE to actor-critic</a></td>
+              <td><a class="mat" href="assets/Academics/RL/Exercises/2026_RL_Ex_08.pdf" title="Policy-based RL"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Exercise 8</a><br><a class="mat" href="assets/Academics/RL/Exercises/2026_RL_Ex_09.pdf" title="Policy-based RL"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Exercise 9</a></td>
+              <td><span class="none">–</span></td>
+            </tr>
+            <tr>
+              <td class="topic"><div class="topic-inner"><span class="num">10</span><div><strong>Multi-armed bandits</strong><small>k-armed bandits, balancing exploration and exploitation</small></div></div></td>
+              <td><span class="reading"><i class="bi bi-book" aria-hidden="true"></i> Reading: Sutton &amp; Barto, Ch. 2</span></td>
+              <td><a class="mat" href="assets/Academics/RL/Exercises/2026_RL_Ex_10.pdf" title="Multi-armed bandits"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Exercise 10</a></td>
+              <td><span class="none">–</span></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= References ======= -->
+    <section id="rl-references">
+      <div class="container" data-aos="fade-up">
+        <h1 style="font-size: 26px;">Books and references</h1>
+        <ol>
+          <li>R. S. Sutton and A. G. Barto, <em>Reinforcement Learning: An Introduction</em>, 2nd ed., MIT Press, 2018.</li>
+          <li>D. P. Bertsekas, <em>Dynamic Programming and Optimal Control</em>, Vol. I, Athena Scientific.</li>
+          <li>V. Mnih et al., "Playing Atari with Deep Reinforcement Learning," arXiv:1312.5602, 2013.</li>
+          <li><a href="https://gymnasium.farama.org/">Gymnasium</a> documentation, Farama Foundation.</li>
+        </ol>
+      </div>
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="row">
+
+          <div class="col-lg-3 col-md-6 footer-info">
+            <h3>RHPI Lab</h3>
+            <p>We are focused on research at the intersection of control theory and Artificial Intelligence (AI). The real world applications of AI require safety guarantee and explainability of the AI module. In addition, several modules such as sensing and perception, planning and action need to interact to complete the feedback loop. Our main focus is in planning and decision making but we also consider sensing and actuation along with the effects of communication channels whenever required.
+            </p>
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-links">
+            <h4>Useful Links</h4>
+            <ul>
+              <li><i class="bi bi-chevron-right"></i> <a href="index.html">Home</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="people.html">People</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="research_projects.html">Projects</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="publications.html">Publications</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="resources.html">Facilities</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-contact">
+            <h4>Contact Us</h4>
+            <p>
+              CET 021, Takshashila building <br>
+              IIT Kharagpur, Kharagpur, 721302<br>
+              India <br>
+              <strong>Phone:</strong> +91 3222-214-530<br>
+              <strong>Email:</strong> pkmishra@ai.iitkgp.ac.in<br>
+            </p>
+
+            <div class="social-links">
+              <a href="https://scholar.google.co.in/citations?user=rXhwtr0AAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
+              <a href="https://twitter.com/mishra_p_k" class="twitter" aria-label="X (Twitter)" title="X (Twitter)"><i class="bi bi-twitter" aria-hidden="true"></i></a>
+              <a href="https://www.linkedin.com/in/mishra-p-k" class="linkedin" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+              <a href="https://dblp.org/pid/175/9540.html" aria-label="DBLP" title="DBLP"><i class="ai ai-dblp" aria-hidden="true"></i></a>
+              <a href="https://orcid.org/0000-0002-8507-8194" aria-label="ORCID" title="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a>
+              <a href="https://www.webofscience.com/wos/author/record/I-4305-2012" aria-label="Web of Science ResearcherID" title="Web of Science ResearcherID"><i class="ai ai-researcherid" aria-hidden="true"></i></a>
+              <a href="https://www.researchgate.net/profile/Prabhat-Kumar-Mishra-3" aria-label="ResearchGate" title="ResearchGate"><i class="ai ai-researchgate" aria-hidden="true"></i></a>
+              <a href="https://www.scopus.com/authid/detail.uri?authorId=57188646050" aria-label="Scopus" title="Scopus"><i class="ai ai-scopus" aria-hidden="true"></i></a>
+              <a href="https://www.semanticscholar.org/author/Prabhat-Kumar-Mishra/16154017" aria-label="Semantic Scholar" title="Semantic Scholar"><i class="ai ai-semantic-scholar" aria-hidden="true"></i></a>
+            </div>
+
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-newsletter">
+            <h4>Schedule an appointment</h4>
+            <p>Please schedule an appointment by clicking the "book an appointment" tab. Meetings are generally in-person but if you cannot make it, a google meet link will also be generated after scheduling the appointment.</p>
+            <!-- Google Calendar Appointment Scheduling -->
+            <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
+            <script>
+              (function() {
+                var target = document.currentScript;
+                window.addEventListener('load', function() {
+                  calendar.schedulingButton.load({
+                    url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0epz8xfTzyWovOpt-muTLc2SW1WvbVujLhyW77m5AYosEyVQtdtLUROCkWUUWYCMuDOo7R1_mA?gv=true',
+                    color: '#33B679',
+                    label: 'Book an appointment',
+                    target,
+                  });
+                });
+              })();
+            </script>
+            <!-- end Google Calendar Appointment Scheduling -->
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="credits">
+        <!-- Template licence: https://bootstrapmade.com/license/ (credit link must remain) -->
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center" aria-label="Back to top"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+
+</body>
+
+</html>

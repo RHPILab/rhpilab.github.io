@@ -676,14 +676,14 @@ section {
 
 /* About Us Section
 --------------------------------*/
-#about {
+:is(#about, #about-me) {
   background: url("../img/about-bg.jpg") center top no-repeat fixed;
   background-size: cover;
   padding: 60px 0 40px 0;
   position: relative;
 }
 
-#about::before {
+:is(#about, #about-me)::before {
   content: "";
   position: absolute;
   left: 0;
@@ -694,27 +694,27 @@ section {
   z-index: 9;
 }
 
-#about .container {
+:is(#about, #about-me) .container {
   position: relative;
   z-index: 10;
 }
 
-#about .about-col {
+:is(#about, #about-me) .about-col {
   background: #fff;
   border-radius: 0 0 4px 4px;
   box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.08);
   margin-bottom: 20px;
 }
 
-#about .about-col .img {
+:is(#about, #about-me) .about-col .img {
   position: relative;
 }
 
-#about .about-col .img img {
+:is(#about, #about-me) .about-col .img img {
   border-radius: 4px 4px 0 0;
 }
 
-#about .about-col .icon {
+:is(#about, #about-me) .about-col .icon {
   width: 64px;
   height: 64px;
   text-align: center;
@@ -730,22 +730,22 @@ section {
   justify-content: center;
 }
 
-#about .about-col i {
+:is(#about, #about-me) .about-col i {
   font-size: 28px;
   line-height: 0;
   color: #fff;
   transition: 0.3s;
 }
 
-#about .about-col:hover .icon {
+:is(#about, #about-me) .about-col:hover .icon {
   background-color: #fff;
 }
 
-#about .about-col:hover i {
+:is(#about, #about-me) .about-col:hover i {
   color: #18d26e;
 }
 
-#about .about-col h2 {
+:is(#about, #about-me) .about-col h2 {
   color: #000;
   text-align: center;
   font-weight: 700;
@@ -754,15 +754,15 @@ section {
   margin: 40px 0 12px 0;
 }
 
-#about .about-col h2 a {
+:is(#about, #about-me) .about-col h2 a {
   color: #000;
 }
 
-#about .about-col h2 a:hover {
+:is(#about, #about-me) .about-col h2 a:hover {
   color: #18d26e;
 }
 
-#about .about-col p {
+:is(#about, #about-me) .about-col p {
   font-size: 14px;
   line-height: 24px;
   color: #333;
@@ -933,18 +933,18 @@ section {
 
 /* Portfolio Section
 --------------------------------*/
-#portfolio {
+:is(#portfolio, #computation) {
   padding: 60px 0;
 }
 
-#portfolio #portfolio-flters {
+:is(#portfolio, #computation) #portfolio-flters {
   padding: 0;
   margin: 5px 0 35px 0;
   list-style: none;
   text-align: center;
 }
 
-#portfolio #portfolio-flters li {
+:is(#portfolio, #computation) #portfolio-flters li {
   cursor: pointer;
   margin: 15px 15px 15px 0;
   display: inline-block;
@@ -959,32 +959,32 @@ section {
   transition: all 0.3s ease-in-out;
 }
 
-#portfolio #portfolio-flters li:hover,
-#portfolio #portfolio-flters li.filter-active {
+:is(#portfolio, #computation) #portfolio-flters li:hover,
+:is(#portfolio, #computation) #portfolio-flters li.filter-active {
   background: #18d26e;
   color: #fff;
 }
 
-#portfolio #portfolio-flters li:last-child {
+:is(#portfolio, #computation) #portfolio-flters li:last-child {
   margin-right: 0;
 }
 
-#portfolio .portfolio-wrap {
+:is(#portfolio, #computation) .portfolio-wrap {
   box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.08);
   transition: 0.3s;
 }
 
-#portfolio .portfolio-wrap:hover {
+:is(#portfolio, #computation) .portfolio-wrap:hover {
   box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.16);
 }
 
-#portfolio .portfolio-item {
+:is(#portfolio, #computation) .portfolio-item {
   position: relative;
   height: 360px;
   overflow: hidden;
 }
 
-#portfolio .portfolio-item figure {
+:is(#portfolio, #computation) .portfolio-item figure {
   background: #000;
   overflow: hidden;
   height: 240px;
@@ -993,13 +993,13 @@ section {
   margin: 0;
 }
 
-#portfolio .portfolio-item figure:hover img {
+:is(#portfolio, #computation) .portfolio-item figure:hover img {
   opacity: 0.4;
   transition: 0.3s;
 }
 
-#portfolio .portfolio-item figure .link-preview,
-#portfolio .portfolio-item figure .link-details {
+:is(#portfolio, #computation) .portfolio-item figure .link-preview,
+:is(#portfolio, #computation) .portfolio-item figure .link-details {
   position: absolute;
   display: inline-flex;
   align-items: center;
@@ -1014,44 +1014,44 @@ section {
   transition: 0.2s linear;
 }
 
-#portfolio .portfolio-item figure .link-preview i,
-#portfolio .portfolio-item figure .link-details i {
+:is(#portfolio, #computation) .portfolio-item figure .link-preview i,
+:is(#portfolio, #computation) .portfolio-item figure .link-details i {
   font-size: 22px;
   color: #333;
   line-height: 0;
 }
 
-#portfolio .portfolio-item figure .link-preview:hover,
-#portfolio .portfolio-item figure .link-details:hover {
+:is(#portfolio, #computation) .portfolio-item figure .link-preview:hover,
+:is(#portfolio, #computation) .portfolio-item figure .link-details:hover {
   background: #18d26e;
 }
 
-#portfolio .portfolio-item figure .link-preview:hover i,
-#portfolio .portfolio-item figure .link-details:hover i {
+:is(#portfolio, #computation) .portfolio-item figure .link-preview:hover i,
+:is(#portfolio, #computation) .portfolio-item figure .link-details:hover i {
   color: #fff;
 }
 
-#portfolio .portfolio-item figure .link-preview {
+:is(#portfolio, #computation) .portfolio-item figure .link-preview {
   left: calc(50% - 38px);
   top: calc(50% - 18px);
 }
 
-#portfolio .portfolio-item figure .link-details {
+:is(#portfolio, #computation) .portfolio-item figure .link-details {
   right: calc(50% - 38px);
   top: calc(50% - 18px);
 }
 
-#portfolio .portfolio-item figure:hover .link-preview {
+:is(#portfolio, #computation) .portfolio-item figure:hover .link-preview {
   opacity: 1;
   left: calc(50% - 44px);
 }
 
-#portfolio .portfolio-item figure:hover .link-details {
+:is(#portfolio, #computation) .portfolio-item figure:hover .link-details {
   opacity: 1;
   right: calc(50% - 44px);
 }
 
-#portfolio .portfolio-item .portfolio-info {
+:is(#portfolio, #computation) .portfolio-item .portfolio-info {
   background: #fff;
   text-align: center;
   padding: 30px;
@@ -1059,7 +1059,7 @@ section {
   border-radius: 0 0 3px 3px;
 }
 
-#portfolio .portfolio-item .portfolio-info h4 {
+:is(#portfolio, #computation) .portfolio-item .portfolio-info h4 {
   font-size: 18px;
   line-height: 1px;
   font-weight: 700;
@@ -1067,15 +1067,15 @@ section {
   padding-bottom: 0;
 }
 
-#portfolio .portfolio-item .portfolio-info h4 a {
+:is(#portfolio, #computation) .portfolio-item .portfolio-info h4 a {
   color: #333;
 }
 
-#portfolio .portfolio-item .portfolio-info h4 a:hover {
+:is(#portfolio, #computation) .portfolio-item .portfolio-info h4 a:hover {
   color: #18d26e;
 }
 
-#portfolio .portfolio-item .portfolio-info p {
+:is(#portfolio, #computation) .portfolio-item .portfolio-info p {
   padding: 0;
   margin: 0;
   color: #b8b8b8;
@@ -1265,19 +1265,19 @@ section {
 
 /* Team Section
 --------------------------------*/
-#team {
+:is(#team, #mentors) {
   background: #fff;
   padding: 60px 0;
 }
 
-#team .member {
+:is(#team, #mentors) .member {
   text-align: center;
   margin-bottom: 20px;
   background: #fff;
   position: relative;
 }
 
-#team .member .member-info {
+:is(#team, #mentors) .member .member-info {
   opacity: 0;
   display: flex;
   justify-content: center;
@@ -1290,50 +1290,50 @@ section {
   transition: 0.2s;
 }
 
-#team .member .member-info-content {
+:is(#team, #mentors) .member .member-info-content {
   margin-top: -50px;
   transition: margin 0.2s;
 }
 
-#team .member:hover .member-info {
+:is(#team, #mentors) .member:hover .member-info {
   background: rgba(0, 0, 0, 0.7);
   opacity: 1;
   transition: 0.4s;
 }
 
-#team .member:hover .member-info-content {
+:is(#team, #mentors) .member:hover .member-info-content {
   margin-top: 0;
   transition: margin 0.4s;
 }
 
-#team .member h4 {
+:is(#team, #mentors) .member h4 {
   font-weight: 700;
   margin-bottom: 2px;
   font-size: 18px;
   color: #fff;
 }
 
-#team .member span {
+:is(#team, #mentors) .member span {
   font-style: italic;
   display: block;
   font-size: 13px;
   color: #fff;
 }
 
-#team .member .social {
+:is(#team, #mentors) .member .social {
   margin-top: 15px;
 }
 
-#team .member .social a {
+:is(#team, #mentors) .member .social a {
   transition: none;
   color: #fff;
 }
 
-#team .member .social a:hover {
+:is(#team, #mentors) .member .social a:hover {
   color: #18d26e;
 }
 
-#team .member .social i {
+:is(#team, #mentors) .member .social i {
   font-size: 18px;
   margin: 0 2px;
 }
