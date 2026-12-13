@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>AI21203: Linear Algebra for AI (Autumn 2025) – RHPI Lab, IIT Kharagpur</title>
+  <meta name="description" content="AI21203 Linear Algebra for AI at IIT Kharagpur (B.Tech AI, Autumn 2025): lecture slides, practice problems and coding tutorials, topic by topic.">
+  <link rel="canonical" href="https://rhpilab.in/la_ug.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rhpilab.in/la_ug.html">
+  <meta property="og:title" content="AI21203: Linear Algebra for AI, IIT Kharagpur (Autumn 2025)">
+  <meta property="og:description" content="Lecture slides, practice problems and coding tutorials, topic by topic.">
+  <meta property="og:image" content="https://rhpilab.in/assets/img/hero-carousel/banner.jpeg">
+
+  <!-- Favicons -->
+  <link href="assets/img/apple-touch-icon.png" rel="icon" type="image/png">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i|Montserrat:300,400,500,700" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/academicons-1.7.0/css/academicons.min.css">
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
+
+  <style>
+    #la-ug h1 { font-size: 26px; margin-top: 36px; }
+    #la-ug .course-meta { color: #666; margin-top: -10px; margin-bottom: 20px; }
+    #la-ug .course-meta span { margin-right: 18px; white-space: nowrap; }
+    #la-ug .course-meta i { color: #18d26e; margin-right: 4px; }
+
+    /* Schedule table: topic | slides | exercises | coding tutorial */
+    #la-ug .table-note { color: #666; font-size: 14px; }
+    .rl-schedule { border: 1px solid #e5e5e5; font-size: 14px; }
+    .rl-schedule thead th { background: #18d26e; color: #fff; font-family: "Montserrat", sans-serif; font-weight: 600; border: 0; padding: 12px 14px; white-space: nowrap; }
+    .rl-schedule td { padding: 12px 14px; vertical-align: top; border-color: #eee; line-height: 1.9; }
+    .rl-schedule tbody tr:nth-child(even) { background: #f9fbfa; }
+    .rl-schedule tbody tr:hover { background: #eefaf3; }
+    .rl-schedule td.topic { width: 34%; line-height: 1.4; }
+    .rl-schedule .topic-inner { display: flex; gap: 12px; }
+    .rl-schedule td.topic strong { display: block; color: #333; font-size: 15px; }
+    .rl-schedule td.topic small { display: block; color: #777; margin-top: 3px; }
+    .rl-schedule .num { flex: 0 0 28px; height: 28px; border-radius: 50%; background: #eefaf3; color: #13a456; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+    .rl-schedule a.mat { color: #13a456; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .rl-schedule a.mat:hover { text-decoration: underline; }
+    .rl-schedule .pages { color: #888; font-size: 12px; white-space: nowrap; }
+    .rl-schedule .reading { color: #666; font-style: italic; }
+    .rl-schedule .tut a.mat { white-space: normal; }
+    .rl-schedule a.colab { display: inline-block; margin-left: 6px; padding: 0 7px; font-size: 11px; line-height: 18px; font-weight: 700; border: 1px solid #f9ab00; color: #e37400; border-radius: 3px; text-decoration: none; vertical-align: 1px; }
+    .rl-schedule a.colab:hover { background: #f9ab00; color: #fff; }
+    .rl-schedule .none { color: #ccc; }
+
+    /* Student project gallery */
+    #la-ug-projects { padding: 60px 0; }
+    #la-ug-projects .proj-intro { max-width: 900px; margin: 0 auto 20px; text-align: center; color: #555; }
+    #proj-filters { text-align: center; margin: 0 0 25px; padding: 0; list-style: none; }
+    #proj-filters li { cursor: pointer; display: inline-block; margin: 4px; padding: 7px 16px; font-size: 12px; font-weight: 600;
+      text-transform: uppercase; color: #444; background: #fff; border: 1px solid #ddd; border-radius: 50px; transition: all .2s; }
+    #proj-filters li:hover, #proj-filters li.filter-active { background: #18d26e; border-color: #18d26e; color: #fff; }
+    .proj-card { background: #fff; border-radius: 8px; overflow: hidden; height: 100%; display: flex; flex-direction: column;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, .08); transition: transform .2s, box-shadow .2s; }
+    .proj-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0, 0, 0, .12); }
+    .proj-media { background: #fff; height: 230px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #eee; padding: 8px; }
+    .proj-media img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .proj-formula { background: linear-gradient(135deg, #0f172a, #1e3a5f); color: #e2e8f0; font-family: "Times New Roman", serif; font-size: 22px; text-align: center; padding: 20px; }
+    .proj-body { padding: 16px 20px 18px; flex: 1; display: flex; flex-direction: column; }
+    .proj-body h4 { font-size: 18px; font-weight: 700; margin: 6px 0 4px; color: #222; }
+    .proj-student { font-size: 14px; color: #13a456; font-weight: 600; margin-bottom: 8px; }
+    .proj-insight { font-size: 14px; color: #555; flex: 1; }
+    .proj-example { font-size: 13px; color: #777; margin: 6px 0 0; }
+    .proj-tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; color: #13a456;
+      background: #eefaf3; border-radius: 50px; padding: 2px 10px; margin: 0 6px 4px 0; text-decoration: none; }
+    .proj-tag:hover { background: #18d26e; color: #fff; }
+    .rl-schedule tr:target { background: #fff7d6 !important; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="fixed-top d-flex align-items-center">
+    <div class="container-fluid">
+
+      <div class="row justify-content-center align-items-center">
+        <div class="col-xl-11 d-flex align-items-center justify-content-between">
+          <a href="index.html" class="logo"><img src="assets/img/lab_logo.png" alt="RHPI Lab logo" class="img-fluid"></a>
+
+          <nav id="navbar" class="navbar">
+            <ul>
+              <li><a class="nav-link scrollto" href="./index.html">Home</a></li>
+              <li><a class="nav-link scrollto" href="./people.html">People</a></li>
+              <li class="dropdown"><a class="nav-link scrollto"><span>Research</span> <i class="bi bi-chevron-down"></i></a>
+                <ul>
+                  <li><a class="nav-link scrollto" href="./research_projects.html">Projects</a></li>
+                  <li><a class="nav-link scrollto" href="./publications.html">Publications</a></li>
+                </ul>
+              </li>
+              <li><a class="nav-link scrollto" href="./resources.html">Facilities</a></li>
+              <li class="dropdown"><a class="nav-link scrollto active"><span>Training</span> <i class="bi bi-chevron-down"></i></a>
+                <ul>
+                  <li><a class="nav-link scrollto" href="./rl.html">Reinforcement Learning</a></li>
+                  <li><a class="nav-link scrollto" href="./robot_autonomy.html">AI/ML for Robot autonomy</a></li>
+                  <li><a class="nav-link scrollto" href="./cps.html">AI for Cyber Physical Systems</a></li>
+                  <li><a class="nav-link scrollto" href="./la_ug.html">Linear Algebra for AI (UG)</a></li>
+                  <li><a class="nav-link scrollto" href="./la.html">Linear Algebra for AI/ML</a></li>
+                  <li><a class="nav-link scrollto" href="./sciml.html">Scientific Machine Learning</a></li>
+                  <li><a class="nav-link scrollto" href="./projects.html">Student Projects</a></li>
+                </ul>
+              </li>
+              <li><a class="nav-link scrollto" href="#footer">Contact</a></li>
+            </ul>
+            <i class="bi bi-list mobile-nav-toggle"></i>
+          </nav>
+          <!-- .navbar -->
+        </div>
+      </div>
+
+    </div>
+  </header><!-- End Header -->
+
+  <main id="main">
+
+    <!-- spacer under the fixed header, as on the other course pages -->
+    <section class="breadcrumbs">
+      <div class="container"></div>
+    </section>
+
+    <!-- ======= Course ======= -->
+    <section id="la-ug">
+      <div class="container" data-aos="fade-up">
+        <header class="section-header">
+          <h3>AI21203: Linear Algebra for AI</h3>
+        </header>
+        <p class="course-meta">
+          <span><i class="bi bi-calendar3"></i>Autumn 2025</span>
+          <span><i class="bi bi-mortarboard"></i>B.Tech AI, 3rd semester (core)</span>
+          <span><i class="bi bi-person-badge"></i>Instructor: <a href="./pkmishra.html">Prabhat Kumar Mishra</a></span>
+          <span><i class="bi bi-people"></i>Teaching assistants: Debraj Das, Subhasini Kumari Gupta, Ram Saini, Dipayan Dewan, Ashiqur Rahaman Molla</span>
+        </p>
+
+        <h1>Objective</h1>
+        <p>Linear algebra, optimization techniques and statistical methods together form essential tools for most
+          algorithms in artificial intelligence and machine learning. This course builds a background in these
+          mathematical foundations and prepares students to connect linear algebra to AI and ML concepts, so that
+          they can make this connection when they study advanced AI/ML subjects. The tutorial sessions focus on
+          computational techniques and applications of linear algebra to machine learning tasks.</p>
+
+        <h1>Course information</h1>
+        <ul>
+          <li>Credits: 4 (L-T-P: 3-1-0)</li>
+          <li>Pre-requisite: none</li>
+          <li>Course designed by Prof. Jiaul H. Paik and Prof. Adway Mitra</li>
+          <li>Full syllabus: <a href="assets/Academics/LA_UG/AI21203_syllabus.pdf">AI21203 syllabus (PDF)</a></li>
+        </ul>
+
+        <h1>Grading</h1>
+        <ul>
+          <li>End-sem examination: 50%</li>
+          <li>Mid-sem examination: 40%</li>
+          <li>Course project: 10%</li>
+        </ul>
+
+        <h1>Schedule and materials</h1>
+        <p class="table-note">Slides and practice problems open as PDF. Coding tutorials download as Jupyter notebooks, or open them directly in Google Colab.</p>
+        <div class="table-responsive">
+        <table class="table rl-schedule">
+          <thead>
+            <tr><th scope="col">Topic</th><th scope="col">Slides</th><th scope="col">Practice problems</th><th scope="col">Coding tutorial</th></tr>
+          </thead>
+          <tbody>
+            <tr id="topic-1">
+              <td class="topic"><div class="topic-inner"><span class="num">1</span><div><strong>Introduction</strong><small>Motivation, connection to machine learning and deep learning; case studies: PageRank, image deblurring, clustering</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/LA_UG/Lectures/01_intro.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Introduction</a></td>
+              <td><span class="none">–</span></td>
+              <td><span class="none">–</span></td>
+            </tr>
+            <tr id="topic-2">
+              <td class="topic"><div class="topic-inner"><span class="num">2</span><div><strong>Linear algebra basics</strong><small>Norm and distance, linear and affine functions and their connection to neural nets, Taylor approximation, systems of linear equations, matrix multiplication, eigenvalues and eigenvectors</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/LA_UG/Lectures/02_LA_basics.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Linear algebra basics</a></td>
+              <td><a class="mat" href="assets/Academics/LA_UG/Practice_problems/Chap3_Boyd.pdf" title="Teaching assistant: Debraj Das"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Norm and distance</a><br><a class="mat" href="assets/Academics/LA_UG/Practice_problems/Chap8_Boyd.pdf" title="Teaching assistant: Subhasini Gupta"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Linear equations</a><br><a class="mat" href="assets/Academics/LA_UG/Practice_problems/Chap10_Boyd.pdf" title="Teaching assistant: Ram Saini"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Matrix multiplication</a></td>
+              <td><span class="none">–</span></td>
+            </tr>
+            <tr id="topic-3">
+              <td class="topic"><div class="topic-inner"><span class="num">3</span><div><strong>Special matrices</strong><small>Geometric transformations, selectors, incidence matrix, convolution; applications: image cropping, image blurring, time-series smoothing</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/LA_UG/Lectures/03_Special_Matrices.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Special matrices</a></td>
+              <td><span class="none">–</span></td>
+              <td><span class="none">–</span></td>
+            </tr>
+            <tr id="topic-4">
+              <td class="topic"><div class="topic-inner"><span class="num">4</span><div><strong>Matrix norms, positive semidefinite matrices and SVD</strong><small>Metric spaces and matrix norms, positive (semi)definite matrices, singular value decomposition</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/LA_UG/Lectures/04_matrix_norm.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Matrix norms</a><br><a class="mat" href="assets/Academics/LA_UG/Lectures/04_PSD.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Positive definite matrices</a><br><a class="mat" href="assets/Academics/LA_UG/Lectures/04_SVD.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Singular value decomposition</a></td>
+              <td><a class="mat" href="assets/Academics/LA_UG/Practice_problems/SVD.pdf" title="Teaching assistant: Dipayan Dewan"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> SVD</a></td>
+              <td><span class="none">–</span></td>
+            </tr>
+            <tr id="topic-5">
+              <td class="topic"><div class="topic-inner"><span class="num">5</span><div><strong>Matrix factorization</strong><small>Unconstrained, nonnegative, weighted and nonlinear matrix factorization; applications: recommender systems, link prediction, word embedding</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/LA_UG/Lectures/04_matrix_factorization.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Recommender systems</a><br><a class="mat" href="assets/Academics/LA_UG/Lectures/04_nonlinear_matrix_factorization.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Nonlinear matrix factorization</a></td>
+              <td><span class="none">–</span></td>
+              <td><span class="none">–</span></td>
+            </tr>
+            <tr id="topic-6">
+              <td class="topic"><div class="topic-inner"><span class="num">6</span><div><strong>Least squares</strong><small>Least squares solution, constrained and multi-objective least squares; applications: linear regression, ridge regression, classification</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/LA_UG/Lectures/05_LS.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Least squares</a></td>
+              <td><span class="none">–</span></td>
+              <td><span class="tut"><a class="mat" href="assets/Academics/LA_UG/Tutorial/Least_Squares_Regression_Tutorial.ipynb" download><i class="bi bi-journal-code" aria-hidden="true"></i> Least squares regression</a><a class="colab" href="https://colab.research.google.com/github/RHPILab/rhpilab.github.io/blob/main/assets/Academics/LA_UG/Tutorial/Least_Squares_Regression_Tutorial.ipynb" title="Open in Google Colab" aria-label="Open Least squares regression in Google Colab">Colab</a></span><br><span class="tut"><a class="mat" href="assets/Academics/LA_UG/Tutorial/Least_Squares_Classification_Tutorial.ipynb" download><i class="bi bi-journal-code" aria-hidden="true"></i> Least squares classification</a><a class="colab" href="https://colab.research.google.com/github/RHPILab/rhpilab.github.io/blob/main/assets/Academics/LA_UG/Tutorial/Least_Squares_Classification_Tutorial.ipynb" title="Open in Google Colab" aria-label="Open Least squares classification in Google Colab">Colab</a></span><br><span class="tut"><a class="mat" href="assets/Academics/LA_UG/Tutorial/Constrained_Least_Squares_Tutorial.ipynb" download><i class="bi bi-journal-code" aria-hidden="true"></i> Constrained least squares</a><a class="colab" href="https://colab.research.google.com/github/RHPILab/rhpilab.github.io/blob/main/assets/Academics/LA_UG/Tutorial/Constrained_Least_Squares_Tutorial.ipynb" title="Open in Google Colab" aria-label="Open Constrained least squares in Google Colab">Colab</a></span><br><span class="tut"><a class="mat" href="assets/Academics/LA_UG/Tutorial/MOLS_Assignment.ipynb" download><i class="bi bi-journal-code" aria-hidden="true"></i> Assignment: multi-objective least squares</a><a class="colab" href="https://colab.research.google.com/github/RHPILab/rhpilab.github.io/blob/main/assets/Academics/LA_UG/Tutorial/MOLS_Assignment.ipynb" title="Open in Google Colab" aria-label="Open Assignment: multi-objective least squares in Google Colab">Colab</a></span></td>
+            </tr>
+            <tr id="topic-7">
+              <td class="topic"><div class="topic-inner"><span class="num">7</span><div><strong>Low-rank matrix approximation</strong><small>SVD and truncated SVD, structured low-rank approximation; applications: dimensionality reduction, noise removal, outlier detection</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/LA_UG/Lectures/06_Matrix_approximation.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Matrix approximation</a></td>
+              <td><span class="none">–</span></td>
+              <td><span class="none">–</span></td>
+            </tr>
+            <tr id="topic-8">
+              <td class="topic"><div class="topic-inner"><span class="num">8</span><div><strong>Convex optimization</strong><small>Convex optimality conditions, gradient descent, projected and accelerated gradient methods, alternating minimization</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/LA_UG/Lectures/07_optimization.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Convex optimization</a><br><a class="mat" href="assets/Academics/LA_UG/Lectures/07_gradient_descent.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Gradient descent</a></td>
+              <td><span class="none">–</span></td>
+              <td><span class="none">–</span></td>
+            </tr>
+            <tr id="topic-9">
+              <td class="topic"><div class="topic-inner"><span class="num">9</span><div><strong>Matrix completion</strong><small>Missing data, matrix completion with the nuclear norm; applications: blind source separation, data compression</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/LA_UG/Lectures/08_matrix_completion.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Matrix completion</a></td>
+              <td><span class="none">–</span></td>
+              <td><span class="none">–</span></td>
+            </tr>
+            <tr id="topic-10">
+              <td class="topic"><div class="topic-inner"><span class="num">10</span><div><strong>Randomized linear algebra</strong><small>Random projections, norm-squared sampling, randomized matrix factorization and approximation</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/LA_UG/Lectures/09_Randomized_LA.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Randomized linear algebra</a></td>
+              <td><span class="none">–</span></td>
+              <td><span class="none">–</span></td>
+            </tr>
+            <tr id="topic-11">
+              <td class="topic"><div class="topic-inner"><span class="num">11</span><div><strong>Introduction to tensors</strong><small>Norm and rank of a tensor, matricized form, CP and Tucker decomposition</small></div></div></td>
+              <td><a class="mat" href="assets/Academics/LA_UG/Lectures/10_Tensor.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Tensors</a></td>
+              <td><span class="none">–</span></td>
+              <td><span class="none">–</span></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h1>Previous examinations</h1>
+        <ul>
+          <li><a href="assets/Academics/LA_UG/Practice_problems/2025_mid-sem_solution.pdf">Mid-semester examination, Autumn 2025, with solutions</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======= Student projects ======= -->
+    <section id="la-ug-projects" class="section-bg">
+      <div class="container" data-aos="fade-up">
+        <header class="section-header">
+          <h3>Linear Algebra Inside scikit-learn</h3>
+        </header>
+        <p class="proj-intro">Every scikit-learn tool runs on the linear algebra of this course. For their course project, each student
+          implemented one scikit-learn example and explained the linear algebra underneath it. Here are some of the most
+          interesting projects from Autumn 2025. Click a topic tag to see where it is taught in the course.</p>
+        <ul id="proj-filters"><li class="filter-active" data-filter="all" tabindex="0" role="button">All</li><li data-filter="2" tabindex="0" role="button">Linear algebra basics</li><li data-filter="3" tabindex="0" role="button">Special matrices</li><li data-filter="4" tabindex="0" role="button">Norms, PSD matrices and SVD</li><li data-filter="5" tabindex="0" role="button">Matrix factorization</li><li data-filter="6" tabindex="0" role="button">Least squares</li><li data-filter="7" tabindex="0" role="button">Low-rank approximation</li><li data-filter="8" tabindex="0" role="button">Convex optimization</li><li data-filter="9" tabindex="0" role="button">Matrix completion</li><li data-filter="10" tabindex="0" role="button">Randomized linear algebra</li></ul>
+        <div class="row gy-4" id="proj-grid">
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="2">
+            <article class="proj-card">
+              <div class="proj-media"><img src="assets/Academics/LA_UG/Projects/spectral-clustering.webp" alt="Graph Laplacian eigenvalue spectrum with three near-zero eigenvalues, next to three clusters found on two moons" loading="lazy"></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-2">Linear algebra basics</a></div>
+                <h4>Watching clusters appear in the eigenvalues</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Manas Choudhary</p>
+                <p class="proj-insight">Built an interactive dashboard for spectral clustering. Deleting about 20 points splits one of the two moons, and a third near-zero eigenvalue of the graph Laplacian appears: the number of zero eigenvalues counts the clusters. Sorting the points by their spectral embedding turns the affinity matrix block-diagonal.</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: Spectral clustering on toy datasets</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="2">
+            <article class="proj-card">
+              <div class="proj-media"><img src="assets/Academics/LA_UG/Projects/ica-image-unmixing.webp" alt="Mixed images, ground truth, and the images recovered by ICA and by PCA" loading="lazy"></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-2">Linear algebra basics</a></div>
+                <h4>Unmixing images with ICA</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Ruthvik Devarakonda</p>
+                <p class="proj-insight">Took the audio example to images: three pictures were mixed together and then separated. ICA recovered the stripes, square and gradient cleanly, while PCA left ghosted overlaps, because PCA forces orthogonal components and cannot separate images whose pixels overlap and are correlated.</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: <a href="https://scikit-learn.org/stable/auto_examples/decomposition/plot_ica_blind_source_separation.html">Blind source separation using FastICA</a></p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="2">
+            <article class="proj-card">
+              <div class="proj-media"><img src="assets/Academics/LA_UG/Projects/spectral-segmentation.webp" alt="Noisy circles, their mask and the regions found by spectral clustering" loading="lazy"></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-2">Linear algebra basics</a></div>
+                <h4>Segmenting images with graph eigenvectors</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Kamarsu Srikar Prakash</p>
+                <p class="proj-insight">Spectral segmentation needs eigenvectors of a graph with one node per pixel, far too large for real photographs. Grouping pixels into about 2,000 SLIC superpixels first shrinks the graph enough to make the eigen-decomposition practical; texture and position features then separated the regions of a photograph.</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: <a href="https://scikit-learn.org/stable/auto_examples/cluster/plot_segmentation_toy.html">Spectral clustering for image segmentation</a></p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="3 4">
+            <article class="proj-card">
+              <div class="proj-media"><img src="assets/Academics/LA_UG/Projects/icp-point-cloud-alignment.webp" alt="Two point clouds aligned by ICP after 20 iterations" loading="lazy"></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-3">Special matrices</a><a class="proj-tag" href="#topic-4">Norms, PSD matrices and SVD</a></div>
+                <h4>Mapping with a drone: aligning point clouds by SVD</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Ujjawal Prasad</p>
+                <p class="proj-insight">In Iterative Closest Point, the rotation that best aligns two point clouds comes from a single SVD of their cross-covariance, with a sign fix when the SVD returns a reflection. Run in a ROS2 node on a simulated drone, the 4×4 homogeneous transforms are chained into a map, which drifts at corners without loop closure.</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: Nearest neighbours with Iterative Closest Point (own application)</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="4">
+            <article class="proj-card">
+              <div class="proj-media"><img src="assets/Academics/LA_UG/Projects/lda-shrinkage.webp" alt="Classification accuracy against features-to-samples ratio for LDA, Ledoit-Wolf LDA and OAS LDA" loading="lazy"></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-4">Norms, PSD matrices and SVD</a></div>
+                <h4>When the covariance matrix can&#x27;t be inverted</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Parth Asati</p>
+                <p class="proj-insight">As the number of features approaches the number of samples, the sample covariance becomes rank-deficient and plain LDA&#x27;s accuracy collapses from about 0.97 to 0.74. Shrinking the covariance toward a scaled identity lifts its small eigenvalues, and the Ledoit–Wolf and OAS versions stay near 0.9.</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: <a href="https://scikit-learn.org/stable/auto_examples/classification/plot_lda.html">Normal, Ledoit-Wolf and OAS Linear Discriminant Analysis</a></p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="5 7">
+            <article class="proj-card">
+              <div class="proj-media"><img src="assets/Academics/LA_UG/Projects/svd-topics.webp" alt="Positive and negative word weights of one truncated-SVD topic" loading="lazy"></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-5">Matrix factorization</a><a class="proj-tag" href="#topic-7">Low-rank approximation</a></div>
+                <h4>Why NMF topics are easier to read</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Putha Sai Dharanidhar Ram</p>
+                <p class="proj-insight">Replacing LDA with a truncated SVD produced 5,171 negative word weights, against none for NMF, which is why SVD topics are hard to read. The signs make sense as two ends of a semantic axis. The project also builds a small search engine that ranks documents by cosine similarity in NMF topic space.</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: <a href="https://scikit-learn.org/stable/auto_examples/applications/plot_topics_extraction_with_nmf_lda.html">Topic extraction with NMF and LDA</a></p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="5 9">
+            <article class="proj-card">
+              <div class="proj-media"><img src="assets/Academics/LA_UG/Projects/masked-face-completion.webp" alt="A face, the same face with 70% of pixels hidden, and its reconstruction" loading="lazy"></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-5">Matrix factorization</a><a class="proj-tag" href="#topic-9">Matrix completion</a></div>
+                <h4>Filling in missing pixels</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Ibtesam Ahmed</p>
+                <p class="proj-insight">Hid 30%, 50% and 70% of each face&#x27;s pixels and filled them back in by repeated rank-50 PCA projection, with errors of only 0.061, 0.067 and 0.087. Also explains a puzzling tiny negative eigenvalue: with 400 images of 4,096 pixels the covariance has rank at most 399, and rounding error pushes some of its thousands of zero eigenvalues below zero.</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: <a href="https://scikit-learn.org/stable/auto_examples/decomposition/plot_faces_decomposition.html">Faces dataset decompositions</a></p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="6 4">
+            <article class="proj-card">
+              <div class="proj-media proj-formula"><span>(w<sub>1</sub>, c<sub>1</sub>) = top singular vectors of X<sup>⊤</sup>Y</span></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-6">Least squares</a><a class="proj-tag" href="#topic-4">Norms, PSD matrices and SVD</a></div>
+                <h4>Partial least squares is an SVD in disguise</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Kingshuk Patra</p>
+                <p class="proj-insight">Derived with Lagrange multipliers that the first pair of PLS directions are the leading singular vectors of XᵀY, with later components from rank-one deflation. A from-scratch NIPALS implementation matched scikit-learn on the diabetes data (test RMSE 59.10 against 59.07).</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: PLS regression, implemented from scratch</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="7">
+            <article class="proj-card">
+              <div class="proj-media"><img src="assets/Academics/LA_UG/Projects/kernel-pca-denoising.webp" alt="Noisy test digits, their PCA reconstruction and their kernel PCA reconstruction" loading="lazy"></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-7">Low-rank approximation</a></div>
+                <h4>Kernel PCA: when the numbers disagree with your eyes</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Thotamsetty Nikilesh</p>
+                <p class="proj-insight">Linear PCA always scored a lower error, yet kernel PCA produced visibly cleaner digits and faces. PCA is the error-optimal rank-k projection, while kernel PCA&#x27;s approximate pre-image step adds pixel error. The lesson: an error metric alone does not decide denoising quality.</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: <a href="https://scikit-learn.org/stable/auto_examples/applications/plot_digits_denoising.html">Image denoising using kernel PCA</a></p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="7">
+            <article class="proj-card">
+              <div class="proj-media"><img src="assets/Academics/LA_UG/Projects/robust-pca-traffic.webp" alt="Highway video frames split into a low-rank background and a sparse foreground of moving cars" loading="lazy"></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-7">Low-rank approximation</a></div>
+                <h4>Separating traffic from the road</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Yashit Verma</p>
+                <p class="proj-insight">Stacking video frames as columns makes the static background a low-rank matrix, so a truncated SVD separates it from the moving cars. On corrupted faces, robust PCA (low rank plus sparse) cut the error by 75%, against 59% for the best ordinary PCA, which starts fitting the noise as components are added.</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: Robust PCA (own application)</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="7 4">
+            <article class="proj-card">
+              <div class="proj-media"><img src="assets/Academics/LA_UG/Projects/eigenfaces.webp" alt="Mean face and the top eigenfaces of the Olivetti dataset" loading="lazy"></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-7">Low-rank approximation</a><a class="proj-tag" href="#topic-4">Norms, PSD matrices and SVD</a></div>
+                <h4>Eigenfaces and the Eckart–Young theorem</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Banala Sai Chandan</p>
+                <p class="proj-insight">Checked the Eckart–Young theorem numerically: the rank-51 reconstruction error equalled the root of the sum of the discarded squared singular values (62.6223 against 62.6224). Only 66 of 4,096 components keep 90% of the variance, and a nearest-neighbour recogniser in eigenface space reached 94% accuracy with 50 components.</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: <a href="https://scikit-learn.org/stable/auto_examples/applications/plot_face_recognition.html">Faces recognition using eigenfaces</a></p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="7 5">
+            <article class="proj-card">
+              <div class="proj-media"><img src="assets/Academics/LA_UG/Projects/svd-vs-nmf-compression.webp" alt="Original raccoon photo next to its rank-50 SVD reconstruction" loading="lazy"></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-7">Low-rank approximation</a><a class="proj-tag" href="#topic-5">Matrix factorization</a></div>
+                <h4>Compressing a photo: SVD against NMF</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Pareddi Sai Dinesh Reddy</p>
+                <p class="proj-insight">Replaced the example&#x27;s k-means colour quantisation with low-rank compression. A rank-50 SVD stores about 11% of the numbers and looks almost lossless, and NMF&#x27;s error stayed above SVD&#x27;s at every rank, as Eckart–Young predicts.</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: <a href="https://scikit-learn.org/stable/auto_examples/cluster/plot_face_compress.html">Vector quantization example</a></p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="7">
+            <article class="proj-card">
+              <div class="proj-media"><img src="assets/Academics/LA_UG/Projects/rank-k-image.webp" alt="A photograph reconstructed with rank 5, 20, 50 and 100" loading="lazy"></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-7">Low-rank approximation</a></div>
+                <h4>A photo as a sum of rank-1 layers</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Chunarkar Sujeeth Kumar</p>
+                <p class="proj-insight">Writing the image as σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ + … shows the first layer carrying the broad sky-versus-ground lighting, with later layers adding architectural detail. At rank 100, about 23% of the data, the image looks nearly identical to the original.</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: SVD compression of a scikit-learn sample image</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="7">
+            <article class="proj-card">
+              <div class="proj-media"><img src="assets/Academics/LA_UG/Projects/latent-semantic-analysis.webp" alt="Scatter plot of 1,771 news posts in two latent concepts, coloured by newsgroup" loading="lazy"></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-7">Low-rank approximation</a></div>
+                <h4>Reading the news with a rank-2 SVD</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Avinash Sappati</p>
+                <p class="proj-insight">A rank-2 truncated SVD of a 2,000-word TF-IDF matrix gives an unsupervised map of 1,771 news posts: one direction captures general context, the other separates space posts (space, nasa) from car posts, without using any labels.</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: Latent semantic analysis with TruncatedSVD</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="8">
+            <article class="proj-card">
+              <div class="proj-media"><img src="assets/Academics/LA_UG/Projects/svm-margin.webp" alt="Decision boundary and margins for five regularisation strengths" loading="lazy"></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-8">Convex optimization</a></div>
+                <h4>Why the SVM has exactly one best answer</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Kotikala Yashwant</p>
+                <p class="proj-insight">Proved step by step that the regularised hinge-loss objective is convex, so it has a single global minimum. Sweeping the regularisation strength from 0.0001 to 10 shrinks ‖w‖ and widens the margin 2/‖w‖, moving from hard-margin to soft-margin behaviour.</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: <a href="https://scikit-learn.org/stable/auto_examples/linear_model/plot_sgd_separating_hyperplane.html">SGD: maximum margin separating hyperplane</a></p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="9 5">
+            <article class="proj-card">
+              <div class="proj-media"><img src="assets/Academics/LA_UG/Projects/movielens-completion.webp" alt="Test RMSE against rank for SVD-based completion" loading="lazy"></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-9">Matrix completion</a><a class="proj-tag" href="#topic-5">Matrix factorization</a></div>
+                <h4>Predicting movie ratings from a 94%-empty matrix</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Vonteddu Rahul Sai Indeevar</p>
+                <p class="proj-insight">On MovieLens, where 93.7% of the ratings are missing, completion methods were tested on 20,000 held-out ratings. Truncated SVD did best at rank 10–20 (RMSE 1.039), regularised alternating least squares reached 0.961, and weakly regularised ALS overfit badly (train 0.49, test 1.92).</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: Low-rank matrix completion on MovieLens</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6 proj-item" data-topics="10 7">
+            <article class="proj-card">
+              <div class="proj-media"><img src="assets/Academics/LA_UG/Projects/randomized-svd-mnist.webp" alt="A digit, its noisy version and reconstructions from the leading singular vectors" loading="lazy"></div>
+              <div class="proj-body">
+                <div class="proj-tags"><a class="proj-tag" href="#topic-10">Randomized linear algebra</a><a class="proj-tag" href="#topic-7">Low-rank approximation</a></div>
+                <h4>Randomized SVD on handwritten digits</h4>
+                <p class="proj-student"><i class="bi bi-person" aria-hidden="true"></i> Bokka Navadeep Pavan</p>
+                <p class="proj-insight">A from-scratch randomized SVD (random sketch, two power iterations, QR) came within about 0.7% of the exact truncated-SVD error at rank 100. The top singular vectors look like pen strokes, and projecting a noisy digit onto them removes the noise.</p>
+                <p class="proj-example"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Built on: Randomized SVD, implemented from scratch</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= References ======= -->
+    <section id="la-ug-references">
+      <div class="container" data-aos="fade-up">
+        <h1 style="font-size: 26px;">Books</h1>
+        <ol>
+          <li>S. Boyd and L. Vandenberghe, <a href="https://web.stanford.edu/~boyd/vmls/"><em>Introduction to Applied Linear Algebra: Vectors, Matrices and Least Squares</em></a>, Cambridge University Press, 2018.</li>
+          <li>G. Strang, <em>Linear Algebra and Learning from Data</em>, Wellesley-Cambridge Press, 2019.</li>
+          <li>T. Hastie, R. Tibshirani and M. Wainwright, <em>Statistical Learning with Sparsity: The Lasso and Generalizations</em>, CRC Press, 2015.</li>
+        </ol>
+      </div>
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="row">
+
+          <div class="col-lg-3 col-md-6 footer-info">
+            <h3>RHPI Lab</h3>
+            <p>We are focused on research at the intersection of control theory and Artificial Intelligence (AI). The real world applications of AI require safety guarantee and explainability of the AI module. In addition, several modules such as sensing and perception, planning and action need to interact to complete the feedback loop. Our main focus is in planning and decision making but we also consider sensing and actuation along with the effects of communication channels whenever required.
+            </p>
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-links">
+            <h4>Useful Links</h4>
+            <ul>
+              <li><i class="bi bi-chevron-right"></i> <a href="index.html">Home</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="people.html">People</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="research_projects.html">Projects</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="publications.html">Publications</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="resources.html">Facilities</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-contact">
+            <h4>Contact Us</h4>
+            <p>
+              CET 021, Takshashila building <br>
+              IIT Kharagpur, Kharagpur, 721302<br>
+              India <br>
+              <strong>Phone:</strong> +91 3222-214-530<br>
+              <strong>Email:</strong> pkmishra@ai.iitkgp.ac.in<br>
+            </p>
+
+            <div class="social-links">
+              <a href="https://scholar.google.co.in/citations?user=rXhwtr0AAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
+              <a href="https://twitter.com/mishra_p_k" class="twitter" aria-label="X (Twitter)" title="X (Twitter)"><i class="bi bi-twitter" aria-hidden="true"></i></a>
+              <a href="https://www.linkedin.com/in/mishra-p-k" class="linkedin" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+              <a href="https://dblp.org/pid/175/9540.html" aria-label="DBLP" title="DBLP"><i class="ai ai-dblp" aria-hidden="true"></i></a>
+              <a href="https://orcid.org/0000-0002-8507-8194" aria-label="ORCID" title="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a>
+              <a href="https://www.webofscience.com/wos/author/record/I-4305-2012" aria-label="Web of Science ResearcherID" title="Web of Science ResearcherID"><i class="ai ai-researcherid" aria-hidden="true"></i></a>
+              <a href="https://www.researchgate.net/profile/Prabhat-Kumar-Mishra-3" aria-label="ResearchGate" title="ResearchGate"><i class="ai ai-researchgate" aria-hidden="true"></i></a>
+              <a href="https://www.scopus.com/authid/detail.uri?authorId=57188646050" aria-label="Scopus" title="Scopus"><i class="ai ai-scopus" aria-hidden="true"></i></a>
+              <a href="https://www.semanticscholar.org/author/Prabhat-Kumar-Mishra/16154017" aria-label="Semantic Scholar" title="Semantic Scholar"><i class="ai ai-semantic-scholar" aria-hidden="true"></i></a>
+            </div>
+
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-newsletter">
+            <h4>Schedule an appointment</h4>
+            <p>Please schedule an appointment by clicking the "book an appointment" tab. Meetings are generally in-person but if you cannot make it, a google meet link will also be generated after scheduling the appointment.</p>
+            <!-- Google Calendar Appointment Scheduling -->
+            <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
+            <script>
+              (function() {
+                var target = document.currentScript;
+                window.addEventListener('load', function() {
+                  calendar.schedulingButton.load({
+                    url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0epz8xfTzyWovOpt-muTLc2SW1WvbVujLhyW77m5AYosEyVQtdtLUROCkWUUWYCMuDOo7R1_mA?gv=true',
+                    color: '#33B679',
+                    label: 'Book an appointment',
+                    target,
+                  });
+                });
+              })();
+            </script>
+            <!-- end Google Calendar Appointment Scheduling -->
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="credits">
+        <!-- Template licence: https://bootstrapmade.com/license/ (credit link must remain) -->
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center" aria-label="Back to top"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+
+  <!-- Project gallery filter -->
+  <script>
+    (function () {
+      var filters = document.getElementById('proj-filters');
+      if (!filters) return;
+      var items = document.querySelectorAll('#proj-grid .proj-item');
+      function apply(li) {
+        var k = li.getAttribute('data-filter');
+        Array.prototype.forEach.call(filters.children, function (x) { x.classList.remove('filter-active'); });
+        li.classList.add('filter-active');
+        Array.prototype.forEach.call(items, function (it) {
+          var t = it.getAttribute('data-topics').split(' ');
+          it.style.display = (k === 'all' || t.indexOf(k) !== -1) ? '' : 'none';
+        });
+        if (window.AOS) AOS.refresh();
+      }
+      Array.prototype.forEach.call(filters.children, function (li) {
+        li.addEventListener('click', function () { apply(li); });
+        li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apply(li); } });
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
