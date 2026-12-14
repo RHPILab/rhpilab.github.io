@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Stochastic MPC and its links to modern AI – RHPI Lab, IIT Kharagpur</title>
+  <meta name="description" content="Stochastic model predictive control over unreliable networks explained for students: disturbance-feedback policies, action chunks vs policy chunks, an interactive demo, a Colab tutorial and the papers.">
+  <link rel="canonical" href="https://rhpilab.in/stochastic_mpc.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rhpilab.in/stochastic_mpc.html">
+  <meta property="og:title" content="Stochastic MPC: plan a policy, not just a sequence of actions">
+  <meta property="og:description" content="Disturbance-feedback policies, policy chunks vs action chunks, an interactive demo, a Colab tutorial and the papers.">
+  
+  <!-- Favicons -->
+  <link href="assets/img/apple-touch-icon.png" rel="icon" type="image/png">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i|Montserrat:300,400,500,700" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/academicons-1.7.0/css/academicons.min.css">
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
+
+  <style>
+    .smpc section { padding: 50px 0; }
+    .smpc h2 { font-size: 28px; font-weight: 700; margin-bottom: 8px; color: #111; }
+    .smpc .kicker { color: #13a456; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; font-size: 13px; margin-bottom: 4px; }
+    .smpc .lead-in { font-size: 17px; color: #444; max-width: 860px; }
+    .smpc p, .smpc li { color: #444; }
+    .smpc h4, .smpc h5 { color: #1d2733; }
+    #smpc-hero { background: linear-gradient(135deg, #0c2340 0%, #13406b 60%, #0f5f4a 100%); color: #fff; padding: 60px 0 50px; }
+    #smpc-hero h1 { color: #fff; font-size: 40px; font-weight: 700; line-height: 1.2; }
+    #smpc-hero h1 span { color: #5ef0a0; }
+    #smpc-hero p { color: #dbe6f2; font-size: 18px; }
+    #smpc-hero .btn-dm { display: inline-block; margin: 6px 8px 6px 0; padding: 9px 22px; border-radius: 50px; font-weight: 600; font-size: 15px; text-decoration: none; }
+    #smpc-hero .btn-dm.primary { background: #18d26e; color: #fff; }
+    #smpc-hero .btn-dm.ghost { border: 2px solid #9fd8ff; color: #fff; }
+    #smpc-hero .btn-dm:hover { opacity: .9; }
+    #smpc-hero figure { background: #fff; border-radius: 10px; padding: 10px; margin: 0; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    #smpc-hero figcaption { color: #555; font-size: 13px; padding: 6px 4px 0; }
+    .eq-box { background: #f6f9fc; border-left: 4px solid #18d26e; padding: 14px 18px; border-radius: 4px; margin: 16px 0; overflow-x: auto; }
+    .known { color: #1f6fd1; font-weight: 700; } .unknown { color: #d63c3c; font-weight: 700; }
+    .cmp-card { background: #fff; border-radius: 10px; padding: 22px; height: 100%; box-shadow: 0 2px 15px rgba(0,0,0,.07); border-top: 5px solid #ccc; }
+    .cmp-card h4 { font-size: 19px; font-weight: 700; }
+    .cmp-card.mpc { border-top-color: #d63c3c; } .cmp-card.dl { border-top-color: #e08a00; } .cmp-card.dm { border-top-color: #18d26e; }
+    .cmp-card ul { padding-left: 18px; margin-bottom: 0; } .cmp-card li { margin-bottom: 6px; }
+    .step { display: flex; gap: 18px; margin-bottom: 26px; }
+    .step-num { flex: 0 0 46px; height: 46px; border-radius: 50%; background: #18d26e; color: #fff; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+    .step h4 { font-size: 20px; font-weight: 700; margin: 8px 0 6px; }
+    .step .why { font-size: 14px; color: #13a456; font-weight: 600; }
+    .step details { margin-top: 6px; } .step summary { cursor: pointer; color: #1f6fd1; font-weight: 600; font-size: 14px; }
+    #smpc-demo-app { background: #fff; border-radius: 12px; box-shadow: 0 2px 20px rgba(0,0,0,.08); padding: 20px; }
+    #smpc-track { width: 100%; height: 150px; display: block; }
+    .smpc-plot { width: 100%; height: 200px; display: block; }
+    .smpc-ctrl label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 2px; }
+    .smpc-ctrl input[type=range] { width: 100%; accent-color: #18d26e; }
+    .smpc-ctrl .val { font-weight: 700; color: #13a456; }
+    .smpc-legend span { display: inline-block; margin-right: 14px; font-size: 13px; }
+    .smpc-legend i { display: inline-block; width: 18px; height: 4px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
+    .smpc-metric { font-size: 14px; padding: 8px 12px; border-radius: 6px; margin-bottom: 6px; }
+    .smpc-metric.deep { background: #eaf2fc; } .smpc-metric.tube { background: #fcecec; }
+    .smpc-warn { font-size: 14px; background: #fff7d6; border-radius: 6px; padding: 8px 12px; margin-top: 8px; }
+    .smpc-warn.bad { background: #fde2e2; color: #8a1f1f; }
+    #smpc-run { background: #18d26e; color: #fff; border: 0; border-radius: 50px; padding: 7px 20px; font-weight: 600; }
+    .guar { background: #fff; border-radius: 10px; padding: 20px; height: 100%; box-shadow: 0 2px 15px rgba(0,0,0,.07); }
+    .guar i { font-size: 28px; color: #18d26e; } .guar h5 { font-weight: 700; margin-top: 8px; }
+    .road { border-collapse: separate; border-spacing: 0; width: 100%; }
+    .road th { background: #13406b; color: #fff; padding: 10px 12px; font-size: 14px; }
+    .road td { padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top; font-size: 15px; }
+    .road tr:nth-child(even) td { background: #f8fafb; }
+    .road .lvl { font-size: 11px; font-weight: 700; text-transform: uppercase; border-radius: 50px; padding: 2px 9px; white-space: nowrap; }
+    .lvl.core { background: #e3f7ec; color: #13a456; } .lvl.deep { background: #e6eefb; color: #1f6fd1; }
+    .nb-map { columns: 2; column-gap: 30px; padding-left: 20px; } .nb-map li { break-inside: avoid; margin-bottom: 4px; }
+    .paper { background: #fff; border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 2px 12px rgba(0,0,0,.06); display: flex; gap: 16px; }
+    .paper .ord { flex: 0 0 34px; height: 34px; border-radius: 50%; background: #13406b; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .paper h5 { font-size: 17px; font-weight: 700; margin-bottom: 2px; } .paper .venue { color: #777; font-size: 14px; }
+    .paper .read-for { font-size: 15px; margin: 6px 0 4px; }
+    .paper a.pl { font-size: 13px; font-weight: 600; margin-right: 12px; }
+    .dir { background: #fff; border-radius: 10px; padding: 18px; height: 100%; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    .dir h5 { font-size: 17px; font-weight: 700; }
+    .cmp-card.a { border-top-color: #e08a00; } .cmp-card.b { border-top-color: #d63c3c; } .cmp-card.c { border-top-color: #1f6fd1; }
+    .ai-card { background: #fff; border-radius: 10px; padding: 22px; height: 100%; box-shadow: 0 2px 15px rgba(0,0,0,.07); border-left: 5px solid #18d26e; }
+    .ai-card h4 { font-size: 19px; font-weight: 700; } .ai-card h4 i { color: #13a456; margin-right: 4px; }
+    .ai-card .refs { font-size: 13px; color: #666; margin-bottom: 0; }
+    .road.dict td:first-child { font-weight: 600; color: #13406b; }
+    #smpc-demo-app canvas { width: 100%; display: block; }
+    #smpc-timeline { height: 108px; margin-top: 4px; } #smpc-phase { height: 340px; } #smpc-bars { height: 190px; }
+    .smpc-sub { font-size: 15px; font-weight: 700; margin: 8px 0 4px; }
+    .smpc-legend span { display: inline-block; margin-right: 14px; font-size: 13px; }
+    .smpc-legend i { display: inline-block; width: 14px; height: 10px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
+    #smpc-k button { border: 2px solid #18d26e; background: #fff; color: #13a456; font-weight: 700; border-radius: 50px; padding: 4px 16px; margin-right: 6px; }
+    #smpc-k button.on { background: #18d26e; color: #fff; }
+    #smpc-replay { background: #18d26e; color: #fff; border: 0; border-radius: 50px; padding: 7px 20px; font-weight: 600; }
+    .smpc-insight { font-size: 14px; background: #f6f9fc; border-left: 4px solid #1f6fd1; padding: 10px 14px; border-radius: 4px; margin-top: 10px; }
+    @media (max-width: 767px) { #smpc-hero h1 { font-size: 30px; } .nb-map { columns: 1; } }
+  </style>
+  <!-- MathJax for equations -->
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'global' } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="fixed-top d-flex align-items-center">
+    <div class="container-fluid">
+
+      <div class="row justify-content-center align-items-center">
+        <div class="col-xl-11 d-flex align-items-center justify-content-between">
+          <a href="index.html" class="logo"><img src="assets/img/lab_logo.png" alt="RHPI Lab logo" class="img-fluid"></a>
+
+          <nav id="navbar" class="navbar">
+            <ul>
+              <li><a class="nav-link scrollto" href="./index.html">Home</a></li>
+              <li><a class="nav-link scrollto" href="./people.html">People</a></li>
+              <li class="dropdown"><a class="nav-link scrollto active"><span>Research</span> <i class="bi bi-chevron-down"></i></a>
+                <ul>
+                  <li><a class="nav-link scrollto" href="./research_projects.html">Projects</a></li>
+                  <li><a class="nav-link scrollto" href="./publications.html">Publications</a></li>
+                  <li><a class="nav-link scrollto" href="./deep_mpc.html">Deep MPC</a></li>
+                  <li><a class="nav-link scrollto" href="./stochastic_mpc.html">Stochastic MPC</a></li>
+                </ul>
+              </li>
+              <li><a class="nav-link scrollto" href="./resources.html">Facilities</a></li>
+              <li class="dropdown"><a class="nav-link scrollto"><span>Training</span> <i class="bi bi-chevron-down"></i></a>
+                <ul>
+                  <li><a class="nav-link scrollto" href="./rl.html">Reinforcement Learning</a></li>
+                  <li><a class="nav-link scrollto" href="./robot_autonomy.html">AI/ML for Robot autonomy</a></li>
+                  <li><a class="nav-link scrollto" href="./cps.html">AI for Cyber Physical Systems</a></li>
+                  <li><a class="nav-link scrollto" href="./la_ug.html">Linear Algebra for AI (UG)</a></li>
+                  <li><a class="nav-link scrollto" href="./la.html">Linear Algebra for AI/ML</a></li>
+                  <li><a class="nav-link scrollto" href="./sciml.html">Scientific Machine Learning</a></li>
+                  <li><a class="nav-link scrollto" href="./projects.html">Student Projects</a></li>
+                </ul>
+              </li>
+              <li><a class="nav-link scrollto" href="#footer">Contact</a></li>
+            </ul>
+            <i class="bi bi-list mobile-nav-toggle"></i>
+          </nav>
+          <!-- .navbar -->
+        </div>
+      </div>
+
+    </div>
+  </header><!-- End Header -->
+
+  <main id="main" class="smpc">
+
+    <!-- spacer under the fixed header, as on the other pages -->
+    <section class="breadcrumbs" style="padding:0">
+      <div class="container"></div>
+    </section>
+
+    <!-- ======= Hero ======= -->
+    <section id="smpc-hero">
+      <div class="container">
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-6">
+            <p class="kicker" style="color:#5ef0a0">Research · For students</p>
+            <h1>Stochastic MPC: plan a <span>policy</span>, not just a sequence of actions</h1>
+            <p>A robot is controlled over an unreliable wireless link. The noise is unbounded, the motors are bounded, and packets get lost. Our stochastic model predictive controller plans a short <b>policy</b> that reacts to the noise, keeps every control within its limit, and provably keeps the state bounded on average. The same ideas now appear in reinforcement learning (RL) and robot learning, as <b>disturbance-feedback controllers</b> and <b>action chunks</b>.</p>
+            <a class="btn-dm primary" href="#smpc-demo">Try the demo</a>
+            <a class="btn-dm ghost" href="https://colab.research.google.com/github/RHPILab/rhpilab.github.io/blob/main/assets/Research/Stochastic%20MPC/Stochastic_MPC_tutorial.ipynb">Open the Colab tutorial</a>
+            <a class="btn-dm ghost" href="#smpc-ai">Links to modern AI</a>
+          </div>
+          <div class="col-lg-6">
+            <figure>
+              <svg viewBox="0 0 560 300" role="img" aria-labelledby="smpc-fig-t" style="width:100%;height:auto;display:block;font-family:'Open Sans',sans-serif">
+                <title id="smpc-fig-t">Control loop: a stochastic MPC sends a policy chunk over a lossy link to an actuator with a buffer; the plant is driven by unbounded noise and the state is measured back</title>
+                <defs><marker id="smpc-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#13406b"/></marker></defs>
+                <rect x="14" y="30" width="170" height="78" rx="10" fill="#eaf2fc" stroke="#1f6fd1" stroke-width="2"/>
+                <text x="99" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#13406b">Stochastic MPC</text>
+                <text x="99" y="84" text-anchor="middle" font-size="12" fill="#333">solves a convex QP</text>
+                <text x="99" y="99" text-anchor="middle" font-size="12" fill="#333">every κ steps</text>
+                <rect x="376" y="30" width="170" height="78" rx="10" fill="#e3f7ec" stroke="#13a456" stroke-width="2"/>
+                <text x="461" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#0f5f4a">Actuator + buffer</text>
+                <text x="461" y="84" text-anchor="middle" font-size="12" fill="#333">applies the policy,</text>
+                <text x="461" y="99" text-anchor="middle" font-size="12" fill="#333">|u| ≤ U<tspan font-size="9" dy="3">max</tspan><tspan dy="-3"> always</tspan></text>
+                <line x1="186" y1="69" x2="372" y2="69" stroke="#13406b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#smpc-ah)"/>
+                <text x="280" y="47" text-anchor="middle" font-size="12" fill="#13406b" font-weight="600">policy chunk (η, Θ)</text>
+                <circle cx="280" cy="69" r="12" fill="#fff" stroke="#e05252" stroke-width="2"/>
+                <path d="M273,62 L287,76 M287,62 L273,76" stroke="#e05252" stroke-width="2.5"/>
+                <text x="280" y="98" text-anchor="middle" font-size="12" fill="#e05252">lost with prob. 1 − p</text>
+                <rect x="376" y="190" width="170" height="78" rx="10" fill="#fff7e6" stroke="#e08a00" stroke-width="2"/>
+                <text x="461" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#8a5300">Robot / plant</text>
+                <text x="461" y="246" text-anchor="middle" font-size="13" fill="#333">x⁺ = Ax + Bu + w</text>
+                <line x1="461" y1="110" x2="461" y2="186" stroke="#13406b" stroke-width="2" marker-end="url(#smpc-ah)"/>
+                <text x="470" y="152" font-size="12" fill="#13406b">u</text>
+                <line x1="300" y1="229" x2="372" y2="229" stroke="#e08a00" stroke-width="2" marker-end="url(#smpc-ah)"/>
+                <text x="230" y="225" font-size="12" fill="#8a5300">noise w</text>
+                <text x="230" y="241" font-size="12" fill="#8a5300">(unbounded)</text>
+                <polyline points="376,252 99,252 99,112" fill="none" stroke="#13406b" stroke-width="2" marker-end="url(#smpc-ah)"/>
+                <text x="110" y="180" font-size="12" fill="#13406b">state x and</text>
+                <text x="110" y="196" font-size="12" fill="#13406b">acknowledgements</text>
+              </svg>
+              <figcaption>The setting of our papers. The controller sends a <i>policy chunk</i> (offsets plus bounded feedback gains) over a lossy link; the actuator buffers it and keeps acting sensibly when packets are lost.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= The problem ======= -->
+    <section id="smpc-problem">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">The problem</p>
+        <h2>Three things that break ordinary MPC</h2>
+        <div class="eq-box">\( x_{t+1} = A x_t + B u^a_t + w_t, \qquad \|u^a_t\|_\infty \le U_{\max}, \qquad u^a_t = \) what the actuator applies after packet \(\nu_t \sim \text{Bernoulli}(p)\) arrives or is lost.</div>
+        <div class="row gy-4 mt-1">
+          <div class="col-md-4"><div class="cmp-card a"><h4>Unbounded noise</h4><p>Gaussian noise can be arbitrarily large. There is no bounded set the state is guaranteed to stay in, so the usual terminal-set arguments of robust MPC do not apply.</p></div></div>
+          <div class="col-md-4"><div class="cmp-card b"><h4>Bounded controls</h4><p>Motors saturate. With bounded controls, an unstable system cannot be kept bounded under unbounded noise, so we treat Lyapunov-stable systems (for example, oscillators and integrators), the largest class known to be stabilizable this way.</p></div></div>
+          <div class="col-md-4"><div class="cmp-card c"><h4>Lost packets</h4><p>Wireless links drop packets at random. A plan computed by the controller may never reach the actuator, and a controller that ignores this can do worse than one that never plans at all.</p></div></div>
+        </div>
+        <p class="mt-4 lead-in">On top of this, the best feedback controller over a horizon is hard to compute: optimizing over state-feedback gains with saturation is <b>non-convex</b>. The fix, explained next, turns everything into a convex quadratic program (QP).</p>
+      </div>
+    </section>
+
+    <!-- ======= How it works ======= -->
+    <section id="smpc-how" class="section-bg">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">How it works</p>
+        <h2>Stochastic MPC in five steps</h2>
+        <p class="lead-in mb-4">The method of our IEEE TAC 2018 paper (paper 1 below) and the papers that followed it. Open the boxes for the math.</p>
+
+        <div class="step"><div class="step-num">1</div><div>
+          <h4>Plan a policy that reacts to the noise</h4>
+          <p>Instead of planning numbers \(u_t, \dots, u_{t+N-1}\), plan rules: each future control may react to the noise measured before it is applied. The controller can recover the past noise exactly from data, \(w_t = x_{t+1} - A x_t - B u^a_t\), because the actuator acknowledges what it applied.</p>
+          <p class="why">Why: the control is affine in the unknowns \((\eta, \Theta)\), so expected quadratic costs stay convex. Optimizing over state-feedback gains directly is non-convex.</p>
+          <details><summary>Show the policy</summary>
+            <div class="eq-box">\( u_{t+\ell} = \eta_{t+\ell} + \displaystyle\sum_{i=0}^{\ell-1} \theta_{\ell,t+i}\, \varphi(w_{t+i}), \qquad \ell = 0, \dots, N-1 \)</div>
+            <p>\(\eta\) are offsets and \(\Theta\) are feedback gains on the past noise. \(\Theta\) is block lower triangular, so the policy is causal. With \(\varphi\) the identity, this class is equivalent to affine state feedback (Goulart, Kerrigan and Maciejowski, 2006).</p>
+          </details>
+        </div></div>
+
+        <div class="step"><div class="step-num">2</div><div>
+          <h4>Squash the noise before feeding it back</h4>
+          <p>The measured noise goes through a bounded function \(\varphi(z) = \frac{1-e^{-z}}{1+e^{-z}} = \tanh(z/2)\) first. The feedback is then bounded even though the noise is not, so the control limit can be met <b>for every noise realization</b>, not just on average.</p>
+          <details><summary>Show the hard constraint</summary>
+            <div class="eq-box">Since \(|\varphi| \le 1\): \(\ |u_i| \le |\eta_i| + \|\Theta_{(i)}\|_1\). Imposing \(\ |\eta_i| + \|\Theta_{(i)}\|_1 \le U_{\max}\ \) for each row \(i\) is linear in \((\eta, \Theta)\).</div>
+          </details>
+        </div></div>
+
+        <div class="step"><div class="step-num">3</div><div>
+          <h4>Write packet losses as random matrices and take expectations</h4>
+          <p>Whether each planned control reaches the actuator is a 0/1 random variable. The applied controls become \(u^a = G\eta + S\Theta e\), with random diagonal 0/1 matrices \(G, S\) and \(e\) the squashed noise. The expected cost over noise <i>and</i> losses is then a convex quadratic in \((\eta, \Theta)\).</p>
+          <p class="why">Why: the moments of the squashed noise are computed once, offline, by Monte Carlo, and the channel moments by listing the \(2^\kappa\) loss patterns. Online, only a QP is solved.</p>
+          <details><summary>Show the expected cost</summary>
+            <div class="eq-box">\( J = 2x_t^\top \bar A^\top \bar Q \bar B \mu_G \eta + \eta^\top \Sigma_G \eta + \mathrm{tr}(\Theta^\top \Sigma_S \Theta \Sigma_e) + 2\,\mathrm{tr}(\Theta^\top \mu_S^\top \bar B^\top \bar Q \bar D \Sigma_{we}) + \text{const}\)</div>
+            <p>\(\mu_G = E[G]\), \(\Sigma_G = E[G^\top(\bar B^\top \bar Q \bar B + \bar R) G]\) (similarly for \(S\)), \(\Sigma_e = E[ee^\top]\), \(\Sigma_{we} = E[we^\top]\). \(\bar A, \bar B, \bar D, \bar Q, \bar R\) are the usual stacked prediction and weight matrices.</p>
+          </details>
+        </div></div>
+
+        <div class="step"><div class="step-num">4</div><div>
+          <h4>Add drift constraints for stability</h4>
+          <p>Far from the origin, the planned offsets must push the state back by a fixed amount \(\zeta\) every \(\kappa\) steps (\(\kappa\) is the reachability index). These are a few linear constraints on \(\eta\). They are always feasible, and they guarantee that the state stays bounded in mean square <b>for any \(U_{\max} &gt; 0\) and any success probability \(p &gt; 0\)</b>.</p>
+          <details><summary>Show the drift constraint</summary>
+            <div class="eq-box">\( \big((A^\kappa)^\top R_\kappa\, \eta_{t:\kappa}\big)_j \le -\zeta \ \text{ if } x^{(j)}_t \ge r + \epsilon, \qquad \ge \zeta \ \text{ if } x^{(j)}_t \le -r - \epsilon, \qquad R_\kappa = [A^{\kappa-1}B \ \cdots \ B] \)</div>
+            <p>This is the form for an orthogonal \(A\) (a rotation), as in the examples here; in general it is applied to the orthogonal part of the real Jordan form of \(A\). \(\zeta\) must stay below an explicit bound that depends on \(U_{\max}\) and \(R_\kappa\). A Foster–Lyapunov drift argument then gives mean-square boundedness.</p>
+          </details>
+        </div></div>
+
+        <div class="step"><div class="step-num">5</div><div>
+          <h4>Choose what to send over the link</h4>
+          <p>The plan is recomputed every \(\kappa\) steps. Three transmission protocols trade bandwidth for performance. The best one re-sends the offsets until a packet gets through, <b>buffers</b> them at the actuator, and applies them when later packets are lost; the feedback part travels with each live packet. Acknowledgements tell the controller what was applied, so the expected cost in step 3 matches what really happens.</p>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ======= Modern AI ======= -->
+    <section id="smpc-ai">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">Connections to modern AI</p>
+        <h2>The same ideas, in RL and robot learning</h2>
+        <p class="lead-in">Several ideas used in these papers since 2016 now appear, independently, in learning-based control. If you know one side, this table helps you read the other.</p>
+        <div class="row gy-4 mt-1">
+          <div class="col-lg-6"><div class="ai-card"><h4><i class="bi bi-diagram-3" aria-hidden="true"></i> Disturbance-feedback policies</h4>
+            <p>Online control and learning theory parametrize controllers as <b>disturbance-action controllers</b>, \(u_t = -Kx_t + \sum_{i} M^{[i]} w_{t-i}\) (Agarwal et al., ICML 2019). The reason is the same as in step 1: the cost becomes convex in the parameters, so online convex optimization applies and gives regret bounds.</p>
+            <p><b>What SMPC adds:</b> hard control bounds under unbounded noise (by squashing the noise), random packet losses, and a stability guarantee for bounded controls.</p>
+            <p class="refs"><a href="https://proceedings.mlr.press/v97/agarwal19c.html">Agarwal et al., ICML 2019</a> · <a href="https://arxiv.org/abs/2211.09619">Hazan &amp; Singh, Introduction to Online Control</a></p></div></div>
+          <div class="col-lg-6"><div class="ai-card"><h4><i class="bi bi-collection-play" aria-hidden="true"></i> Action chunks vs policy chunks</h4>
+            <p>Robot-learning policies such as ACT and Diffusion Policy output an <b>action chunk</b>, several future actions executed without re-planning at every step. SMPC over a lossy link does the same for a different reason: send several steps at once and buffer them at the robot. But SMPC sends a <b>policy chunk</b>: buffered offsets plus small, bounded corrections from the noise measured during the chunk. The demo below compares the two.</p>
+            <p class="refs">Our <a href="https://doi.org/10.1016/j.automatica.2020.109012">Automatica 2020 paper</a> is cited by <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/eafa5259d9eabb1b501592475dbc82dd-Abstract-Conference.html">Decoupled Q-Chunking (Li, Park, Levine, ICLR 2026)</a> as related theory on control with intermittent observations. · <a href="https://arxiv.org/abs/2304.13705">ACT</a> · <a href="https://arxiv.org/abs/2303.04137">Diffusion Policy</a></p></div></div>
+        </div>
+        <div class="table-responsive mt-4">
+          <table class="road dict">
+            <thead><tr><th>In our stochastic MPC papers</th><th>In RL / robot learning</th><th>The link</th></tr></thead>
+            <tbody>
+              <tr><td>Saturated disturbance feedback \(\eta + \Theta\varphi(w)\)</td><td>Disturbance-action controller; policies on learned features</td><td>Policy affine in parameters → convex learning problem, no bad local optima.</td></tr>
+              <tr><td>Bounded \(\varphi = \tanh(z/2)\) on the measured noise</td><td>tanh-squashed actions, as in <a href="https://arxiv.org/abs/1801.01290">Soft Actor-Critic</a></td><td>Squashing makes bounds hold for every sample; SMPC squashes the inputs of the policy, so the bound stays a linear constraint.</td></tr>
+              <tr><td>Expected cost computed exactly from moments</td><td>Expected return estimated from sampled rollouts</td><td>Same objective; the <a href="#smpc-tutorial">tutorial</a> learns \(\Theta\) by SGD on rollouts and recovers the QP's answer.</td></tr>
+              <tr><td>Drift constraints (Foster–Lyapunov)</td><td>Lyapunov-based safe RL (<a href="https://arxiv.org/abs/1805.07708">Chow et al., NeurIPS 2018</a>)</td><td>A Lyapunov decrease condition as a constraint on the policy; here it is linear and always feasible.</td></tr>
+              <tr><td>Buffered offsets, transmission protocols</td><td>Action chunking, open-loop execution between replans</td><td>What to execute when fresh decisions do not arrive.</td></tr>
+              <tr><td>Kalman filter under intermittent observations</td><td>Belief state in a POMDP</td><td>Act on a distribution over the state when observations are missing or noisy.</td></tr>
+              <tr><td>\(\ell_1\) penalty for sparse control</td><td>\(\ell_1\) regularization, sparse policies</td><td>Fewer nonzero controls means fewer packets and less energy.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Demo ======= -->
+    <section id="smpc-demo" class="section-bg">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">Interactive demo</p>
+        <h2>Action chunk or policy chunk?</h2>
+        <p class="lead-in">A rotating two-state system is pushed by Gaussian noise, and its control is limited to \(|u| \le 1\). Every \(\kappa\) steps the controller plans again and sends the plan over a link that delivers each packet with probability \(p\). Three strategies see exactly the same noise and the same packet losses:</p>
+        <ul class="lead-in" style="font-size:15px">
+          <li><b style="color:#7a7a7a">One action per packet:</b> the open-loop plan, one action at a time; nothing is applied when a packet is lost.</li>
+          <li><b style="color:#d63c3c">Open-loop action chunk:</b> the plan is buffered at the robot once a packet gets through.</li>
+          <li><b style="color:#1f6fd1">Policy chunk (stochastic MPC):</b> buffered offsets plus bounded corrections from the measured noise, with drift constraints.</li>
+        </ul>
+        <div id="smpc-demo-app" class="mt-3">
+          <div class="row g-3 align-items-end smpc-ctrl">
+            <div class="col-md-5">
+              <label for="smpc-p">Packet success probability \(p\): <span class="val" id="smpc-p-v">0.7</span></label>
+              <input type="range" id="smpc-p" min="0" max="4" step="1" value="2" aria-describedby="smpc-p-hint">
+              <div id="smpc-p-hint" style="font-size:12px;color:#777">0.3 · 0.5 · 0.7 · 0.9 · 1.0</div>
+            </div>
+            <div class="col-md-4">
+              <label id="smpc-k-l">Chunk length \(\kappa\) (steps between replans)</label>
+              <div id="smpc-k" role="group" aria-labelledby="smpc-k-l"><button type="button" data-k="2">2</button><button type="button" data-k="4" class="on">4</button><button type="button" data-k="6">6</button></div>
+            </div>
+            <div class="col-md-3 text-md-end"><button id="smpc-replay" type="button"><i class="bi bi-play-fill" aria-hidden="true"></i> Replay</button></div>
+          </div>
+          <div class="smpc-legend mt-3"><span><i style="background:#18d26e"></i>packet arrived</span><span><i style="background:#e05252"></i>packet lost</span><span><i style="background:#555"></i>live action applied</span><span><i style="background:#555;opacity:.35"></i>from buffer</span><span><i style="background:#ddd"></i>nothing applied</span></div>
+          <canvas id="smpc-timeline" aria-label="Timeline of packet arrivals and of what each strategy applied" role="img"></canvas>
+          <div class="row g-3 mt-1">
+            <div class="col-lg-6">
+              <h5 class="smpc-sub">One sample path in the state plane</h5>
+              <canvas id="smpc-phase" aria-label="State trajectories of the three strategies, starting at (6, 0)" role="img"></canvas>
+            </div>
+            <div class="col-lg-6">
+              <h5 class="smpc-sub">Average cost per step over 40 sample paths</h5>
+              <canvas id="smpc-bars" aria-label="Average cost of each strategy" role="img"></canvas>
+              <p id="smpc-insight" class="smpc-insight"></p>
+            </div>
+          </div>
+        </div>
+        <p class="mt-3" style="font-size:14px;color:#666"><b>Things to try:</b> (1) Set \(p = 0.3\). Sending one action per packet does badly; buffering a chunk helps a lot. (2) Set \(\kappa = 6\). Now the policy chunk beats the open-loop chunk at every \(p\): inside a long chunk, reacting to the noise pays off. (3) Set \(\kappa = 2\) and \(p = 0.3\). Here the open-loop chunk is slightly better, because the corrections travel only with live packets and rarely arrive. (4) Set \(p = 1\). Buffering no longer matters; only the feedback does.<br>
+        <b>How the demo was made:</b> the runs were computed in Python with exactly the code of the Colab tutorial (CVXPY), 40 sample paths per setting, and are played back here. The cost bars show the mean with ± one standard error. Lower is better.</p>
+      </div>
+    </section>
+
+    <!-- ======= Guarantees ======= -->
+    <section id="smpc-guarantees">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">What is proven</p>
+        <h2>Guarantees, not just good averages</h2>
+        <div class="row gy-4 mt-1">
+          <div class="col-md-6 col-lg-3"><div class="guar"><i class="bi bi-shield-check" aria-hidden="true"></i><h5>Hard control bounds</h5><p>\(|u_t| \le U_{\max}\) for every noise realization and every pattern of packet losses.</p></div></div>
+          <div class="col-md-6 col-lg-3"><div class="guar"><i class="bi bi-graph-down" aria-hidden="true"></i><h5>Mean-square boundedness</h5><p>\(\sup_t E\|x_t\|^2 &lt; \infty\) for any \(U_{\max} &gt; 0\) and any \(p &gt; 0\), for Lyapunov-stable \(A\).</p></div></div>
+          <div class="col-md-6 col-lg-3"><div class="guar"><i class="bi bi-check2-circle" aria-hidden="true"></i><h5>Always feasible</h5><p>The drift constraints can always be met, so the optimization never runs out of options.</p></div></div>
+          <div class="col-md-6 col-lg-3"><div class="guar"><i class="bi bi-lightning-charge" aria-hidden="true"></i><h5>Tractable</h5><p>One convex QP every \(\kappa\) steps; all expectations are precomputed offline.</p></div></div>
+        </div>
+        <p class="mt-4 lead-in">Later papers extend these guarantees to output feedback with a Kalman filter, to sparse controls, to intermittent observations as well as unreliable actions, and to reference tracking.</p>
+      </div>
+    </section>
+
+    <!-- ======= Prerequisites ======= -->
+    <section id="smpc-prereq" class="section-bg">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">Before you start</p>
+        <h2>What to learn first</h2>
+        <div class="table-responsive mt-3">
+          <table class="road">
+            <thead><tr><th>Topic</th><th>Level</th><th>What you need it for</th><th>Where to learn it</th></tr></thead>
+            <tbody>
+              <tr><td>Probability: expectation, covariance, independence, Bernoulli variables</td><td><span class="lvl core">Core</span></td><td>Expected cost over noise and losses (step 3)</td><td>Any first course in probability</td></tr>
+              <tr><td>Linear algebra: Kronecker products, trace, positive-definite matrices, SVD</td><td><span class="lvl core">Core</span></td><td>Stacked predictions, the QP, the bound on \(\zeta\)</td><td><a href="./la_ug.html">AI21203 Linear Algebra for AI</a></td></tr>
+              <tr><td>Linear systems: state space, reachability, Lyapunov stability</td><td><span class="lvl core">Core</span></td><td>The class of systems and the drift constraints</td><td>Any linear systems course</td></tr>
+              <tr><td>Convex optimization: QPs, \(\ell_1\) norms, CVXPY</td><td><span class="lvl core">Core</span></td><td>Solving the MPC problem</td><td>Boyd and Vandenberghe, <i>Convex Optimization</i></td></tr>
+              <tr><td>Model predictive control</td><td><span class="lvl core">Core</span></td><td>Receding horizon, prediction matrices</td><td>Rawlings, Mayne and Diehl, <i>Model Predictive Control</i></td></tr>
+              <tr><td>Markov chains and Foster–Lyapunov drift conditions</td><td><span class="lvl deep">Deeper</span></td><td>The stability proofs</td><td>Meyn and Tweedie, <i>Markov Chains and Stochastic Stability</i></td></tr>
+              <tr><td>Kalman filtering</td><td><span class="lvl deep">Deeper</span></td><td>Output feedback and intermittent observations</td><td>Any estimation course</td></tr>
+              <tr><td>Reinforcement learning and online learning</td><td><span class="lvl deep">Deeper</span></td><td>The connections above and the open problems below</td><td><a href="./rl.html">Our RL course</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Tutorial ======= -->
+    <section id="smpc-tutorial">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">Hands-on</p>
+        <h2>Colab tutorial: stochastic MPC in Python</h2>
+        <div class="row gy-4">
+          <div class="col-lg-7">
+            <p>The notebook implements the controller of our IEEE TAC 2018 paper in about 150 lines of Python with CVXPY. It runs in your browser in about a minute, with nothing to install on your computer. It reproduces the numerical example of the paper, compares action chunks with policy chunks on the demo system above, and then takes the RL view: it learns the feedback gains <b>from sampled rollouts with stochastic gradient descent</b> and shows that, because the problem is convex, learning from samples finds the same policy as the QP.</p>
+            <p><a class="btn-dm" style="background:#18d26e;color:#fff;border-radius:50px;padding:9px 22px;font-weight:600;text-decoration:none;display:inline-block" href="https://colab.research.google.com/github/RHPILab/rhpilab.github.io/blob/main/assets/Research/Stochastic%20MPC/Stochastic_MPC_tutorial.ipynb"><i class="bi bi-play-circle" aria-hidden="true"></i> Open in Colab</a> &nbsp; <a href="assets/Research/Stochastic%20MPC/Stochastic_MPC_tutorial.ipynb" download>Download the notebook (.ipynb)</a></p>
+            <p style="font-size:14px;color:#666">This notebook is a Python re-implementation written for teaching with the help of AI tools. It follows the published algorithm, but it is not the code that produced the papers' figures, and its numbers differ slightly because the random samples differ.</p>
+            <h5 class="mt-4" style="font-weight:700">Exercises after the tutorial</h5>
+            <ol>
+              <li>Remove the drift constraints. Does the average cost change? What does the stability theorem still give you that the average does not?</li>
+              <li>Replace \(\varphi\) by a hard clip to \([-1, 1]\). What must be recomputed?</li>
+              <li>Implement the second transmission protocol of the paper (offsets sent once, feedback sent every step).</li>
+              <li>Learn \(\eta\) and \(\Theta\) together from rollouts, as a policy-gradient method would. How would you keep the drift constraints satisfied during learning?</li>
+            </ol>
+          </div>
+          <div class="col-lg-5">
+            <div class="guar" style="height:auto">
+              <h5 style="margin-top:0">What's inside the notebook</h5>
+              <ol class="nb-map" start="0" style="font-size:14px">
+                <li>Setup</li><li>The problem</li><li>Saturated disturbance feedback</li><li>From expected cost to a QP</li><li>The example of the TAC 2018 paper</li><li>Action chunks vs policy chunks</li><li>The RL view: learning \(\Theta\) by SGD</li><li>Exercises</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Papers ======= -->
+    <section id="smpc-papers" class="section-bg">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">Go deeper</p>
+        <h2>The papers, in reading order</h2>
+        <div class="paper"><div class="ord">1</div><div>
+          <h5>Stabilizing stochastic predictive control under Bernoulli dropouts</h5>
+          <div class="venue">P. K. Mishra, D. Chatterjee, D. E. Quevedo · IEEE Transactions on Automatic Control, 63(6), 2018</div>
+          <p class="read-for"><b>Start here.</b> The method on this page: saturated disturbance feedback, packet losses on the control channel, three transmission protocols and the drift constraints that give mean-square boundedness. The tutorial reproduces its example.</p>
+          <a class="pl" href="https://arxiv.org/abs/1603.06234">arXiv</a><a class="pl" href="https://doi.org/10.1109/TAC.2017.2765740">IEEE Xplore</a>
+        </div></div>
+        <div class="paper"><div class="ord">2</div><div>
+          <h5>Sparse and constrained stochastic predictive control for networked systems</h5>
+          <div class="venue">P. K. Mishra, D. Chatterjee, D. E. Quevedo · Automatica, 87, 2018</div>
+          <p class="read-for"><b>Fewer packets.</b> An \(\ell_1\) penalty makes the control sparse, and the policy is affine in past dropouts as well as in the squashed noise.</p>
+          <a class="pl" href="https://arxiv.org/abs/1706.01792">arXiv</a><a class="pl" href="https://doi.org/10.1016/j.automatica.2017.09.013">ScienceDirect</a>
+        </div></div>
+        <div class="paper"><div class="ord">3</div><div>
+          <h5>Output feedback stable stochastic predictive control with hard control constraints</h5>
+          <div class="venue">P. K. Mishra, D. Chatterjee, D. E. Quevedo · IEEE Control Systems Letters, 1(2), 2017</div>
+          <p class="read-for"><b>When the state is not measured.</b> A Kalman filter estimates the state, and the policy feeds back the innovations instead of the noise.</p>
+          <a class="pl" href="https://arxiv.org/abs/1802.09209">arXiv</a><a class="pl" href="https://doi.org/10.1109/LCSYS.2017.2719606">IEEE Xplore</a>
+        </div></div>
+        <div class="paper"><div class="ord">4</div><div>
+          <h5>Resource efficient stochastic predictive control under packet dropouts</h5>
+          <div class="venue">P. K. Mishra, D. Chatterjee, D. E. Quevedo · IET Control Theory &amp; Applications, 11(11), 2017</div>
+          <p class="read-for"><b>Save computation and communication.</b> The controller switches off near the origin and runs a recovery algorithm only when the state leaves a comfort zone.</p>
+          <a class="pl" href="https://doi.org/10.1049/iet-cta.2016.0879">IET Digital Library</a>
+        </div></div>
+        <div class="paper"><div class="ord">5</div><div>
+          <h5>Stochastic predictive control under intermittent observations and unreliable actions</h5>
+          <div class="venue">P. K. Mishra, D. Chatterjee, D. E. Quevedo · Automatica, 118, 2020</div>
+          <p class="read-for"><b>Both links unreliable.</b> Measurements and controls are both lost at random. Cited in the action-chunking work on RL mentioned above.</p>
+          <a class="pl" href="https://arxiv.org/abs/1911.03617">arXiv</a><a class="pl" href="https://doi.org/10.1016/j.automatica.2020.109012">ScienceDirect</a>
+        </div></div>
+        <div class="paper"><div class="ord">6</div><div>
+          <h5>Reference tracking stochastic model predictive control over unreliable channels and bounded control actions</h5>
+          <div class="venue">P. K. Mishra, S. S. Diwale, C. N. Jones, D. Chatterjee · Automatica, 127, 2021</div>
+          <p class="read-for"><b>Follow a target, not just the origin.</b> A reference governor and a dropout compensator for tracking.</p>
+          <a class="pl" href="https://arxiv.org/abs/2006.04367">arXiv</a><a class="pl" href="https://doi.org/10.1016/j.automatica.2021.109512">ScienceDirect</a>
+        </div></div>
+        <p class="mt-3" style="font-size:15px"><b>Background:</b> D. Chatterjee, P. Hokayem, J. Lygeros, <a href="https://doi.org/10.1109/TAC.2011.2159422">Stochastic receding horizon control with bounded control inputs: a vector space approach</a>, IEEE TAC, 2011 · P. J. Goulart, E. C. Kerrigan, J. M. Maciejowski, <a href="https://doi.org/10.1016/j.automatica.2005.08.023">Optimization over state feedback policies for robust control with constraints</a>, Automatica, 2006.</p>
+      </div>
+    </section>
+
+    <!-- ======= Open directions ======= -->
+    <section id="smpc-next">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">Open problems</p>
+        <h2>Where you could take it next</h2>
+        <div class="row gy-4 mt-1">
+          <div class="col-md-6 col-lg-4"><div class="dir"><h5>Learn while staying stable</h5><p>Learn the disturbance-feedback gains online from data, with regret bounds as in online control and with the hard bounds and drift constraints of SMPC kept at every step.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="dir"><h5>Unknown models</h5><p>The papers assume \(A\) and \(B\) are known. Can the system be identified while it is being controlled, with the same guarantees?</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="dir"><h5>Policy chunks for robot learning</h5><p>Learned policies output open-loop action chunks. Can they output policy chunks, with bounded corrections inside the chunk, and does that make them more robust?</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="dir"><h5>Realistic channels</h5><p>Real wireless losses come in bursts and depend on the state of the link. Extend the analysis to Markov channels and delays.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="dir"><h5>Nonlinear systems</h5><p>Replace the squashed noise with learned features of the measured disturbance, and keep the problem convex in the parameters.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="dir"><h5>State constraints</h5><p>Add chance constraints on the state, so that safety limits hold with a chosen probability, next to the hard control bounds.</p></div></div>
+        </div>
+        <p class="mt-4 lead-in">Interested in a project or thesis on stochastic MPC or its links to learning? Work through the Colab tutorial first, then get in touch with <a href="./pkmishra.html">Prabhat Kumar Mishra</a> and tell us which direction excites you. See also our page on <a href="./deep_mpc.html">Deep MPC</a>.</p>
+      </div>
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="row">
+
+          <div class="col-lg-3 col-md-6 footer-info">
+            <h3>RHPI Lab</h3>
+            <p>We are focused on research at the intersection of control theory and Artificial Intelligence (AI). The real world applications of AI require safety guarantee and explainability of the AI module. In addition, several modules such as sensing and perception, planning and action need to interact to complete the feedback loop. Our main focus is in planning and decision making but we also consider sensing and actuation along with the effects of communication channels whenever required.
+            </p>
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-links">
+            <h4>Useful Links</h4>
+            <ul>
+              <li><i class="bi bi-chevron-right"></i> <a href="index.html">Home</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="people.html">People</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="research_projects.html">Projects</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="publications.html">Publications</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="resources.html">Facilities</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-contact">
+            <h4>Contact Us</h4>
+            <p>
+              CET 021, Takshashila building <br>
+              IIT Kharagpur, Kharagpur, 721302<br>
+              India <br>
+              <strong>Phone:</strong> +91 3222-214-530<br>
+              <strong>Email:</strong> pkmishra@ai.iitkgp.ac.in<br>
+            </p>
+
+            <div class="social-links">
+              <a href="https://scholar.google.co.in/citations?user=rXhwtr0AAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
+              <a href="https://twitter.com/mishra_p_k" class="twitter" aria-label="X (Twitter)" title="X (Twitter)"><i class="bi bi-twitter" aria-hidden="true"></i></a>
+              <a href="https://www.linkedin.com/in/mishra-p-k" class="linkedin" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+              <a href="https://dblp.org/pid/175/9540.html" aria-label="DBLP" title="DBLP"><i class="ai ai-dblp" aria-hidden="true"></i></a>
+              <a href="https://orcid.org/0000-0002-8507-8194" aria-label="ORCID" title="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a>
+              <a href="https://www.webofscience.com/wos/author/record/I-4305-2012" aria-label="Web of Science ResearcherID" title="Web of Science ResearcherID"><i class="ai ai-researcherid" aria-hidden="true"></i></a>
+              <a href="https://www.researchgate.net/profile/Prabhat-Kumar-Mishra-3" aria-label="ResearchGate" title="ResearchGate"><i class="ai ai-researchgate" aria-hidden="true"></i></a>
+              <a href="https://www.scopus.com/authid/detail.uri?authorId=57188646050" aria-label="Scopus" title="Scopus"><i class="ai ai-scopus" aria-hidden="true"></i></a>
+              <a href="https://www.semanticscholar.org/author/Prabhat-Kumar-Mishra/16154017" aria-label="Semantic Scholar" title="Semantic Scholar"><i class="ai ai-semantic-scholar" aria-hidden="true"></i></a>
+            </div>
+
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-newsletter">
+            <h4>Schedule an appointment</h4>
+            <p>Please schedule an appointment by clicking the "book an appointment" tab. Meetings are generally in-person but if you cannot make it, a google meet link will also be generated after scheduling the appointment.</p>
+            <!-- Google Calendar Appointment Scheduling -->
+            <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
+            <script>
+              (function() {
+                var target = document.currentScript;
+                window.addEventListener('load', function() {
+                  calendar.schedulingButton.load({
+                    url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0epz8xfTzyWovOpt-muTLc2SW1WvbVujLhyW77m5AYosEyVQtdtLUROCkWUUWYCMuDOo7R1_mA?gv=true',
+                    color: '#33B679',
+                    label: 'Book an appointment',
+                    target,
+                  });
+                });
+              })();
+            </script>
+            <!-- end Google Calendar Appointment Scheduling -->
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="credits">
+        <!-- Template licence: https://bootstrapmade.com/license/ (credit link must remain) -->
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center" aria-label="Back to top"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+
+  <!-- Stochastic MPC demo: precomputed runs + player -->
+  <script src="assets/js/smpc_demo_data.js"></script>
+  <script src="assets/js/smpc_demo.js"></script>
+
+</body>
+</html>
