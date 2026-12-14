@@ -6,7 +6,7 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
   <title>RHPI Lab – Receding Horizon &amp; Predictive Intelligence Laboratory, IIT Kharagpur</title>
-  <meta name="description" content="RHPI Lab (Receding Horizon &amp; Predictive Intelligence Laboratory) at IIT Kharagpur works at the intersection of control theory and AI: model predictive control, reinforcement learning, safe learning and autonomous robots.">
+  <meta name="description" content="RHPI Lab at IIT Kharagpur builds AI that acts in the physical world with guarantees: learning-based and stochastic model predictive control, safe reinforcement learning and autonomous robots. PhD positions through the Department of AI.">
   <meta name="keywords" content="RHPI Lab, IIT Kharagpur, model predictive control, MPC, reinforcement learning, deep MPC, safe learning, control theory, artificial intelligence, robotics, Prabhat Kumar Mishra">
   <link rel="canonical" href="https://rhpilab.in/">
 
@@ -36,6 +36,36 @@
   <!-- Template Main CSS File -->
   <link href="assets/css/style.css" rel="stylesheet">
   <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
+  <style>
+    #hero .hero-lead { max-width: 820px; margin: 0 auto 14px; font-size: 19px; color: #e8eef5; }
+    #hero .hero-motto { font-style: italic; color: #5ef0a0; margin-bottom: 26px; }
+    #hero .btn-get-started { margin: 6px; }
+    #hero .btn-ghost { background: transparent; border: 2px solid #fff; }
+    #cred { padding: 22px 0 10px; background: #f6f9fc; border-bottom: 1px solid #e6ecf2; }
+    #cred p { margin-bottom: 6px; color: #444; font-size: 15px; }
+    #cred .cred-k { font-weight: 700; color: #13a456; text-transform: uppercase; font-size: 12px; letter-spacing: .5px; margin-right: 6px; }
+    #themes, #join { padding: 60px 0 30px; }
+    #join { background: #f6f9fc; padding-bottom: 60px; }
+    .theme-card { display: flex; flex-direction: column; height: 100%; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 15px rgba(0,0,0,.08); color: #444; transition: transform .2s, box-shadow .2s; }
+    .theme-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,.12); color: #444; }
+    .theme-card img { width: 100%; height: 170px; object-fit: cover; }
+    .theme-icon { height: 170px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0c2340, #13406b 60%, #0f5f4a); }
+    .theme-icon i { font-size: 64px; color: #5ef0a0; }
+    .theme-body { padding: 18px 20px; display: flex; flex-direction: column; flex: 1; }
+    .theme-body h4 { font-size: 19px; font-weight: 700; color: #111; }
+    .theme-body .q { font-style: italic; color: #13406b; }
+    .theme-body p { font-size: 15px; }
+    .theme-body .venue { display: inline-block; font-size: 12px; font-weight: 700; color: #13a456; }
+    .theme-body .go { margin-top: auto; font-weight: 600; color: #18d26e; font-size: 14px; }
+    .join-card { background: #fff; border-radius: 10px; padding: 24px; height: 100%; box-shadow: 0 2px 15px rgba(0,0,0,.07); }
+    .join-card.apply { border-top: 5px solid #18d26e; }
+    .join-card h4 { font-size: 18px; font-weight: 700; margin-top: 6px; } .join-card h4 i { color: #13a456; margin-right: 6px; }
+    .join-card li { margin-bottom: 8px; color: #444; }
+    .join-card .small-note { font-size: 14px; color: #666; }
+    .btn-join { display: inline-block; background: #18d26e; color: #fff; border-radius: 50px; padding: 9px 24px; font-weight: 600; }
+    .btn-join:hover { color: #fff; opacity: .9; }
+    .older-news summary { cursor: pointer; color: #1f6fd1; font-weight: 600; margin: 6px 0 10px; }
+  </style>
 </head>
 
 <body>
@@ -86,62 +116,21 @@
   <!-- ======= hero Section ======= -->
   <section id="hero">
     <div class="hero-container">
-      <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
-
-        <ol id="hero-carousel-indicators" class="carousel-indicators"></ol>
-
-        <div class="carousel-inner" role="listbox">
-
+      <div id="heroCarousel" class="carousel slide">
+        <div class="carousel-inner">
           <div class="carousel-item active" style="background-image: url(assets/img/hero-carousel/banner.jpeg)">
             <div class="carousel-container">
               <div class="container">
                 <h2 class="animate__animated animate__fadeInDown">RHPI Lab</h2>
-                <p class="animate__animated animate__fadeInUp">Receding Horizon &amp; Predictive Intelligence Laboratory</p>
-                <a href="#featured-services" class="btn-get-started scrollto animate__animated animate__fadeInUp">Learn to control AI before AI learns to control!</a>
+                <p class="animate__animated animate__fadeInUp">Receding Horizon &amp; Predictive Intelligence Laboratory · Department of AI, IIT Kharagpur</p>
+                <p class="hero-lead animate__animated animate__fadeInUp">We build AI that acts in the physical world <em>with guarantees</em>: learning-based and stochastic model predictive control, safe reinforcement learning and autonomous robots, from theory to hardware.</p>
+                <p class="hero-motto animate__animated animate__fadeInUp">Learn to control AI before AI learns to control!</p>
+                <a href="#join" class="btn-get-started scrollto animate__animated animate__fadeInUp">Join us as a PhD student</a>
+                <a href="#themes" class="btn-get-started btn-ghost scrollto animate__animated animate__fadeInUp">Explore our research</a>
               </div>
             </div>
           </div>
-
-          <div class="carousel-item" style="background-image: url(assets/img/Projects/IQuaP.webp)">
-            <div class="carousel-container">
-              <div class="container">
-                <h2 class="animate__animated animate__fadeInDown">RHPI Lab</h2>
-                <p class="animate__animated animate__fadeInUp">Receding Horizon &amp; Predictive Intelligence Laboratory</p>
-                <a href="#featured-services" class="btn-get-started scrollto animate__animated animate__fadeInUp">Learn to control AI before AI learns to control!</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="carousel-item" style="background-image: url(assets/img/Projects/safe_learning_lab.webp)">
-            <div class="carousel-container">
-              <div class="container">
-                <h2 class="animate__animated animate__fadeInDown">RHPI Lab</h2>
-                <p class="animate__animated animate__fadeInUp">Receding Horizon &amp; Predictive Intelligence Laboratory</p>
-                <a href="#featured-services" class="btn-get-started scrollto animate__animated animate__fadeInUp">Learn to control AI before AI learns to control!</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="carousel-item" style="background-image: url(assets/img/Projects/mobile_robots.webp)">
-            <div class="carousel-container">
-              <div class="container">
-                <h2 class="animate__animated animate__fadeInDown">RHPI Lab</h2>
-                <p class="animate__animated animate__fadeInUp">Receding Horizon &amp; Predictive Intelligence Laboratory</p>
-                <a href="#featured-services" class="btn-get-started scrollto animate__animated animate__fadeInUp">Learn to control AI before AI learns to control!</a>
-              </div>
-            </div>
-          </div>
-
         </div>
-
-        <a class="carousel-control-prev" href="#heroCarousel" role="button" data-bs-slide="prev" aria-label="Previous slide">
-          <span class="carousel-control-prev-icon bi bi-chevron-left" aria-hidden="true"></span>
-        </a>
-
-        <a class="carousel-control-next" href="#heroCarousel" role="button" data-bs-slide="next" aria-label="Next slide">
-          <span class="carousel-control-next-icon bi bi-chevron-right" aria-hidden="true"></span>
-        </a>
-
       </div>
     </div>
   </section><!-- End Hero Section -->
@@ -176,73 +165,105 @@
           <div class="col-lg-4 box">
             <i class="bi bi-lightbulb-fill"></i>
             <h4 class="title"><a href="./research_projects.html">Research</a></h4>
-            <p class="description">Reinforcement learning</p>
-            <p class="description">Model predictive control</p>
-            <p class="description">Fine tuning of Generative AI models</p>
-            <p class="description">Autonomous navigation in rough terrain</p>
+            <p class="description"><a href="./deep_mpc.html">Deep MPC</a></p>
+            <p class="description"><a href="./stochastic_mpc.html">Stochastic MPC and modern AI</a></p>
+            <p class="description"><a href="./publications.html">Publications</a></p>
+            <p class="description"><a href="#join">PhD positions</a></p>
           </div>
 
         </div>
       </div>
     </section><!-- End Featured Services Section -->
 
-    <!-- ======= About Us Section ======= -->
-    <section id="about">
-      <div class="container" data-aos="fade-up">
-
-        <div class="row about-cols">
-
-          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-            <div class="about-col">
-              <div class="img">
-              </div>
-              <p>RHPI Lab at IIT Kharagpur is focused on research at the intersection of control theory and Artificial Intelligence (AI). The real world applications of AI require safety guarantee and explainability of the AI module. In addition, several modules such as sensing and perception, planning and action need to interact to complete the feedback loop. Our main focus is in planning and decision making but we also consider sensing and actuation along with the effects of communication channels whenever required.</p>
-              <p><strong>We are looking for motivated students</strong> to work at the intersection of control and learning. We are working on both theoretical and empirical methods to develop new AI algorithms.</p>
-              <p><a href="#footer" class="btn btn-primary">Get in touch</a></p>
-            </div>
-          </div>
-
-          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-            <div class="about-col">
-              <div class="img">
-                <img src="assets/img/Projects/deep_mpc.webp" alt="Deep MPC illustration" class="img-fluid" loading="lazy">
-              </div>
-              <h2 class="title"><a href="./deep_mpc.html">Deep MPC</a></h2>
-              <p>
-                Deep MPC combines a deep neural network, which learns unknown uncertainties in nonlinear systems, with a tube-based model predictive controller that keeps the system within its constraints and stable while it learns. Published in <a href="https://ieeexplore.ieee.org/abstract/document/10918914">IEEE Transactions on Automatic Control</a>. <a href="./deep_mpc.html">See how it works, with an interactive demo and a tutorial &rarr;</a></p>
-            </div>
-          </div>
-
-          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-            <div class="about-col">
-              <div class="img">
-                <img src="assets/img/Projects/algo_contribution.webp" alt="Algorithmic contributions illustration" class="img-fluid" loading="lazy">
-              </div>
-              <h2 class="title"><a href="./publications.html">Algorithmic contributions</a></h2>
-              <ul>
-                <li> We have developed several computationally tractable classes of policies.</li>
-                <li> A moving horizon estimator developed by us exploits control-estimation duality.</li>
-                <li> Our current focus is on theoretical developments based on physics informed neural networks, neural operators, polynomial chaos theory.</li>
-              </ul>
-            </div>
-          </div>
-
-        </div>
-
+    <!-- ======= Credibility strip ======= -->
+    <section id="cred">
+      <div class="container text-center">
+        <p><span class="cred-k">Published in</span> IEEE Transactions on Automatic Control · Automatica · IEEE Control Systems Magazine · IEEE Control Systems Letters · AIAA SciTech · cited at ICLR</p>
+        <p><span class="cred-k">Collaborators at</span> MIT · UIUC · EPFL · QUT · TU Darmstadt · IIT Bombay</p>
       </div>
-    </section><!-- End About Us Section -->
+    </section>
+
+    <!-- ======= Research themes ======= -->
+    <section id="themes">
+      <div class="container" data-aos="fade-up">
+        <header class="section-header">
+          <h3>What we work on</h3>
+          <p>Each theme is a possible PhD direction. The two with interactive pages include a demo, a Colab tutorial and a list of open problems.</p>
+        </header>
+        <div class="row gy-4 justify-content-center">
+          <div class="col-md-6 col-lg-4"><a class="theme-card" href="./deep_mpc.html">
+            <img src="assets/img/Projects/deep_mpc.webp" alt="Deep MPC architecture" loading="lazy">
+            <div class="theme-body"><h4>Deep MPC</h4><p class="q">Can a robot learn what its model gets wrong without ever breaking its limits?</p><p>A neural network learns the unknown dynamics while a tube MPC keeps the system safe and stable. <span class="venue">IEEE TAC 2025</span></p><span class="go">Demo, tutorial and open problems &rarr;</span></div></a></div>
+          <div class="col-md-6 col-lg-4"><a class="theme-card" href="./stochastic_mpc.html">
+            <div class="theme-icon"><i class="bi bi-shuffle" aria-hidden="true"></i></div>
+            <div class="theme-body"><h4>Stochastic MPC and modern AI</h4><p class="q">How do you plan when the noise is unbounded and the network drops packets?</p><p>Convex disturbance-feedback policies with hard bounds and stability guarantees; the same ideas now appear in RL as disturbance-action controllers and action chunks. <span class="venue">IEEE TAC, Automatica · cited at ICLR 2026</span></p><span class="go">Demo, tutorial and open problems &rarr;</span></div></a></div>
+          <div class="col-md-6 col-lg-4"><a class="theme-card" href="./publications.html">
+            <img src="assets/img/Projects/algo_contribution.webp" alt="Uncertainty propagation illustration" loading="lazy">
+            <div class="theme-body"><h4>Uncertainty and scientific ML</h4><p class="q">How do we propagate uncertainty through a model fast enough to control with it?</p><p>Polynomial chaos for stochastic MPC, physics-informed neural networks, neural operators, and moving horizon estimation. <span class="venue">IEEE Control Systems Magazine 2026</span></p><span class="go">Publications &rarr;</span></div></a></div>
+          <div class="col-md-6 col-lg-4"><a class="theme-card" href="./research_projects.html">
+            <img src="assets/img/Projects/IQuaP.webp" alt="Quadruped robot for the IQuaP project" loading="lazy">
+            <div class="theme-body"><h4>Robots and aerial vehicles</h4><p class="q">Can these guarantees survive rough terrain and changing airframes?</p><p>Quadrupeds for autonomous navigation in rough terrain (DST project), a shape-morphing drone built from 3D-printed compliant mechanisms and its adaptive control, and drone experiments. <span class="venue">AIAA SciTech 2027</span></p><span class="go">Projects &rarr;</span></div></a></div>
+          <div class="col-md-6 col-lg-4"><a class="theme-card" href="./rl.html">
+            <div class="theme-icon"><i class="bi bi-cpu" aria-hidden="true"></i></div>
+            <div class="theme-body"><h4>Reinforcement learning and generative AI</h4><p class="q">When can we trust a learned policy, from a robot to a language model?</p><p>RL theory and practice, control of partially observed systems (POMDPs) without state estimation, safe exploration, and reinforcement fine-tuning of language models (RLHF). <span class="venue">Indian Control Conference 2026</span></p><span class="go">Our RL course &rarr;</span></div></a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Join ======= -->
+    <section id="join">
+      <div class="container" data-aos="fade-up">
+        <header class="section-header">
+          <h3>Join the lab as a PhD student</h3>
+          <p>We are looking for students who enjoy both the mathematics and the experiments.</p>
+        </header>
+        <div class="row gy-4">
+          <div class="col-lg-7">
+            <div class="join-card">
+              <h4><i class="bi bi-person-check" aria-hidden="true"></i> Who we are looking for</h4>
+              <ul>
+                <li>A solid base in linear algebra, probability and optimization, and the ability to write clean code (Python or MATLAB).</li>
+                <li>Interest in control, machine learning or robotics. Students from EE, ME, aerospace, CS and mathematics all fit; you will learn the rest here.</li>
+                <li>Curiosity about <em>why</em> an algorithm works, not only whether it works.</li>
+              </ul>
+              <h4><i class="bi bi-compass" aria-hidden="true"></i> What you will work on</h4>
+              <p>A thesis in one of the themes above, combining theory (guarantees for learning-based control) with experiments on our <a href="./resources.html">robots, drones and GPU clusters</a>. The open problems on the <a href="./deep_mpc.html#dmpc-next">Deep MPC</a> and <a href="./stochastic_mpc.html#smpc-next">Stochastic MPC</a> pages are good starting points.</p>
+              <h4><i class="bi bi-globe2" aria-hidden="true"></i> Who you will work with</h4>
+              <p>Our <a href="./people.html">team and alumni</a>, and our collaborators at MIT, UIUC, EPFL, QUT, TU Darmstadt and IIT Bombay. Our alumni include <a href="https://www.iitkgp.ac.in/department/AE/faculty/ae-priyam">Dr. Priyam Chakraborty</a>, a Chanakya Postdoctoral Fellow in the lab and now a faculty member in the Department of Aerospace Engineering, IIT Kharagpur.</p>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="join-card apply">
+              <h4><i class="bi bi-signpost-split" aria-hidden="true"></i> How to apply</h4>
+              <ol>
+                <li><b>Apply for the PhD programme</b> of the Department of Artificial Intelligence, IIT Kharagpur. Eligibility, fellowship and deadlines are on the <a href="https://ai.iitkgp.ac.in/pages/academics/PhD.html">department's PhD admission page</a>.</li>
+                <li><b>Show us how you think.</b> Work through the <a href="./deep_mpc.html#dmpc-tutorial">Deep MPC</a> or <a href="./stochastic_mpc.html#smpc-tutorial">Stochastic MPC</a> Colab tutorial and solve one of its exercises.</li>
+                <li><b>Write to us</b> at <a href="mailto:pkmishra@ai.iitkgp.ac.in?subject=PhD%20application%20to%20RHPI%20Lab">pkmishra@ai.iitkgp.ac.in</a> with the subject "PhD application to RHPI Lab": your CV, a short note on which direction excites you and why, and a link to your exercise solution.</li>
+              </ol>
+              <p class="small-note">IIT Kharagpur BTech, MTech and MS students looking for a thesis or project are also welcome to write.</p>
+              <a class="btn-join" href="https://ai.iitkgp.ac.in/pages/academics/PhD.html">PhD admission, Dept. of AI</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ======= Announcement Section ======= -->
     <section id="announcement" class="portfolio-details">
       <div class="container">
         <div class="row gy-4">
           <div class="portfolio-info">
-            <h3>Announcements and Acknowledgements</h3>
+            <h3>News</h3>
             <ol>
+              <li> [Dec, 2026] Our paper <a href="https://arxiv.org/abs/2607.12135">LQG solution for POMDP without estimating states: a minimum variance approach</a> by our PhD student <a href="./people.html">Ranjan Sarkar</a> and Prabhat Kumar Mishra is accepted at the Indian Control Conference 2026.</li>
+              <li> [Dec, 2026] Two papers accepted at the AIAA SciTech Forum 2027: "A Shape-Morphing Drone Based on Elastic Instabilities in 3D-Printed Compliant Mechanisms" (M. Chakraborty, K. Pradhan, U. Prasad, P. K. Mishra, A. Mukherjee) and "Model Reference Adaptive Control for a Morphing Quadrotor" (U. Prasad, M. Chakraborty, K. Pradhan, A. Mukherjee, P. K. Mishra).</li>
               <li> [Dec, 2026] <a href="./pkmishra.html">Prabhat Kumar Mishra</a> has been elevated to <a href="https://ieee-collabratec.ieee.org/app/p/pkmishra">IEEE Senior Member</a> grade.</li>
               <li> [Oct, 2026] <a href="./pkmishra.html">Prabhat Kumar Mishra</a> gave a talk titled "Safe Embodied AI in the Real World: Closing the gap between learning and deployment" (<a href="assets/docs/safe-embodied-ai-itu-2026.pdf">slides</a>) in the session "Industry Applications and Deployment" at the <a href="https://www.itu.int/en/ITU-T/Workshops-and-Seminars/2026/1016/Pages/programme.aspx">ITU Workshop on Embodied AI for Multimedia Technologies</a>, Hangzhou, China.</li>
               <li> [May, 2026] Our paper <a href="https://arxiv.org/abs/2406.10734">Polynomial chaos-based stochastic model predictive control: an overview and future research directions</a> is accepted for publication in IEEE Control Systems Magazine.</li>
               <li> [Jan, 2026] Congratulations, <a href="https://www.iitkgp.ac.in/department/AE/faculty/ae-priyam">Prof. Priyam Chakraborty</a> for joining the <a href="http://www.ae.iitkgp.ac.in">Department of Aerospace Engineering</a> as an Assistant Professor!</li>
+            </ol>
+            <details class="older-news"><summary>Earlier news and acknowledgements</summary>
+            <ol start="7">
               <li> [Dec, 2025] Our paper <a href="https://arxiv.org/abs/2511.17233">Algorithmic design and implementation considerations of deep MPC</a> is accepted for publication in the 11th Indian Control Conference.</li>
               <li> [Dec, 2025] Thank you <a href="https://pavan-tallapragada.github.io">Prof. Pavan Tallapragada</a> and <a href="https://www.focaslab.com">Prof. Pushpak Jagtap</a> for inviting <a href="https://www.linkedin.com/in/mishra-p-k/">Prabhat Kumar Mishra</a> at the 11th Indian Control Conference as a young researcher.</li>
               <li> [Dec, 2025] Thank you <a href="https://www.iitbhu.ac.in/dept/eee/people/shyamkamaleee">Prof. Shyam Kamal</a> for inviting <a href="https://www.linkedin.com/in/mishra-p-k/">Prabhat Kumar Mishra</a> as a speaker in an Online Refresher Course on "AI &amp; Machine Learning Mastery: A Practical Refresher Course" under UGC-Malaviya Mission Teacher Training program (MM-TTP) organized by the Centre for Faculty Development &amp; Educational Technology (CFDET) (Formerly, Teaching Learning Centre), <a href="https://iitbhu.ac.in">Indian Institute of Technology (BHU)</a>, Varanasi.</li>
@@ -256,6 +277,7 @@
               <li> [Dec, 2024] Thanks to <a href="https://www.iitkgp.ac.in/department/EE/faculty/ee-ddebnath">Prof. D. Debnath</a> and <a href="https://sites.google.com/site/rschakraborty/">Prof. R. S. Chakraborty</a> for inviting <a href="https://www.linkedin.com/in/mishra-p-k/">Prabhat Kumar Mishra</a> as a Meta-reviewer and session chair for <a href="http://ieeeindicon.org">IEEE INDICON 2024</a>.</li>
               <li> [Oct, 2024] Thanks to <a href="https://www.iitkgp.ac.in/department/IP/faculty/ip-shreya">Prof. Shreya Matilal</a> for moderating the Symposium on Epistemological Innovation Reconnaissance of the Contours of Legal Research Methodology and to <a href="https://www.iitkgp.ac.in/department/IP/faculty/ip-arindam">Prof. Arindam Basu</a> for inviting <a href="https://www.linkedin.com/in/mishra-p-k/">Prabhat Kumar Mishra</a> as a resource person to speak on "Computational legal research and artificial intelligence".</li>
             </ol>
+            </details>
           </div>
         </div>
       </div>
