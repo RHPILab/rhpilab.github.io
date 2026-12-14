@@ -46,6 +46,9 @@
     .rp-icon { height: 260px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0c2340, #13406b 60%, #0f5f4a); }
     .rp-icon i { font-size: 96px; color: #5ef0a0; }
     .rp-links { font-size: 14px; font-weight: 600; }
+    .rp-fig { margin: 0; } .rp-fig img { max-height: 520px; width: auto; display: block; margin: 0 auto; } .rp-fig figcaption { font-size: 13px; color: #666; text-align: center; margin-top: 8px; }
+    .rp-pubs { font-size: 15px; color: #444; padding-left: 18px; } .rp-pubs li { margin-bottom: 8px; }
+    #collaborations .section-header { margin-bottom: 30px; }
   </style>
 </head>
 
@@ -158,6 +161,25 @@
             <p class="rp-meta"><span class="rp-tag">Co-Principal Investigator</span> DFTM, DRDO, Ministry of Defence · <span class="rp-tag on">Ongoing</span></p>
             <p>An autonomous underwater vehicle is built from many components that wear out at different rates. This project develops an advanced reliability-based framework to estimate the remaining useful life of such multi-component vehicles, so that maintenance can be planned before a failure ends a mission.</p>
             <p class="rp-links">Related: <a href="./sciml.html">Scientific machine learning</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="collaborations" class="rp-proj section-bg">
+      <div class="container" data-aos="fade-up">
+        <header class="section-header"><h3>Collaborations</h3></header>
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-5"><figure class="rp-fig"><img src="assets/img/Projects/morphing_drone.webp" class="img-fluid rp-img" alt="The morphing quadrotor with its components labelled: propellers, motors, ESCs, servo, GPS, LiPo battery, RC receiver and Pixhawk flight controller" loading="lazy"><figcaption>The morphing quadrotor: a Pixhawk-based platform whose arms change shape in flight. RHPI Lab &times; AMSLab.</figcaption></figure></div>
+          <div class="col-lg-7">
+            <h3>Morphing aerial robots</h3>
+            <p class="rp-meta"><span class="rp-tag">Collaboration</span> with the <a href="https://amslab-iitkgp.github.io">Adaptive &amp; Multifunctional Structures Lab (AMSLab)</a> of Dr. Aghna Mukherjee, Department of Mechanical Engineering, IIT Kharagpur</p>
+            <p>A drone that can change its shape in flight can squeeze through gaps, adapt to its task and recover from disturbances, but every change of shape also changes its dynamics. AMSLab designs adaptive structures that exploit nonlinear mechanics and elastic instabilities; we design the controllers that keep such reconfigurable robots stable while they transform.</p>
+            <p class="rp-links">First results, accepted at the AIAA SciTech Forum 2027:</p>
+            <ul class="rp-pubs">
+              <li><b>A Shape-Morphing Drone Based on Elastic Instabilities in 3D-Printed Compliant Mechanisms</b><br>M. Chakraborty, K. Pradhan, U. Prasad, P. K. Mishra, A. Mukherjee</li>
+              <li><b>Model Reference Adaptive Control for a Morphing Quadrotor</b><br>U. Prasad, M. Chakraborty, K. Pradhan, A. Mukherjee, P. K. Mishra</li>
+            </ul>
           </div>
         </div>
       </div>
