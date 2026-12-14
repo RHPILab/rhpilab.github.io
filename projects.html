@@ -6,7 +6,7 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
   <title>Student projects – RHPI Lab, IIT Kharagpur</title>
-  <meta content="" name="description">
+  <meta content="Projects for IIT Kharagpur students at RHPI Lab (internship, BTP, MTP, course projects): how projects work, ongoing topics in robotics, reinforcement learning, LLM fine-tuning and scientific ML, and how to start." name="description">
   <meta content="" name="keywords">
 
   
@@ -66,6 +66,21 @@
       font-weight: bold;
       padding: 10px;
     }
+    .sp-howto { max-width: 900px; margin: 0 auto 18px; font-size: 16px; color: #444; }
+    .sp-cat { background: #fff; border-radius: 10px; padding: 22px; height: 100%; box-shadow: 0 2px 15px rgba(0,0,0,.07); border-top: 5px solid #18d26e; }
+    .sp-cat-h { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; } .sp-cat-h i { font-size: 26px; color: #13a456; } .sp-cat-h h4 { font-size: 19px; font-weight: 700; margin: 0; }
+    .sp-cat p { font-size: 15px; color: #444; }
+    .sp-note { font-size: 13px; color: #8a5300; background: #fff7e6; border-radius: 6px; padding: 6px 10px; margin-bottom: 0; }
+    .sp-box { background: #f6f9fc; border-radius: 10px; padding: 20px 22px; height: 100%; }
+    .sp-box h5 { font-weight: 700; font-size: 17px; } .sp-box h5 i { color: #13a456; margin-right: 6px; }
+    .sp-proj { background: #fff; border-radius: 10px; padding: 20px; height: 100%; box-shadow: 0 2px 12px rgba(0,0,0,.06); display: flex; flex-direction: column; }
+    .sp-proj h5 { font-weight: 700; font-size: 17px; color: #111; margin-top: 8px; }
+    .sp-proj p { font-size: 14px; color: #555; }
+    .sp-proj .sp-link { margin-top: auto; margin-bottom: 0; font-size: 13px; font-weight: 600; }
+    .sp-tag { align-self: flex-start; background: #e6eefb; color: #1f6fd1; font-size: 11px; font-weight: 700; text-transform: uppercase; border-radius: 50px; padding: 2px 10px; letter-spacing: .3px; }
+    .sp-apply { max-width: 820px; margin: 36px auto 0; background: #fff; border-radius: 10px; padding: 24px 26px; border-top: 5px solid #18d26e; box-shadow: 0 2px 15px rgba(0,0,0,.07); }
+    .sp-apply h4 { font-weight: 700; }
+    #student_projects, #list_student_projects, #Ethics { padding: 50px 0; }
   </style>
 
 </head>
@@ -137,91 +152,116 @@
 
     <section id="student_projects">
       <div class="container" data-aos="fade-up">
-  
-        <header class="section-header">        
-          <h3>Projects for students (Internship, BTP, MTP, Course)</h3>
+        <header class="section-header">
+          <h3>Projects for students</h3>
+          <p>Internships, BTech (BTP) and MTech (MTP) projects, and course projects at the intersection of control and learning.</p>
         </header>
-        <p>
-        Student projects are divided in three categories. The expected outcome depends on the duration of the project and therefore, 
-        students are not supposed to complete the project. Instead, their performance will be evaluated on the basis of efforts they put in
-        learning. In addition, my inputs will be proportional to the efforts of the student. The three categories of projects are
-        </p>
-        <ol>
-          <li>
-            Review and tutorial: You can select a few papers relevant as per your interest in which control and learning both are present. 
-            You can summarize those papers or their problem formulation, try to make a tree to connect other related papers and attempt to provide your own perspective. 
-            I will grade you on the basis of consistency, exhaustiveness, and completeness. You can write an article on medium or 
-            a post on LinkedIn to get noticed by the people or industries working in the related area. In this way, you will be able to secure your next career stop. 
-            Please do not use my name in your social media post without my permission. 
-          </li>
-          <li>
-            Reproduce and benchmarking: You can select a paper according to your interest and my recommendations, and reproduce their simulation results. 
-            If you have some novelty, you can make your git repository public. 
-            This open source contribution will help you to demonstrate your skills in front of interviewers and boost your resume. 
-            Please do not use my name anywhere in your git repository without my permission. 
-          </li> 
-          <li>
-            Research and invent: For the course project, you can choose any topic within the general theme of the course for your research in a team of maximum four members. 
-            You can continue the work that you are doing with other faculty members with their permission. 
-            I will provide the publishable and applicable research directions to students who are working with me and willing to follow ethics policy.
-          </li>   
-        </ol>   
-        <p>
-          You should consider the papers published in top AI and robotics conferences. You can choose papers written by famous people  
-          so that you can understand their research direction. 
-          You can also see the work carried out in top universities and industries.
-        </p>
+        <div class="sp-howto">
+          <p><b>How projects work.</b> What you can achieve depends on how long the project runs, so you are not expected to finish a research problem. You are evaluated on the effort you put into learning, and my input will be proportional to your effort. Choose one of three kinds of project:</p>
+        </div>
+        <div class="row gy-4">
+          <div class="col-lg-4"><div class="sp-cat">
+            <div class="sp-cat-h"><i class="bi bi-journal-text" aria-hidden="true"></i><h4>1. Review and tutorial</h4></div>
+            <p><b>What you do:</b> Pick a few papers that combine control and learning. Summarize them or their problem formulations, draw a tree that connects them to related papers, and add your own perspective.</p>
+            <p><b>What you get:</b> A written review, graded on consistency, exhaustiveness and completeness. Turn it into an article on Medium or a LinkedIn post to get noticed by people and companies working in the area.</p>
+            <p class="sp-note">Please do not use my name in your social media posts without my permission.</p>
+          </div></div>
+          <div class="col-lg-4"><div class="sp-cat">
+            <div class="sp-cat-h"><i class="bi bi-arrow-repeat" aria-hidden="true"></i><h4>2. Reproduce and benchmark</h4></div>
+            <p><b>What you do:</b> Choose a paper, based on your interest and my recommendations, and reproduce its simulation results.</p>
+            <p><b>What you get:</b> If you add something new, publish your code in a public Git repository. Open-source work shows your skills to interviewers and strengthens your CV.</p>
+            <p class="sp-note">Please do not use my name anywhere in your repository without my permission.</p>
+          </div></div>
+          <div class="col-lg-4"><div class="sp-cat">
+            <div class="sp-cat-h"><i class="bi bi-lightbulb" aria-hidden="true"></i><h4>3. Research and invent</h4></div>
+            <p><b>What you do:</b> For a course project, choose any topic within the course's theme and work in a team of at most four. You may continue work you are doing with other faculty members, with their permission.</p>
+            <p><b>What you get:</b> Students who work with me and follow the ethics policy below get publishable and applicable research directions.</p>
+            <p class="sp-note">Open to students who commit to the ethics policy.</p>
+          </div></div>
+        </div>
+        <div class="row gy-4 mt-1">
+          <div class="col-lg-6"><div class="sp-box">
+            <h5><i class="bi bi-search" aria-hidden="true"></i> Where to find good papers</h5>
+            <p>Read papers from the top AI and robotics venues (for example NeurIPS, ICML, ICLR, CoRL, RSS and ICRA) and control journals (IEEE Transactions on Automatic Control, Automatica). Following the work of leading researchers, universities and industry labs helps you understand where a field is going.</p>
+          </div></div>
+          <div class="col-lg-6"><div class="sp-box">
+            <h5><i class="bi bi-play-circle" aria-hidden="true"></i> Start here</h5>
+            <p>Work through one of our Colab tutorials before you write to us; each ends with exercises that make good first projects:</p>
+            <ul>
+              <li><a href="./deep_mpc.html#dmpc-tutorial">Deep MPC</a>: neural networks with tube MPC, with safety guarantees</li>
+              <li><a href="./stochastic_mpc.html#smpc-tutorial">Stochastic MPC and modern AI</a>: disturbance-feedback policies and learning them from samples</li>
+            </ul>
+          </div></div>
+        </div>
       </div>
-    </section> 
-  
-    <section id="list_student_projects">
+    </section>
+
+    <section id="list_student_projects" class="section-bg">
       <div class="container" data-aos="fade-up">
-  
-        <header class="section-header">        
+        <header class="section-header">
           <h3>Ongoing projects</h3>
+          <p>Topics students are working on now. Several are part of our <a href="./research_projects.html">funded research projects</a>.</p>
         </header>
-        <h3>Advanced RL for Quadrupeds robots developed for Police</h3>
-        <p>This project focuses on developing advanced reinforcement learning (RL) algorithms for autonomous quadruped robots tailored for police operations. The robots are designed to navigate complex terrains, assist in surveillance, and support search-and-rescue missions. The integration of AI-driven decision-making enhances adaptability, efficiency, and real-time responsiveness in dynamic law enforcement scenarios.</p>
-        
-        <h3>Learning-based MPC for quadruped robots developed for police</h3>
-        <p>This project develops learning-based Model Predictive Control (MPC) strategies for quadruped robots designed to assist police in real-world missions. The approach combines data-driven learning with predictive control to ensure agile, stable, and adaptive locomotion across unstructured environments. These robots enhance operational safety and efficiency in surveillance, search, and rescue tasks for law enforcement.</p>
-
-        <h3>Reinforcement Fine Tuning of Large Language Model</h3>
-        <p>This project focuses on Reinforcement Learning-based Fine-Tuning (RLFT) of Large Language Models (LLMs) to align model behavior with desired objectives. By integrating reward-driven optimization, the approach enhances performance, safety, and task-specific adaptability of LLMs. The project aims to improve model reliability and usefulness across diverse real-world applications.You should explore different methods of fine tuning of pre-trained LLMs (Deepseek, Gemma) including PPO and GRPO. </p>
-
-        <h3>Remaining useful life estimation for an under water vehicle</h3>
-        <p>This project focuses on estimating the Remaining Useful Life (RUL) of underwater vehicles using data-driven and physics-informed models. The approach enables early prediction of system degradation, ensuring mission reliability and reducing maintenance costs. Accurate RUL estimation enhances operational safety and extends the service life of autonomous underwater platforms.</p>
-
-        <h3>Physics informed neural networks and scientific machine learning for Li-ion batteries</h3>
-        <p>This project leverages Physics-Informed Neural Networks (PINNs) and other scientific ML approaches to model and predict the behavior of Li-ion batteries with improved accuracy and efficiency. By embedding electrochemical principles into neural network training, the approach ensures physically consistent and data-efficient learning. The framework aims to enhance battery management, diagnostics, and lifetime prediction in real-world applications.</p>
-
-        <h3>Statistical analysis of spring faillures in LHB coaches of Indian railway</h3>
-        <p>This project involves statistical analysis of spring failures in LHB coaches of the Indian Railways to identify key failure patterns and contributing factors. The study uses historical data and probabilistic models to assess reliability and predict failure trends. Insights from the analysis aim to improve maintenance strategies and enhance passenger safety.</p>
-
-        <h3>Adaptive and intelligent perception system by integrating reinforcement learning with computer vision</h3>
-        <p>This project explores the integration of reinforcement learning (RL) techniques in computer vision tasks to enable adaptive and intelligent perception systems. RL-driven models are trained to optimize decision-making in dynamic visual environments, improving performance in tasks like object detection, tracking, and scene understanding. The approach enhances the system's ability to learn from interactions and adapt to complex real-world scenarios.</p>
+        <div class="row gy-4">
+          <div class="col-md-6 col-lg-4"><div class="sp-proj">
+            <span class="sp-tag">Robotics · RL</span>
+            <h5>Advanced RL for quadruped robots for police</h5>
+            <p>Reinforcement learning algorithms that let quadruped robots navigate complex terrain and support surveillance and search-and-rescue missions.</p><p class="sp-link">Part of <a href="./research_projects.html#iquap">IQuaP (ANRF)</a></p>
+          </div></div>
+          <div class="col-md-6 col-lg-4"><div class="sp-proj">
+            <span class="sp-tag">Robotics · MPC</span>
+            <h5>Learning-based MPC for quadruped robots for police</h5>
+            <p>Learning-based model predictive control for agile, stable and adaptive locomotion in unstructured environments.</p><p class="sp-link">Part of <a href="./research_projects.html#iquap">IQuaP (ANRF)</a> · see <a href="./deep_mpc.html">Deep MPC</a></p>
+          </div></div>
+          <div class="col-md-6 col-lg-4"><div class="sp-proj">
+            <span class="sp-tag">LLMs · RL</span>
+            <h5>Reinforcement fine-tuning of large language models</h5>
+            <p>Align pre-trained LLMs such as DeepSeek and Gemma with desired objectives through reward-driven fine-tuning, comparing methods including PPO and GRPO for performance, safety and task-specific adaptability.</p><p class="sp-link">See our <a href="./rl.html">RL course</a></p>
+          </div></div>
+          <div class="col-md-6 col-lg-4"><div class="sp-proj">
+            <span class="sp-tag">Reliability · SciML</span>
+            <h5>Remaining useful life of an underwater vehicle</h5>
+            <p>Data-driven and physics-informed models that predict the degradation of underwater vehicles early, for mission reliability and lower maintenance costs.</p><p class="sp-link">Part of the <a href="./research_projects.html#auv-rul">DRDO project</a></p>
+          </div></div>
+          <div class="col-md-6 col-lg-4"><div class="sp-proj">
+            <span class="sp-tag">SciML · Energy</span>
+            <h5>Physics-informed neural networks for Li-ion batteries</h5>
+            <p>Physics-informed neural networks (PINNs) and other scientific ML methods that embed electrochemistry into training, for battery management, diagnostics and lifetime prediction.</p><p class="sp-link">See <a href="./sciml.html">Scientific Machine Learning</a></p>
+          </div></div>
+          <div class="col-md-6 col-lg-4"><div class="sp-proj">
+            <span class="sp-tag">Reliability · Statistics</span>
+            <h5>Spring failures in LHB coaches of Indian Railways</h5>
+            <p>Statistical analysis of historical failure data with probabilistic models, to find failure patterns and their causes and to improve maintenance and passenger safety.</p>
+          </div></div>
+          <div class="col-md-6 col-lg-4"><div class="sp-proj">
+            <span class="sp-tag">Vision · RL</span>
+            <h5>Adaptive perception with RL and computer vision</h5>
+            <p>Reinforcement learning for detection, tracking and scene understanding, so that perception systems adapt to dynamic, real-world scenes.</p>
+          </div></div>
+        </div>
+        <div class="sp-apply">
+          <h4>Want to work on one of these?</h4>
+          <p>IIT Kharagpur students: email <a href="mailto:pkmishra@ai.iitkgp.ac.in?subject=Student%20project%20at%20RHPI%20Lab">pkmishra@ai.iitkgp.ac.in</a> with the subject "Student project at RHPI Lab". Say which kind of project (review, reproduce or research), which topic, how long you have, and attach your CV. A tutorial exercise you have solved helps a lot.</p>
+          <p class="sp-note">Looking for a PhD instead? See <a href="./index.html#join">how to join the lab</a>.</p>
+        </div>
       </div>
-    </section> 
- 
+    </section>
+
     <section id="Ethics">
       <div class="container" data-aos="fade-up">
-  
-        <header class="section-header">        
+        <header class="section-header">
           <h3>Ethics and plagiarism</h3>
-        </header>  
-          <ul> 
-            <li>Please refer to the <a href = "https://cis.ieee.org/publications/ieee-transactions-on-artificial-intelligence/plagiarism-and-ethical-issues">guidelines</a> for the issues related to plagiarism.</li>
-            <li>The use of artificial intelligence (AI)-generated text in an article shall be disclosed in the acknowledgements section of
-              any type of report submitted by students.</li>
-            <li>Refer to the following article for detailed guidelines on the use of Gen-AI:
-              S. Das, S. Iyer, P. A. Nandan, and A. Prasad. <a href = "https://zenodo.org/records/13254584">Maximising benefits, mitigating risks: Generative AI for educational, research and development practices</a>, August 2024.
-            </li>  
-          </ul>  
-          
-        
+        </header>
+        <div class="sp-box">
+          <ul class="mb-0">
+            <li>Follow the IEEE <a href="https://cis.ieee.org/publications/ieee-transactions-on-artificial-intelligence/plagiarism-and-ethical-issues">guidelines on plagiarism and ethical issues</a>.</li>
+            <li>Disclose any use of AI-generated text in the acknowledgements of every report you submit.</li>
+            <li>For detailed guidance on using generative AI, read S. Das, S. Iyer, P. A. Nandan and A. Prasad, <a href="https://zenodo.org/records/13254584">Maximising benefits, mitigating risks: Generative AI for educational, research and development practices</a>, August 2024.</li>
+          </ul>
+        </div>
       </div>
-    </section> 
-  
+    </section>
+
     <!-- <section id="grading">
       <div class="container" data-aos="fade-up">
   
