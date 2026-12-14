@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Portfolio Details - BizPage Bootstrap Template</title>
-  <meta content="" name="description">
+  <title>Research projects – RHPI Lab, IIT Kharagpur</title>
+  <meta content="Funded research projects of RHPI Lab, IIT Kharagpur: intelligent quadruped robots (ANRF), safe and robust learning for dynamical systems (SRIC), and reliability of autonomous underwater vehicles (DRDO)." name="description">
   <meta content="" name="keywords">
 
   <!-- Favicons -->
@@ -35,6 +35,18 @@
   * Author: BootstrapMade.com
   * License: https://bootstrapmade.com/license/
   ======================================================== -->
+  <style>
+    .rp-intro { padding: 30px 0 0; } .rp-intro .lead-in { font-size: 17px; color: #444; max-width: 860px; }
+    .rp-proj { padding: 40px 0; }
+    .rp-proj h3 { font-size: 24px; font-weight: 700; color: #111; }
+    .rp-meta { color: #555; font-size: 15px; }
+    .rp-tag { display: inline-block; background: #e3f7ec; color: #13a456; font-weight: 700; font-size: 12px; border-radius: 50px; padding: 2px 10px; margin-right: 6px; }
+    .rp-tag.on { background: #e6eefb; color: #1f6fd1; }
+    .rp-img { border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,.12); }
+    .rp-icon { height: 260px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0c2340, #13406b 60%, #0f5f4a); }
+    .rp-icon i { font-size: 96px; color: #5ef0a0; }
+    .rp-links { font-size: 14px; font-weight: 600; }
+  </style>
 </head>
 
 <body>
@@ -51,11 +63,11 @@
 
           <nav id="navbar" class="navbar">
             <ul>
-              <li><a class="nav-link scrollto active" href="./index.html">Home</a></li>
+              <li><a class="nav-link scrollto" href="./index.html">Home</a></li>
               <!-- <li class="dropdown"><a class="nav-link scrollto "><span>Prabhat K Mishra</span> <i class="bi bi-chevron-down"></i></a> -->
-              <li><a class="nav-link scrollto active" href="./people.html">People</a></li>  
+              <li><a class="nav-link scrollto" href="./people.html">People</a></li>  
               <!-- <li><a class="nav-link scrollto " href="./research.html">Research</a></li> -->
-              <li class="dropdown"><a class="nav-link scrollto "><span>Research</span> <i class="bi bi-chevron-down"></i></a>
+              <li class="dropdown"><a class="nav-link scrollto active"><span>Research</span> <i class="bi bi-chevron-down"></i></a>
                 <ul> 
                   <li><a class="nav-link scrollto " href="./research_projects.html">Projects</a></li>  
                   <li><a class="nav-link scrollto " href="./publications.html">Publications</a></li>
@@ -63,7 +75,7 @@
                   <li><a class="nav-link scrollto" href="./stochastic_mpc.html">Stochastic MPC</a></li>
                 </ul>
                </li>
-               <li><a class="nav-link scrollto active" href="./resources.html">Facilities</a></li>
+               <li><a class="nav-link scrollto" href="./resources.html">Facilities</a></li>
                <li class="dropdown"><a class="nav-link scrollto "><span>Training</span> <i class="bi bi-chevron-down"></i></a>
                 <ul>
                   <li><a class="nav-link scrollto " href="./robot_autonomy.html">AI/ML for Robot autonomy</a></li>
@@ -93,7 +105,7 @@
           <h2>Projects</h2>
           <ol>
             <li><a href="index.html">Home</a></li>
-            <li><a href="">Research</a></li>
+            <li>Research</li>
             <li>Projects</li>
           </ol>
         </div>
@@ -101,124 +113,55 @@
       </div>
     </section><!-- Breadcrumbs Section -->
 
-    <!-- ======= Portfolio Details Section ======= -->
-    <section id="portfolio-details" class="portfolio-details">
+    <section class="rp-intro">
       <div class="container">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-6">
-            <div class="portfolio-details-slider swiper">
-              <div class="swiper-wrapper align-items-center">
-
-                <!-- <div class="swiper-slide"> -->
-                  <img src="assets/img/Projects/IQuaP.webp" alt="">
-                <!-- </div> -->
-
-                <!-- <div class="swiper-slide">
-                  <img src="assets/img/portfolio/portfolio-details-2.jpg" alt="">
-                </div> -->
-
-                <!-- <div class="swiper-slide">
-                  <img src="assets/img/portfolio/portfolio-details-3.jpg" alt="">
-                </div> -->
-
-              </div>
-              <div class="swiper-pagination"></div>
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <div class="portfolio-info">
-              <h3>IQuaP: Intelligent Quadrupeds for Police</h3>
-              <ul>
-                <!-- <li><strong>Title</strong>: IQuaP: Intelligent Quadrupeds for Police</li> -->
-                <li><strong>Sponsor</strong>: DST</li>
-                <!-- <li><strong>Project date</strong>: 01 March, 2020</li> -->
-                <!-- <li><strong>Project URL</strong>: <a href="#">www.example.com</a></li> -->
-              </ul>
-            </div>
-            <div class="portfolio-description">
-              <h2>Abstract</h2>
-              <p>
-                Policing agencies increasingly face complex challenges requiring technological solutions to 
-                enhance operational efficiency and safety. Dogs are the oldest friends of humans and
-                therefore they helped human civilization to evolve by providing emotional companionship and
-                alarming about the possible threat or intruders. The natural instincts of dogs have also helped
-                police personnels in surveillance and investigation. In the modern era, dogs are replaced by
-                quadruped robots. This project aims to develop an advanced quadruped robotic system
-                tailored for police use, capable of efficient autonomous navigation in rough terrain. The
-                project combines cutting-edge robotics, artificial intelligence, and control systems to address
-                critical demands in modern law enforcement, including search and rescue, surveillance, and
-                hazardous environment assessment.
-              </p>
-            </div>
-          </div>
-
-        </div>
-
+        <p class="lead-in">Our funded projects connect the lab's theory (learning-based control with guarantees) to robots and vehicles that must work outside the lab.</p>
       </div>
-    </section><!-- End Portfolio Details Section -->
+    </section>
 
-    <!-- ======= Portfolio Details Section ======= -->
-    <section id="portfolio-details-2" class="portfolio-details">
-      <div class="container">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-6">
-            <div class="portfolio-details-slider swiper">
-              <div class="swiper-wrapper align-items-center">
-
-                <!-- <div class="swiper-slide"> -->
-                  <img src="assets/img/Projects/safe_learning_lab.webp" alt="">
-                <!-- </div> -->
-
-                <!-- <div class="swiper-slide">
-                  <img src="assets/img/portfolio/portfolio-details-2.jpg" alt="">
-                </div> -->
-
-                <!-- <div class="swiper-slide">
-                  <img src="assets/img/portfolio/portfolio-details-3.jpg" alt="">
-                </div> -->
-
-              </div>
-              <div class="swiper-pagination"></div>
-            </div>
+    <section id="iquap" class="rp-proj">
+      <div class="container" data-aos="fade-up">
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-5"><img src="assets/img/Projects/IQuaP.webp" class="img-fluid rp-img" alt="Quadruped robot for the IQuaP project" loading="lazy"></div>
+          <div class="col-lg-7">
+            <h3>IQuaP: Intelligent Quadrupeds for Police</h3>
+            <p class="rp-meta"><span class="rp-tag">Principal Investigator</span> Prime Minister Early Career Research Grant, Anusandhan National Research Foundation (ANRF)</p>
+            <p>Quadruped robots can go where police personnel and wheeled robots cannot: stairs, rubble and rough outdoor terrain. This project develops a quadruped robot for police use that navigates such terrain autonomously, for search and rescue, surveillance and the assessment of hazardous sites.</p>
+            <p>It brings together robotics, AI and control: reinforcement learning for locomotion and learning-based model predictive control for agile, stable and safe motion.</p>
+            <p class="rp-links">Related: <a href="./projects.html">student projects on RL and learning-based MPC for quadrupeds</a> · <a href="./resources.html">our robots</a></p>
           </div>
-
-          <div class="col-lg-6">
-            <div class="portfolio-info">
-              <h3>Safe and robust learning for dynamical systems under uncertainties</h3>
-              <ul>
-                <!-- <li><strong>Title</strong>: Safe and robust learning for dynamical systems under uncertainties</li> -->
-                <li><strong>Sponsor</strong>: SRIC, IIT Kharagpur</li>
-                <!-- <li><strong>Project date</strong>: 01 March, 2020</li> -->
-                <!-- <li><strong>Project URL</strong>: <a href="#">www.example.com</a></li> -->
-              </ul>
-            </div>
-            <div class="portfolio-description">
-              <h2>Abstract</h2>
-              <p>
-                Deep learning based tools are getting tremendous popularity in decision making and
-                  planning problems but they also receive criticism from the mathematicians due to the lack
-                  of their interpretability and the automation industry professionals due to the lack of safety
-                  guarantees, which further prohibits their quick adoption in real-time applications involving
-                  safety of humans and hardware components. This project aims to advance the theory of safe
-                  learning by providing mathematical guarantees and to overcome the practical challenges through
-                  experiments. We are interested in combining optimization based control theoretic tools with
-                  deep learning based data-driven tools in such a way that the impact of uncertainties can be
-                  minimized. This project also aims to develop a laboratory equipped with autonomous ground
-                  and air vehicles, and a simulation environment for the benchmarking and validation of the
-                  theoretical outcomes of this project.
-              </p>
-            </div>
-          </div>
-
         </div>
-
       </div>
-    </section><!-- End Portfolio Details Section -->
+    </section>
+
+    <section id="safe-learning" class="rp-proj section-bg">
+      <div class="container" data-aos="fade-up">
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-5"><img src="assets/img/Projects/safe_learning_lab.webp" class="img-fluid rp-img" alt="Autonomous ground and aerial vehicles in the safe learning lab" loading="lazy"></div>
+          <div class="col-lg-7">
+            <h3>Safe and robust learning for dynamical systems under uncertainties</h3>
+            <p class="rp-meta"><span class="rp-tag">Principal Investigator</span> Faculty Startup Research Grant, SRIC, IIT Kharagpur</p>
+            <p>Deep learning is increasingly used for decision making and planning, but its lack of interpretability and of safety guarantees prevents its use where humans and hardware are at risk. This project develops the theory of safe learning, combining optimization-based control with data-driven deep learning so that uncertainty cannot compromise safety, and tests it in experiments.</p>
+            <p>The project also set up a laboratory of autonomous ground and aerial vehicles, with a simulation environment for benchmarking.</p>
+            <p class="rp-links">Outcomes: <a href="./deep_mpc.html">Deep MPC</a> (IEEE TAC 2025) · <a href="./stochastic_mpc.html">Stochastic MPC and modern AI</a> · <a href="./publications.html">publications</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="auv-rul" class="rp-proj">
+      <div class="container" data-aos="fade-up">
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-5"><div class="rp-icon"><i class="bi bi-water" aria-hidden="true"></i></div></div>
+          <div class="col-lg-7">
+            <h3>Reliability-based remaining useful life estimation for autonomous underwater vehicles</h3>
+            <p class="rp-meta"><span class="rp-tag">Co-Principal Investigator</span> DFTM, DRDO, Ministry of Defence · <span class="rp-tag on">Ongoing</span></p>
+            <p>An autonomous underwater vehicle is built from many components that wear out at different rates. This project develops an advanced reliability-based framework to estimate the remaining useful life of such multi-component vehicles, so that maintenance can be planned before a failure ends a mission.</p>
+            <p class="rp-links">Related: <a href="./sciml.html">Scientific machine learning</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
 
   </main><!-- End #main -->
 
