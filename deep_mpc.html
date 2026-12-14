@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Deep MPC: learning-based control with safety guarantees – RHPI Lab, IIT Kharagpur</title>
+  <meta name="description" content="Deep MPC explained for students: how a neural network and model predictive control share the controls, an interactive demo, a prerequisite roadmap, a Colab tutorial and the papers.">
+  <link rel="canonical" href="https://rhpilab.in/deep_mpc.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rhpilab.in/deep_mpc.html">
+  <meta property="og:title" content="Deep MPC: learning to control without losing safety">
+  <meta property="og:description" content="How Deep MPC works, an interactive demo, prerequisites, a Colab tutorial and the papers.">
+  <meta property="og:image" content="https://rhpilab.in/assets/img/Projects/deep_mpc.webp">
+
+  <!-- Favicons -->
+  <link href="assets/img/apple-touch-icon.png" rel="icon" type="image/png">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i|Montserrat:300,400,500,700" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/academicons-1.7.0/css/academicons.min.css">
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
+
+  <style>
+    .dmpc section { padding: 50px 0; }
+    .dmpc h2 { font-size: 28px; font-weight: 700; margin-bottom: 8px; color: #111; }
+    .dmpc .kicker { color: #13a456; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; font-size: 13px; margin-bottom: 4px; }
+    .dmpc .lead-in { font-size: 17px; color: #444; max-width: 860px; }
+    .dmpc p, .dmpc li { color: #444; }
+    .dmpc h4, .dmpc h5 { color: #1d2733; }
+    #dmpc-hero { background: linear-gradient(135deg, #0c2340 0%, #13406b 60%, #0f5f4a 100%); color: #fff; padding: 60px 0 50px; }
+    #dmpc-hero h1 { color: #fff; font-size: 40px; font-weight: 700; line-height: 1.2; }
+    #dmpc-hero h1 span { color: #5ef0a0; }
+    #dmpc-hero p { color: #dbe6f2; font-size: 18px; }
+    #dmpc-hero .btn-dm { display: inline-block; margin: 6px 8px 6px 0; padding: 9px 22px; border-radius: 50px; font-weight: 600; font-size: 15px; text-decoration: none; }
+    #dmpc-hero .btn-dm.primary { background: #18d26e; color: #fff; }
+    #dmpc-hero .btn-dm.ghost { border: 2px solid #9fd8ff; color: #fff; }
+    #dmpc-hero .btn-dm:hover { opacity: .9; }
+    #dmpc-hero figure { background: #fff; border-radius: 10px; padding: 10px; margin: 0; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    #dmpc-hero figcaption { color: #555; font-size: 13px; padding: 6px 4px 0; }
+    .eq-box { background: #f6f9fc; border-left: 4px solid #18d26e; padding: 14px 18px; border-radius: 4px; margin: 16px 0; overflow-x: auto; }
+    .known { color: #1f6fd1; font-weight: 700; } .unknown { color: #d63c3c; font-weight: 700; }
+    .cmp-card { background: #fff; border-radius: 10px; padding: 22px; height: 100%; box-shadow: 0 2px 15px rgba(0,0,0,.07); border-top: 5px solid #ccc; }
+    .cmp-card h4 { font-size: 19px; font-weight: 700; }
+    .cmp-card.mpc { border-top-color: #d63c3c; } .cmp-card.dl { border-top-color: #e08a00; } .cmp-card.dm { border-top-color: #18d26e; }
+    .cmp-card ul { padding-left: 18px; margin-bottom: 0; } .cmp-card li { margin-bottom: 6px; }
+    .step { display: flex; gap: 18px; margin-bottom: 26px; }
+    .step-num { flex: 0 0 46px; height: 46px; border-radius: 50%; background: #18d26e; color: #fff; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+    .step h4 { font-size: 20px; font-weight: 700; margin: 8px 0 6px; }
+    .step .why { font-size: 14px; color: #13a456; font-weight: 600; }
+    .step details { margin-top: 6px; } .step summary { cursor: pointer; color: #1f6fd1; font-weight: 600; font-size: 14px; }
+    #dmpc-demo-app { background: #fff; border-radius: 12px; box-shadow: 0 2px 20px rgba(0,0,0,.08); padding: 20px; }
+    #dmpc-track { width: 100%; height: 150px; display: block; }
+    .dmpc-plot { width: 100%; height: 200px; display: block; }
+    .dmpc-ctrl label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 2px; }
+    .dmpc-ctrl input[type=range] { width: 100%; accent-color: #18d26e; }
+    .dmpc-ctrl .val { font-weight: 700; color: #13a456; }
+    .dmpc-legend span { display: inline-block; margin-right: 14px; font-size: 13px; }
+    .dmpc-legend i { display: inline-block; width: 18px; height: 4px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
+    .dmpc-metric { font-size: 14px; padding: 8px 12px; border-radius: 6px; margin-bottom: 6px; }
+    .dmpc-metric.deep { background: #eaf2fc; } .dmpc-metric.tube { background: #fcecec; }
+    .dmpc-warn { font-size: 14px; background: #fff7d6; border-radius: 6px; padding: 8px 12px; margin-top: 8px; }
+    .dmpc-warn.bad { background: #fde2e2; color: #8a1f1f; }
+    #dmpc-run { background: #18d26e; color: #fff; border: 0; border-radius: 50px; padding: 7px 20px; font-weight: 600; }
+    .guar { background: #fff; border-radius: 10px; padding: 20px; height: 100%; box-shadow: 0 2px 15px rgba(0,0,0,.07); }
+    .guar i { font-size: 28px; color: #18d26e; } .guar h5 { font-weight: 700; margin-top: 8px; }
+    .road { border-collapse: separate; border-spacing: 0; width: 100%; }
+    .road th { background: #13406b; color: #fff; padding: 10px 12px; font-size: 14px; }
+    .road td { padding: 10px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top; font-size: 15px; }
+    .road tr:nth-child(even) td { background: #f8fafb; }
+    .road .lvl { font-size: 11px; font-weight: 700; text-transform: uppercase; border-radius: 50px; padding: 2px 9px; white-space: nowrap; }
+    .lvl.core { background: #e3f7ec; color: #13a456; } .lvl.deep { background: #e6eefb; color: #1f6fd1; }
+    .nb-map { columns: 2; column-gap: 30px; padding-left: 20px; } .nb-map li { break-inside: avoid; margin-bottom: 4px; }
+    .paper { background: #fff; border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 2px 12px rgba(0,0,0,.06); display: flex; gap: 16px; }
+    .paper .ord { flex: 0 0 34px; height: 34px; border-radius: 50%; background: #13406b; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .paper h5 { font-size: 17px; font-weight: 700; margin-bottom: 2px; } .paper .venue { color: #777; font-size: 14px; }
+    .paper .read-for { font-size: 15px; margin: 6px 0 4px; }
+    .paper a.pl { font-size: 13px; font-weight: 600; margin-right: 12px; }
+    .dir { background: #fff; border-radius: 10px; padding: 18px; height: 100%; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    .dir h5 { font-size: 17px; font-weight: 700; }
+    @media (max-width: 767px) { #dmpc-hero h1 { font-size: 30px; } .nb-map { columns: 1; } }
+  </style>
+  <!-- MathJax for equations -->
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'global' } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="fixed-top d-flex align-items-center">
+    <div class="container-fluid">
+
+      <div class="row justify-content-center align-items-center">
+        <div class="col-xl-11 d-flex align-items-center justify-content-between">
+          <a href="index.html" class="logo"><img src="assets/img/lab_logo.png" alt="RHPI Lab logo" class="img-fluid"></a>
+
+          <nav id="navbar" class="navbar">
+            <ul>
+              <li><a class="nav-link scrollto" href="./index.html">Home</a></li>
+              <li><a class="nav-link scrollto" href="./people.html">People</a></li>
+              <li class="dropdown"><a class="nav-link scrollto active"><span>Research</span> <i class="bi bi-chevron-down"></i></a>
+                <ul>
+                  <li><a class="nav-link scrollto" href="./research_projects.html">Projects</a></li>
+                  <li><a class="nav-link scrollto" href="./publications.html">Publications</a></li>
+                  <li><a class="nav-link scrollto" href="./deep_mpc.html">Deep MPC</a></li>
+                </ul>
+              </li>
+              <li><a class="nav-link scrollto" href="./resources.html">Facilities</a></li>
+              <li class="dropdown"><a class="nav-link scrollto"><span>Training</span> <i class="bi bi-chevron-down"></i></a>
+                <ul>
+                  <li><a class="nav-link scrollto" href="./rl.html">Reinforcement Learning</a></li>
+                  <li><a class="nav-link scrollto" href="./robot_autonomy.html">AI/ML for Robot autonomy</a></li>
+                  <li><a class="nav-link scrollto" href="./cps.html">AI for Cyber Physical Systems</a></li>
+                  <li><a class="nav-link scrollto" href="./la_ug.html">Linear Algebra for AI (UG)</a></li>
+                  <li><a class="nav-link scrollto" href="./la.html">Linear Algebra for AI/ML</a></li>
+                  <li><a class="nav-link scrollto" href="./sciml.html">Scientific Machine Learning</a></li>
+                  <li><a class="nav-link scrollto" href="./projects.html">Student Projects</a></li>
+                </ul>
+              </li>
+              <li><a class="nav-link scrollto" href="#footer">Contact</a></li>
+            </ul>
+            <i class="bi bi-list mobile-nav-toggle"></i>
+          </nav>
+          <!-- .navbar -->
+        </div>
+      </div>
+
+    </div>
+  </header><!-- End Header -->
+
+  <main id="main" class="dmpc">
+
+    <!-- spacer under the fixed header, as on the other pages -->
+    <section class="breadcrumbs" style="padding:0">
+      <div class="container"></div>
+    </section>
+
+    <!-- ======= Hero ======= -->
+    <section id="dmpc-hero">
+      <div class="container">
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-6">
+            <p class="kicker" style="color:#5ef0a0">Research · For students</p>
+            <h1>Deep MPC: learning to control, <span>without losing safety</span></h1>
+            <p>A neural network learns what our model of a robot gets wrong. A model predictive controller keeps the robot within its limits while the network is still learning. This page explains how the two share the controls, lets you play with it, and tells you what to learn before working on it.</p>
+            <a class="btn-dm primary" href="#dmpc-demo">Try the demo</a>
+            <a class="btn-dm ghost" href="https://colab.research.google.com/github/RHPILab/rhpilab.github.io/blob/main/assets/Research/Deep%20MPC/Deep_MPC_tutorial.ipynb">Open the Colab tutorial</a>
+            <a class="btn-dm ghost" href="#dmpc-papers">Read the papers</a>
+          </div>
+          <div class="col-lg-6">
+            <figure>
+              <img src="assets/img/Projects/deep_mpc.webp" alt="Deep MPC architecture: a reference governor and tracking MPC in the main loop with a neural network whose output layer adapts every step, and a training thread that retrains the hidden layers" class="img-fluid">
+              <figcaption>Deep MPC architecture. Main loop: reference governor, tracking MPC and a neural network whose output layer adapts at every step. Training thread: retrains the hidden layers from a replay buffer.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= The problem ======= -->
+    <section id="dmpc-problem">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">The problem</p>
+        <h2>Our model is never quite right</h2>
+        <p class="lead-in">Picture a small four-wheeled robot driving down a row of crops. Physics gives us a good model of how it moves when its wheels push. What we don't know is the rolling resistance of the soil, which changes with mud, slope and speed. Deep MPC is built for exactly this split: a part we know, plus an unknown part that acts through the same channel as our controls.</p>
+        <div class="eq-box">
+          \[ x_{t+1} \;=\; \underbrace{f(x_t) + g(x_t)\,u_t}_{\color{#1f6fd1}{\text{known model}}} \;+\; \underbrace{g(x_t)\,h(x_t)}_{\color{#d63c3c}{\text{unknown}}},\qquad \|u_t\|_\infty \le u_{\max},\quad x_t \in \mathcal X \]
+        </div>
+        <p>Here \(x_t\) is the state (position, heading, speed, ...), \(u_t\) the control (left and right wheel forces), <span class="known">\(f, g\)</span> our physics model and <span class="unknown">\(h\)</span> the unknown force. Because \(h\) enters through \(g\), just like \(u\), it is called a <em>matched</em> uncertainty: if we knew \(h(x)\), we could simply cancel it by adding \(-h(x)\) to our control. Deep MPC tries to learn that cancellation with a neural network, while respecting hard limits on the state and the control at all times.</p>
+      </div>
+    </section>
+
+    <!-- ======= Why ======= -->
+    <section id="dmpc-why" class="section-bg">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">Why combine them?</p>
+        <h2>MPC is safe, deep learning is flexible. Deep MPC wants both.</h2>
+        <div class="row gy-4 mt-2">
+          <div class="col-md-4"><div class="cmp-card mpc">
+            <h4>MPC alone</h4>
+            <ul>
+              <li>Plans a few seconds ahead at every step and respects hard limits on the state and the controls.</li>
+              <li>But it plans with the wrong model. A robust version (tube MPC) stays safe by keeping margins, yet it still tracks poorly and can settle with an offset.</li>
+            </ul>
+          </div></div>
+          <div class="col-md-4"><div class="cmp-card dl">
+            <h4>Deep learning alone</h4>
+            <ul>
+              <li>Can approximate almost any unknown function, and keep improving from data collected during operation.</li>
+              <li>But nothing stops it from doing something unsafe while it is still learning. In adaptive control, unbounded learned weights can "drift"; a crash of the X-15 research aircraft in 1967 is the classic warning.</li>
+            </ul>
+          </div></div>
+          <div class="col-md-4"><div class="cmp-card dm">
+            <h4>Deep MPC</h4>
+            <ul>
+              <li>The network learns to cancel the unknown force, with its output kept bounded by design.</li>
+              <li>MPC knows exactly what the network is doing and keeps the system inside its limits during learning.</li>
+              <li>Result: constraint satisfaction and input-to-state stability, with better tracking than tube MPC.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= How it works ======= -->
+    <section id="dmpc-how">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">How it works</p>
+        <h2>Deep MPC in five steps</h2>
+        <p class="lead-in mb-4">The first three steps happen once, before the robot moves. Steps 4 and 5 run while it operates: step 4 at every time step, step 5 occasionally in the background. Each step has an optional "math" box with the exact equations from the papers.</p>
+
+        <div class="step"><div class="step-num">1</div><div>
+          <h4>Measure how wrong the model can be</h4>
+          <p>Drive the system around its operating region and log states and controls. Whatever the known model failed to predict is the effect of the unknown force. The largest values tell us how big a disturbance MPC must tolerate, \(w_{\max}\), and how much control the network will need to cancel it, \(u^a_{\max}\). A manufacturer's rating, such as an aircraft's maximum crosswind, can serve the same purpose.</p>
+          <p class="why">Why: everything later is sized from these two numbers.</p>
+          <details><summary>Show the math</summary>
+            <div class="eq-box">\[ w = x_{j+1} - f(x_j) - g(x_j)\,u_j,\qquad w^a = g(x_j)^\dagger w,\qquad w_{\max} = \max \|w\|,\quad u^a_{\max} = \max \|w^a\|_\infty \]</div>
+            <p>\(g^\dagger = (g^\top g)^{-1} g^\top\) is the pseudo-inverse; it converts the state error into "units of control" (Algorithm 1 of the ICC 2025 paper).</p>
+          </details>
+        </div></div>
+
+        <div class="step"><div class="step-num">2</div><div>
+          <h4>Split the controls between learning and planning</h4>
+          <p>The applied control is the sum of two parts: \(u_t = u^a_t + u^m_t\). The network's part \(u^a_t\) is capped at \(u^a_{\max}\); MPC plans its future moves with what remains, \(\bar u = u_{\max} - u^a_{\max}\). This split matters a lot. Give learning too little and it cannot cancel the unknown force, so Deep MPC is no better than tube MPC. Give it too much and MPC is left with too little authority to plan a safe route.</p>
+          <p class="why">Why: the total control is limited, so learning and planning must share it. You will see this trade-off in the demo below.</p>
+        </div></div>
+
+        <div class="step"><div class="step-num">3</div><div>
+          <h4>Plan a safe route in advance (reference governor)</h4>
+          <p>Using only the known model, solve one long optimization problem that takes the robot from its start to its target. Its limits are deliberately <em>tightened</em> (made stricter than the real ones), so the route keeps a safety margin from every boundary. The real robot will wander around this route because of the unknown force; the margin makes sure that the "tube" around the route still lies within the true limits.</p>
+          <details><summary>Show the math</summary>
+            <div class="eq-box">\[ \min_{u^r_0,\dots,u^r_{N-1}} \sum_{i=0}^{N-1} \|x^r_i\|_Q^2 + \|u^r_i\|_R^2 \quad \text{s.t.}\quad x^r_0 = x_0,\; x^r_N = 0,\; x^r_{i+1} = f(x^r_i) + g(x^r_i)u^r_i,\; x^r_i \in \mathcal X_r \subset \mathcal X,\; u^r_i \in \mathcal U_r \subset \bar{\mathcal U} \]</div>
+            <p>In the papers' experiments the limits are tightened by a factor of 0.9. Computing tight, cheap margins for nonlinear systems is still an open research question.</p>
+          </details>
+        </div></div>
+
+        <div class="step"><div class="step-num">4</div><div>
+          <h4>At every step: learn a little, then plan</h4>
+          <p>The network's hidden layers turn the state into features \(\phi(x)\) whose last layer uses a bounded activation (tanh). The network's output is \(u^a_t = -K_t^\top \phi(x_t)\). At each step only the output layer \(K_t\) is updated. The update compares where the robot actually went with where the known model said it would go. The leftover error, \(\tilde u = u^a + h\), is the part of the unknown force not yet cancelled, and the update pushes \(K_t\) to shrink it. A projection keeps \(K_t\) inside a fixed ball, so the network's output can never exceed \(u^a_{\max}\).</p>
+          <p>Then MPC solves a short tracking problem: follow the safe route over the next few steps. MPC is told the network's current output: its first move must satisfy \(u^m_t + u^a_t \in \mathcal U\), so together they never exceed the actuator limits. MPC needs no state constraints online, so this problem is always feasible.</p>
+          <p class="why">Why: the fast, simple update on the last layer is what makes the stability proof possible.</p>
+          <details><summary>Show the math</summary>
+            <div class="eq-box">\[ \tilde u_{t-1} = g(x_{t-1})^\dagger\big(x_t - f(x_{t-1}) - g(x_{t-1})\,u^m_{t-1}\big),\qquad \bar K_t = K_{t-1} + \frac{\theta}{\|\phi(x_{t-1})\|^2}\,\phi(x_{t-1})\,\tilde u_{t-1}^\top \]
+            \[ K^{(i)}_t = \begin{cases} \bar K^{(i)}_t &amp; \|\bar K^{(i)}_t\| \le \bar W_i \\ \bar W_i\, \bar K^{(i)}_t / \|\bar K^{(i)}_t\| &amp; \text{otherwise} \end{cases} \qquad 0 < \theta < 1 \]
+            \[ \min_{u_{t|t},\dots,u_{t+N-1|t}} \; \|x_{t+N|t} - x^r_{t+N}\|^2_{Q_f} + \sum_{i=0}^{N-1} \|x_{t+i|t} - x^r_{t+i}\|_Q^2 + \|u_{t+i|t} - u^r_{t+i}\|_R^2 \]
+            \[ \text{s.t.}\quad x_{t|t} = x_t,\quad u_{t|t} + u^a_t \in \mathcal U,\quad x_{t+i+1|t} = f(x_{t+i|t}) + g(x_{t+i|t})\,u_{t+i|t},\quad u_{t+i|t} \in \bar{\mathcal U}\ (i \ge 1) \]</div>
+            <p>The first element of \(\phi\) is 1 (the bias), so \(\|\phi\| \ge 1\) and the update never divides by zero.</p>
+          </details>
+        </div></div>
+
+        <div class="step"><div class="step-num">5</div><div>
+          <h4>In the background: retrain the hidden layers</h4>
+          <p>Adapting only the last layer works with whatever features the hidden layers happen to give. To learn better features, every step's pair (state, network output) goes into a replay buffer. The buffer keeps a diverse set of points by maximising the smallest singular value of the stored data. Every so often a second copy of the network, in a separate training thread (another computer or a remote server), retrains the hidden layers on a batch from the buffer, with the output layer frozen at its current value. When training finishes, the new hidden layers are copied into the network running the robot.</p>
+          <p>The labels come from the adaptive controller itself, so this is self-supervised, and it runs on two timescales: the output layer adapts every step, the hidden layers occasionally. Right after each swap, the leftover error \(\tilde u\) shows a small spike while \(K_t\) readjusts to the new features; the spikes shrink with each training.</p>
+          <details><summary>Show the math</summary>
+            <div class="eq-box">\[ \mathcal L(\mathcal D_k; W_{1:L-1}) = \frac{1}{p_0} \sum_{(x,\,u^a) \in \mathcal D_k} \big\| u^a + K_{T_k}^\top \phi(x; W_{1:L-1}) \big\|^2 \]</div>
+          </details>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ======= Demo ======= -->
+    <section id="dmpc-demo" class="section-bg">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">Interactive demo</p>
+        <h2>Share the controls yourself</h2>
+        <p class="lead-in">A cart must drive from the left to the green goal on hilly ground with unknown friction, without crossing the red limits. Its wheels can push with at most 4 N. Both carts use the same route and the same MPC. The <span style="color:#1f6fd1;font-weight:700">blue</span> cart runs Deep MPC; the <span style="color:#d63c3c;font-weight:700">red</span> cart runs tube MPC (learning switched off). Move the slider to change how much of the 4 N the network may use.</p>
+        <div id="dmpc-demo-app" class="mt-3">
+          <div class="row g-3 align-items-end dmpc-ctrl">
+            <div class="col-md-5">
+              <label for="dmpc-ua">Learning authority \(u^a_{\max}\): <span class="val" id="dmpc-ua-v">1.50</span> N &nbsp;·&nbsp; left for MPC \(\bar u\): <span class="val" id="dmpc-um-v">2.50</span> N</label>
+              <input type="range" id="dmpc-ua" min="0.25" max="3.75" step="0.25" value="1.5">
+            </div>
+            <div class="col-md-4">
+              <label for="dmpc-s">Strength of the unknown force: <span class="val" id="dmpc-s-v">1.0</span>×</label>
+              <input type="range" id="dmpc-s" min="0.5" max="1.2" step="0.1" value="1">
+            </div>
+            <div class="col-md-3 text-md-end"><button id="dmpc-run" type="button"><i class="bi bi-play-fill" aria-hidden="true"></i> Run again</button></div>
+          </div>
+          <canvas id="dmpc-track" class="mt-3" aria-label="Animation of the two carts on a hilly track" role="img"></canvas>
+          <div class="row g-3 mt-1">
+            <div class="col-lg-6">
+              <div class="dmpc-legend"><span><i style="background:#1f6fd1"></i>Deep MPC</span><span><i style="background:#d63c3c"></i>Tube MPC</span><span><i style="background:#888"></i>planned route</span><span><i style="background:#13a456"></i>goal</span></div>
+              <canvas id="dmpc-plot-pos" class="dmpc-plot" aria-label="Position of each cart over time" role="img"></canvas>
+            </div>
+            <div class="col-lg-6">
+              <div class="dmpc-legend"><span><i style="background:#e08a00"></i>force to cancel, \(-h(x_t)\)</span><span><i style="background:#1f6fd1"></i>network output \(u^a_t\)</span><span><i style="background:rgba(31,111,209,.25)"></i>cap \(\pm u^a_{\max}\)</span></div>
+              <canvas id="dmpc-plot-learn" class="dmpc-plot" aria-label="Unknown force and the network's output over time" role="img"></canvas>
+            </div>
+          </div>
+          <div class="row g-2 mt-2">
+            <div class="col-md-6"><div class="dmpc-metric deep"><b style="color:#1f6fd1">Deep MPC:</b> <span id="dmpc-m-deep">…</span></div></div>
+            <div class="col-md-6"><div class="dmpc-metric tube"><b style="color:#d63c3c">Tube MPC:</b> <span id="dmpc-m-tube">…</span></div></div>
+          </div>
+          <div id="dmpc-warn" class="dmpc-warn" style="display:none"></div>
+        </div>
+        <p class="mt-3" style="font-size:14px;color:#666"><b>Things to try:</b> (1) Leave the slider at 1.5 N. The blue curve on the right climbs to meet the orange one: the network learns to cancel the unknown force, and the blue cart stops right on the goal while the red cart stops short. (2) Move it down to 0.25 N: the network is capped too tightly to cancel the force, and the two carts behave almost alike. (3) Move it up to 3.75 N: MPC is left with so little authority that even the planned route cannot brake in time. This is the case the papers' reference governor rejects as infeasible.<br>
+        <b>What this demo simplifies:</b> the model is a cart with two states, so MPC is a small quadratic program solved in your browser; the hidden layer is a fixed set of random tanh features (no training thread); and the route comes from a simple saturated feedback law on the known model, with tightened limits, instead of the full reference governor. The Colab tutorial below implements the complete algorithm.</p>
+      </div>
+    </section>
+
+    <!-- ======= Guarantees ======= -->
+    <section id="dmpc-guarantees">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">What is proven</p>
+        <h2>What the theory guarantees</h2>
+        <div class="row gy-4 mt-1">
+          <div class="col-md-4"><div class="guar"><i class="bi bi-shield-check" aria-hidden="true"></i><h5>Limits are respected</h5><p>The states stay in a tube around the safe route, and the route keeps a margin from the limits, so state and control constraints hold during learning.</p></div></div>
+          <div class="col-md-4"><div class="guar"><i class="bi bi-activity" aria-hidden="true"></i><h5>Input-to-state stability</h5><p>The closed loop is input-to-state stable: the remaining learning error \(\tilde u\) can only push the states away by an amount proportional to its size, and \(\tilde u\) is small on average.</p></div></div>
+          <div class="col-md-4"><div class="guar"><i class="bi bi-bullseye" aria-hidden="true"></i><h5>Convergence to the target</h5><p>Under extra conditions (Theorem 1 of the TAC paper), for example a network approximation error that shrinks near the target, the states converge exactly to the target.</p></div></div>
+        </div>
+        <p class="mt-3">These results assume the unknown part is <em>matched</em> and bounded, \(f\) and \(g\) are known and Lipschitz, and \(g(x)\) has full column rank. On a skid-steer robot model from crop-row navigation, Deep MPC tracked the safe route far more closely than tube MPC. In the Colab tutorial's re-run of that experiment, its tracking cost is 0.09 against 3.54 for tube MPC.</p>
+      </div>
+    </section>
+
+    <!-- ======= Prerequisites ======= -->
+    <section id="dmpc-prereq" class="section-bg">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">Before you start</p>
+        <h2>Prerequisite roadmap</h2>
+        <p class="lead-in">You don't need all of this on day one. Topics marked <span class="lvl core">core</span> are needed to follow the tutorial; topics marked <span class="lvl deep">research</span> are needed to extend the theory.</p>
+        <div class="table-responsive mt-3">
+        <table class="road">
+          <thead><tr><th style="width:20%">Topic</th><th style="width:42%">Where it appears in Deep MPC</th><th>Learn it from</th></tr></thead>
+          <tbody>
+            <tr><td><b>Linear algebra</b><br><span class="lvl core">core</span></td><td>Norms and balls (the projection), the pseudo-inverse \(g^\dagger\), singular values (the replay buffer keeps data with a large smallest singular value).</td><td><a href="./la_ug.html">AI21203 Linear Algebra for AI</a>; Boyd &amp; Vandenberghe, <a href="https://web.stanford.edu/~boyd/vmls/"><em>Introduction to Applied Linear Algebra</em></a> (free).</td></tr>
+            <tr><td><b>Optimization</b><br><span class="lvl core">core</span></td><td>MPC solves a constrained optimization problem at every step: quadratic costs, box constraints, feasibility.</td><td>Convex optimization topic in <a href="./la_ug.html#topic-8">AI21203</a>; Boyd &amp; Vandenberghe, <a href="https://web.stanford.edu/~boyd/cvxbook/"><em>Convex Optimization</em></a> (free).</td></tr>
+            <tr><td><b>Dynamical systems</b><br><span class="lvl core">core</span></td><td>State-space models, discretizing continuous-time physics (forward Euler), equilibria and set-points \((x^s, u^s)\), Lipschitz continuity.</td><td>Åström &amp; Murray, <a href="https://fbswiki.org/wiki/index.php/Main_Page"><em>Feedback Systems</em></a> (free).</td></tr>
+            <tr><td><b>Model predictive control</b><br><span class="lvl core">core</span></td><td>Receding horizon, terminal cost, reference tracking, constraint tightening, tube MPC.</td><td>Rawlings, Mayne &amp; Diehl, <a href="https://sites.engineering.ucsb.edu/~jbraw/mpc/"><em>Model Predictive Control: Theory, Computation, and Design</em></a> (free); Mayne et al., "Tube-based robust nonlinear model predictive control", <em>Int. J. Robust Nonlinear Control</em>, 2011.</td></tr>
+            <tr><td><b>Neural networks</b><br><span class="lvl core">core</span></td><td>Layers, bounded activations (tanh), training with SGD/Adam, PyTorch.</td><td>Goodfellow, Bengio &amp; Courville, <a href="https://www.deeplearningbook.org/"><em>Deep Learning</em></a> (free); <a href="https://pytorch.org/tutorials/">PyTorch tutorials</a>.</td></tr>
+            <tr><td><b>Reinforcement learning</b><br><span class="lvl core">core</span></td><td>Replay buffers, learning from data collected during operation, why safety during exploration matters.</td><td><a href="./rl.html">AI31201 Reinforcement Learning</a>.</td></tr>
+            <tr><td><b>Lyapunov stability and ISS</b><br><span class="lvl deep">research</span></td><td>All the guarantees: the MPC value function is used as a Lyapunov function; input-to-state stability.</td><td>H. K. Khalil, <em>Nonlinear Systems</em>, Prentice Hall, 2002; the stability chapter of Rawlings, Mayne &amp; Diehl.</td></tr>
+            <tr><td><b>Adaptive control</b><br><span class="lvl deep">research</span></td><td>The output-layer update law, the projection, parameter drift, and model reference adaptive control with deep networks.</td><td>P. Ioannou and B. Fidan, <em>Adaptive Control Tutorial</em>, SIAM, 2006; G. Joshi and G. Chowdhary, "Deep model reference adaptive control", IEEE CDC 2019.</td></tr>
+            <tr><td><b>Tools</b><br><span class="lvl core">core</span></td><td>Python, NumPy, <a href="https://web.casadi.org/">CasADi</a> (optimization), PyTorch. The original code uses MATLAB with MPCTools.</td><td>The Colab tutorial below installs everything it needs.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Tutorial ======= -->
+    <section id="dmpc-tutorial">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">Hands-on</p>
+        <h2>Colab tutorial: Deep MPC in Python</h2>
+        <div class="row gy-4">
+          <div class="col-lg-7">
+            <p>The notebook implements the complete Deep MPC algorithm in Python with CasADi and PyTorch, line by line with the papers' equations. It runs in your browser in about a minute, with nothing to install on your computer. It reproduces the papers' skid-steer robot experiment, then shows what goes wrong with too little learning authority, and finally applies Deep MPC to a new system, an inverted pendulum.</p>
+            <p><a class="btn-dm" style="background:#18d26e;color:#fff;border-radius:50px;padding:9px 22px;font-weight:600;text-decoration:none;display:inline-block" href="https://colab.research.google.com/github/RHPILab/rhpilab.github.io/blob/main/assets/Research/Deep%20MPC/Deep_MPC_tutorial.ipynb"><i class="bi bi-play-circle" aria-hidden="true"></i> Open in Colab</a> &nbsp; <a href="assets/Research/Deep%20MPC/Deep_MPC_tutorial.ipynb" download>Download the notebook (.ipynb)</a></p>
+            <p style="font-size:14px;color:#666">This notebook is a Python re-implementation written for teaching with the help of AI tools. It follows the published algorithms, but it is not the code that produced the papers' figures. That original MATLAB code is available on <a href="https://codeocean.com/capsule/7702935/tree/v1">Code Ocean</a>.</p>
+            <h5 class="mt-4" style="font-weight:700">Exercises after the tutorial</h5>
+            <ol>
+              <li>Change the learning authority \(u^a_{\max}\) and find the value where the reference governor becomes infeasible. Explain why, using step 2 above.</li>
+              <li>Swap the singular-value-maximising replay buffer for a simple FIFO buffer. Does the training improve or get worse?</li>
+              <li>Change the hidden layers of the network (width, depth, activation). What must stay the same for the guarantees to hold?</li>
+              <li>Model a system of your own, for example a drone's altitude with an unknown payload, and run Deep MPC on it.</li>
+            </ol>
+          </div>
+          <div class="col-lg-5">
+            <div class="guar" style="height:auto">
+              <h5 style="margin-top:0">What's inside the notebook</h5>
+              <ol class="nb-map" start="0" style="font-size:14px">
+                <li>Setup</li><li>The plant (skid-steer robot)</li><li>Hyper-parameters</li><li>Bounds from data</li><li>Splitting control authority</li><li>Reference governor</li><li>The neural network</li><li>Output-layer adaptation</li><li>Replay buffer</li><li>Training thread</li><li>Tracking MPC</li><li>The closed loop</li><li>Deep MPC vs tube MPC</li><li>Too little learning authority</li><li>A new system: pendulum</li><li>Where to modify what</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Papers ======= -->
+    <section id="dmpc-papers" class="section-bg">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">Go deeper</p>
+        <h2>The papers, in reading order</h2>
+        <div class="paper"><div class="ord">1</div><div>
+          <h5>Algorithmic design and implementation considerations of deep MPC</h5>
+          <div class="venue">P. K. Mishra, M. V. Gasparino, G. Chowdhary · Indian Control Conference (ICC), 2025</div>
+          <p class="read-for"><b>Start here.</b> A tutorial-style introduction with the four algorithms you need to implement Deep MPC, and an experiment showing why the split of control authority matters.</p>
+          <a class="pl" href="https://arxiv.org/abs/2511.17233">arXiv</a><a class="pl" href="https://doi.org/10.1109/ICC69100.2025.11372447">IEEE Xplore</a>
+        </div></div>
+        <div class="paper"><div class="ord">2</div><div>
+          <h5>Deep model predictive control with stability guarantees</h5>
+          <div class="venue">P. K. Mishra, M. V. Gasparino, G. Chowdhary · IEEE Transactions on Automatic Control, 70(8), 2025</div>
+          <p class="read-for"><b>The theory.</b> The full architecture with constraint satisfaction, input-to-state stability and convergence proofs, and the skid-steer experiment.</p>
+          <a class="pl" href="https://doi.org/10.1109/TAC.2025.3550072">IEEE Xplore</a><a class="pl" href="https://arxiv.org/abs/2302.13558">Earlier version (arXiv)</a><a class="pl" href="https://codeocean.com/capsule/7702935/tree/v1">MATLAB code (Code Ocean)</a>
+        </div></div>
+        <div class="paper"><div class="ord">3</div><div>
+          <h5>Centralized model predictive control with distributed adaptation</h5>
+          <div class="venue">P. K. Mishra, T. Wang, M. Gazzola, G. Chowdhary · IEEE Conference on Decision and Control (CDC), 2020</div>
+          <p class="read-for"><b>The foundation.</b> The same pairing of tube MPC and adaptive control when the structure of the uncertainty (its features) is known. A central MPC coordinates several agents, each adapting to its own local uncertainty, inspired by how an octopus coordinates its arms. Deep MPC extends this to unknown structure with a neural network.</p>
+          <a class="pl" href="https://arxiv.org/abs/2004.02358">arXiv</a>
+        </div></div>
+        <div class="paper"><div class="ord">4</div><div>
+          <h5>Deep model predictive control</h5>
+          <div class="venue">P. K. Mishra, M. V. Gasparino, A. E. B. Velasquez, G. Chowdhary · CoRL 2022 Workshop on Learning to Adapt and Improve in the Real World</div>
+          <p class="read-for">The first, shorter presentation of the idea.</p>
+          <a class="pl" href="https://arxiv.org/abs/2302.13558">arXiv</a>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ======= Open directions ======= -->
+    <section id="dmpc-next">
+      <div class="container" data-aos="fade-up">
+        <p class="kicker">Open problems</p>
+        <h2>Where you could take it next</h2>
+        <div class="row gy-4 mt-1">
+          <div class="col-md-6 col-lg-4"><div class="dir"><h5>Choosing the split automatically</h5><p>A poor split of control authority makes Deep MPC no better than tube MPC, or infeasible. Can the split be chosen, or adapted online, with guarantees?</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="dir"><h5>Better training signals</h5><p>The hidden layers learn from the network's own bounded outputs, which can cause vanishing gradients. Can richer labels or other losses fix this?</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="dir"><h5>Cheap, rigorous margins</h5><p>The experiments tighten constraints by a fixed factor of 0.9. Computing tight safety margins for nonlinear systems cheaply is still open.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="dir"><h5>Unmatched uncertainty</h5><p>The theory assumes the unknown force acts through the same channel as the controls. Many real systems break this assumption.</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="dir"><h5>Richer networks</h5><p>Any architecture is allowed in the hidden layers. Can a CNN learn the unknown force directly from camera images?</p></div></div>
+          <div class="col-md-6 col-lg-4"><div class="dir"><h5>Real robots and many agents</h5><p>Field robots in crop rows, drones, and teams of agents that adapt locally under one central MPC.</p></div></div>
+        </div>
+        <p class="mt-4 lead-in">Interested in a project or thesis on Deep MPC? Work through the Colab tutorial first, then get in touch with <a href="./pkmishra.html">Prabhat Kumar Mishra</a> and tell us which direction excites you.</p>
+      </div>
+    </section>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="row">
+
+          <div class="col-lg-3 col-md-6 footer-info">
+            <h3>RHPI Lab</h3>
+            <p>We are focused on research at the intersection of control theory and Artificial Intelligence (AI). The real world applications of AI require safety guarantee and explainability of the AI module. In addition, several modules such as sensing and perception, planning and action need to interact to complete the feedback loop. Our main focus is in planning and decision making but we also consider sensing and actuation along with the effects of communication channels whenever required.
+            </p>
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-links">
+            <h4>Useful Links</h4>
+            <ul>
+              <li><i class="bi bi-chevron-right"></i> <a href="index.html">Home</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="people.html">People</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="research_projects.html">Projects</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="publications.html">Publications</a></li>
+              <li><i class="bi bi-chevron-right"></i> <a href="resources.html">Facilities</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-contact">
+            <h4>Contact Us</h4>
+            <p>
+              CET 021, Takshashila building <br>
+              IIT Kharagpur, Kharagpur, 721302<br>
+              India <br>
+              <strong>Phone:</strong> +91 3222-214-530<br>
+              <strong>Email:</strong> pkmishra@ai.iitkgp.ac.in<br>
+            </p>
+
+            <div class="social-links">
+              <a href="https://scholar.google.co.in/citations?user=rXhwtr0AAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
+              <a href="https://twitter.com/mishra_p_k" class="twitter" aria-label="X (Twitter)" title="X (Twitter)"><i class="bi bi-twitter" aria-hidden="true"></i></a>
+              <a href="https://www.linkedin.com/in/mishra-p-k" class="linkedin" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+              <a href="https://dblp.org/pid/175/9540.html" aria-label="DBLP" title="DBLP"><i class="ai ai-dblp" aria-hidden="true"></i></a>
+              <a href="https://orcid.org/0000-0002-8507-8194" aria-label="ORCID" title="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a>
+              <a href="https://www.webofscience.com/wos/author/record/I-4305-2012" aria-label="Web of Science ResearcherID" title="Web of Science ResearcherID"><i class="ai ai-researcherid" aria-hidden="true"></i></a>
+              <a href="https://www.researchgate.net/profile/Prabhat-Kumar-Mishra-3" aria-label="ResearchGate" title="ResearchGate"><i class="ai ai-researchgate" aria-hidden="true"></i></a>
+              <a href="https://www.scopus.com/authid/detail.uri?authorId=57188646050" aria-label="Scopus" title="Scopus"><i class="ai ai-scopus" aria-hidden="true"></i></a>
+              <a href="https://www.semanticscholar.org/author/Prabhat-Kumar-Mishra/16154017" aria-label="Semantic Scholar" title="Semantic Scholar"><i class="ai ai-semantic-scholar" aria-hidden="true"></i></a>
+            </div>
+
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-newsletter">
+            <h4>Schedule an appointment</h4>
+            <p>Please schedule an appointment by clicking the "book an appointment" tab. Meetings are generally in-person but if you cannot make it, a google meet link will also be generated after scheduling the appointment.</p>
+            <!-- Google Calendar Appointment Scheduling -->
+            <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
+            <script>
+              (function() {
+                var target = document.currentScript;
+                window.addEventListener('load', function() {
+                  calendar.schedulingButton.load({
+                    url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0epz8xfTzyWovOpt-muTLc2SW1WvbVujLhyW77m5AYosEyVQtdtLUROCkWUUWYCMuDOo7R1_mA?gv=true',
+                    color: '#33B679',
+                    label: 'Book an appointment',
+                    target,
+                  });
+                });
+              })();
+            </script>
+            <!-- end Google Calendar Appointment Scheduling -->
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="credits">
+        <!-- Template licence: https://bootstrapmade.com/license/ (credit link must remain) -->
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center" aria-label="Back to top"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+
+  <!-- Deep MPC demo -->
+  <script src="assets/js/deep_mpc_demo.js"></script>
+
+</body>
+</html>
