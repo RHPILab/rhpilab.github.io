@@ -325,3 +325,21 @@
   new PureCounter();
 
 })()
+/**
+ * YouTube video cards: show the thumbnail, load the player only on click
+ */
+document.querySelectorAll('.yt-frame[data-yt]').forEach(frame => {
+  const id = frame.dataset.yt;
+  const title = frame.dataset.title || 'YouTube video';
+  frame.innerHTML = `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><button class="yt-play" type="button" aria-label="Play: ${title.replace(/"/g, '&quot;')}"></button>`;
+  frame.querySelector('button').addEventListener('click', () => {
+    // YouTube refuses to play embeds that send no referrer (error 153), which is
+    // always the case for pages opened from disk: open the video on YouTube instead.
+    if (location.protocol === 'file:') {
+      window.open(`https://www.youtube.com/watch?v=${id}`, '_blank', 'noopener');
+      return;
+    }
+    const origin = encodeURIComponent(location.origin);
+    frame.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1&origin=${origin}" title="${title.replace(/"/g, '&quot;')}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  });
+});

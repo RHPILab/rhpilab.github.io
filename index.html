@@ -41,6 +41,7 @@
     #hero .hero-motto { font-style: italic; color: #5ef0a0; margin-bottom: 26px; }
     #hero .btn-get-started { margin: 6px; }
     #hero .btn-ghost { background: transparent; border: 2px solid #fff; }
+    #hero .carousel-item::before { background: radial-gradient(ellipse at center, rgba(12,35,64,.78) 0%, rgba(12,35,64,.45) 55%, rgba(12,35,64,.15) 100%); }
     #cred { padding: 22px 0 10px; background: #f6f9fc; border-bottom: 1px solid #e6ecf2; }
     #cred p { margin-bottom: 6px; color: #444; font-size: 15px; }
     #cred .cred-k { font-weight: 700; color: #13a456; text-transform: uppercase; font-size: 12px; letter-spacing: .5px; margin-right: 6px; }
@@ -49,8 +50,6 @@
     .theme-card { display: flex; flex-direction: column; height: 100%; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 15px rgba(0,0,0,.08); color: #444; transition: transform .2s, box-shadow .2s; }
     .theme-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,.12); color: #444; }
     .theme-card img { width: 100%; height: 170px; object-fit: cover; }
-    .theme-icon { height: 170px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0c2340, #13406b 60%, #0f5f4a); }
-    .theme-icon i { font-size: 64px; color: #5ef0a0; }
     .theme-body { padding: 18px 20px; display: flex; flex-direction: column; flex: 1; }
     .theme-body h4 { font-size: 19px; font-weight: 700; color: #111; }
     .theme-body .q { font-style: italic; color: #13406b; }
@@ -65,6 +64,39 @@
     .btn-join { display: inline-block; background: #18d26e; color: #fff; border-radius: 50px; padding: 9px 24px; font-weight: 600; }
     .btn-join:hover { color: #fff; opacity: .9; }
     .older-news summary { cursor: pointer; color: #1f6fd1; font-weight: 600; margin: 6px 0 10px; }
+    .pub-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; margin: 0 auto 6px; max-width: 980px; }
+    .pub-badge { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #e3eaf1; border-radius: 8px; padding: 7px 14px; font-size: 14px; font-weight: 600; color: #13406b; box-shadow: 0 1px 6px rgba(0,0,0,.04); }
+    .pub-badge img { height: 18px; width: auto; }
+    .pub-badge img.pb-ifac { height: 24px; }
+    .pub-badge img.pb-aiaa { height: 20px; }
+    .cred-logos-k { display: block; margin: 12px 0 8px !important; }
+    .cred-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 24px; background: #fff; border-radius: 10px; padding: 14px 20px; margin: 0 auto 14px; max-width: 1120px; box-shadow: 0 2px 12px rgba(0,0,0,.05); }
+    .cred-logos img { height: 38px; max-width: 128px; object-fit: contain; filter: grayscale(100%); transition: filter .2s; }
+    .cred-logos img.lg-pad { height: 52px; max-width: 140px; }
+    .cred-logos img:hover { filter: none; }
+    #industry { padding: 60px 0; }
+    .ind-card { background: #fff; border-radius: 10px; padding: 24px 22px; height: 100%; box-shadow: 0 2px 15px rgba(0,0,0,.08); border-top: 4px solid #18d26e; }
+    .ind-ic { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0c2340, #13406b 60%, #0f5f4a); margin-bottom: 14px; }
+    .ind-ic i { font-size: 24px; color: #5ef0a0; }
+    .ind-card h4 { font-size: 18px; font-weight: 700; color: #111; }
+    .ind-card p { font-size: 15px; color: #555; margin: 0; }
+    .ind-bring { text-align: center; margin: 30px auto 0; max-width: 980px; line-height: 2.4; }
+    .ind-chip { display: inline-block; background: #eef6f1; color: #13406b; border: 1px solid #cfe9da; border-radius: 50px; padding: 2px 14px; font-size: 14px; margin: 0 3px; line-height: 1.9; }
+    .ind-cta { text-align: center; margin-top: 26px; }
+    .ind-cta p { color: #555; max-width: 760px; margin: 0 auto 14px; font-size: 15px; }
+    .ind-cta .btn-join { margin: 4px; }
+    .btn-outline { background: transparent; color: #13a456; border: 2px solid #18d26e; padding: 7px 22px; }
+    .btn-outline:hover { color: #13a456; background: #eef6f1; opacity: 1; }
+    #sponsors { padding: 60px 0; background: #f6f9fc; }
+    .sponsor-card { display: flex; flex-direction: column; height: 100%; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 15px rgba(0,0,0,.08); color: #444; transition: transform .2s, box-shadow .2s; }
+    .sponsor-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,.12); color: #444; }
+    .sponsor-logo { height: 130px; display: flex; align-items: center; justify-content: center; padding: 18px; background: #fff; border-bottom: 4px solid #18d26e; }
+    .sponsor-logo img { max-height: 94px; max-width: 80%; object-fit: contain; }
+    .sponsor-body { padding: 18px 20px; display: flex; flex-direction: column; flex: 1; }
+    .sponsor-body h4 { font-size: 18px; font-weight: 700; color: #111; margin-bottom: 6px; }
+    .sponsor-body p { font-size: 15px; color: #13406b; font-style: italic; }
+    .sponsor-grant { font-size: 12px; font-weight: 700; color: #13a456; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+    .sponsor-body .go { margin-top: auto; font-weight: 600; color: #18d26e; font-size: 14px; }
   </style>
 </head>
 
@@ -118,7 +150,7 @@
     <div class="hero-container">
       <div id="heroCarousel" class="carousel slide">
         <div class="carousel-inner">
-          <div class="carousel-item active" style="background-image: url(assets/img/hero-carousel/banner.jpeg)">
+          <div class="carousel-item active" style="background-image: url(assets/img/themes/banner.svg)">
             <div class="carousel-container">
               <div class="container">
                 <h2 class="animate__animated animate__fadeInDown">RHPI Lab</h2>
@@ -178,8 +210,25 @@
     <!-- ======= Credibility strip ======= -->
     <section id="cred">
       <div class="container text-center">
-        <p><span class="cred-k">Published in</span> IEEE Transactions on Automatic Control · Automatica · IEEE Control Systems Magazine · IEEE Control Systems Letters · AIAA SciTech · Indian Control Conference</p>
-        <p><span class="cred-k">Collaborators at</span> MIT · UIUC · EPFL · QUT · TU Darmstadt · IIT Bombay</p>
+        <p class="cred-k cred-logos-k">Published in</p>
+        <div class="pub-badges">
+          <span class="pub-badge"><img src="assets/img/clients/ieee.svg" alt="IEEE" class="pb-ieee" loading="lazy">Transactions on Automatic Control</span>
+          <span class="pub-badge"><img src="assets/img/clients/ifac.png" alt="IFAC" class="pb-ifac" loading="lazy">Automatica</span>
+          <span class="pub-badge"><img src="assets/img/clients/ieee.svg" alt="IEEE" class="pb-ieee" loading="lazy">Control Systems Magazine</span>
+          <span class="pub-badge"><img src="assets/img/clients/ieee.svg" alt="IEEE" class="pb-ieee" loading="lazy">Control Systems Letters</span>
+          <span class="pub-badge"><img src="assets/img/clients/aiaa.png" alt="AIAA" class="pb-aiaa" loading="lazy">SciTech Forum</span>
+        </div>
+        <p class="cred-k cred-logos-k">Where we have worked and who we work with</p>
+        <div class="cred-logos">
+          <img src="assets/img/clients/mit.png" alt="MIT" title="MIT" loading="lazy">
+          <img src="assets/img/clients/uiuc.png" alt="University of Illinois Urbana-Champaign" title="University of Illinois Urbana-Champaign" loading="lazy">
+          <img src="assets/img/clients/epfl.png" alt="EPFL" title="EPFL" loading="lazy">
+          <img src="assets/img/clients/IITB.png" alt="IIT Bombay" title="IIT Bombay" loading="lazy">
+          <img src="assets/img/clients/Sandia.png" alt="Sandia National Laboratories" title="Sandia National Laboratories" loading="lazy">
+          <img src="assets/img/clients/tu_darmstadt.svg" alt="TU Darmstadt" title="TU Darmstadt" loading="lazy" class="lg-pad">
+          <img src="assets/img/clients/qut.svg" alt="Queensland University of Technology" title="Queensland University of Technology" loading="lazy">
+          <img src="assets/img/clients/Paderborn.png" alt="Paderborn University" title="Paderborn University" loading="lazy" class="lg-pad">
+        </div>
       </div>
     </section>
 
@@ -192,21 +241,46 @@
         </header>
         <div class="row gy-4 justify-content-center">
           <div class="col-md-6 col-lg-4"><a class="theme-card" href="./deep_mpc.html">
-            <img src="assets/img/Projects/deep_mpc.webp" alt="Deep MPC architecture" loading="lazy">
+            <img src="assets/img/themes/deep_mpc.svg" alt="A neural network feeding a tube MPC whose trajectory stays between constraint bounds" loading="lazy">
             <div class="theme-body"><h4>Deep MPC</h4><p class="q">Can a robot learn what its model gets wrong without ever breaking its limits?</p><p>A neural network learns the unknown dynamics while a tube MPC keeps the system safe and stable. <span class="venue">IEEE TAC 2025</span></p><span class="go">Demo, tutorial and open problems &rarr;</span></div></a></div>
           <div class="col-md-6 col-lg-4"><a class="theme-card" href="./stochastic_mpc.html">
-            <div class="theme-icon"><i class="bi bi-shuffle" aria-hidden="true"></i></div>
+            <img src="assets/img/themes/stochastic_mpc.svg" alt="Sampled noisy trajectories kept below a constraint, with dropped network packets" loading="lazy">
             <div class="theme-body"><h4>Stochastic MPC and modern AI</h4><p class="q">How do you plan when the noise is unbounded and the network drops packets?</p><p>Convex disturbance-feedback policies with hard bounds and stability guarantees; the same ideas now appear in RL as disturbance-action controllers and action chunks. <span class="venue">IEEE TAC, Automatica · cited at ICLR 2026</span></p><span class="go">Demo, tutorial and open problems &rarr;</span></div></a></div>
           <div class="col-md-6 col-lg-4"><a class="theme-card" href="./publications.html">
-            <img src="assets/img/Projects/algo_contribution.webp" alt="Uncertainty propagation illustration" loading="lazy">
+            <img src="assets/img/themes/uncertainty_sciml.svg" alt="A probability density propagated through a learned physical model" loading="lazy">
             <div class="theme-body"><h4>Uncertainty and scientific ML</h4><p class="q">How do we propagate uncertainty through a model fast enough to control with it?</p><p>Polynomial chaos for stochastic MPC, physics-informed neural networks, neural operators, and moving horizon estimation. <span class="venue">IEEE Control Systems Magazine 2026</span></p><span class="go">Publications &rarr;</span></div></a></div>
           <div class="col-md-6 col-lg-4"><a class="theme-card" href="./research_projects.html">
-            <img src="assets/img/Projects/IQuaP.webp" alt="Quadruped robot for the IQuaP project" loading="lazy">
+            <img src="assets/img/themes/robots.svg" alt="A quadruped robot on rough terrain and a shape-morphing drone" loading="lazy">
             <div class="theme-body"><h4>Robots and aerial vehicles</h4><p class="q">Can these guarantees survive rough terrain and changing airframes?</p><p>Quadrupeds for autonomous navigation in rough terrain (ANRF project), a shape-morphing drone and its adaptive control (with AMSLab, IIT Kharagpur), and drone experiments. <span class="venue">AIAA SciTech 2027</span></p><span class="go">Projects &rarr;</span></div></a></div>
           <div class="col-md-6 col-lg-4"><a class="theme-card" href="./rl.html">
-            <div class="theme-icon"><i class="bi bi-cpu" aria-hidden="true"></i></div>
+            <img src="assets/img/themes/rl_genai.svg" alt="A policy network acting in a grid world and a chat model receiving a reward" loading="lazy">
             <div class="theme-body"><h4>Reinforcement learning and generative AI</h4><p class="q">When can we trust a learned policy, from a robot to a language model?</p><p>RL theory and practice, control of partially observed systems (POMDPs) without state estimation, safe exploration, and reinforcement fine-tuning of language models (RLHF). <span class="venue">Indian Control Conference 2026</span></p><span class="go">Our RL course &rarr;</span></div></a></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ======= Videos ======= -->
+    <section id="videos" class="section-bg">
+      <div class="container" data-aos="fade-up">
+        <header class="section-header">
+          <h3>Watch our work</h3>
+          <p>Talks on our research, teaching and student projects, from the RHPI Lab YouTube channel.</p>
+        </header>
+        <div class="row gy-4 justify-content-center">
+          <div class="col-md-6 col-lg-4"><div class="yt-card">
+            <div class="yt-frame" data-yt="Qm4kmNxdTWY" data-title="Deep model predictive control with stability guarantees"><a href="https://www.youtube.com/watch?v=Qm4kmNxdTWY">Watch on YouTube</a></div>
+            <div class="yt-body"><span class="yt-tag">Research talk</span><h5>Deep model predictive control with stability guarantees</h5><p>A summary of our IEEE Transactions on Automatic Control paper.</p></div>
+          </div></div>
+          <div class="col-md-6 col-lg-4"><div class="yt-card">
+            <div class="yt-frame" data-yt="z5DANbdFOKg" data-title="Whole-body control of legged robots with MPPI"><a href="https://www.youtube.com/watch?v=z5DANbdFOKg">Watch on YouTube</a></div>
+            <div class="yt-body"><span class="yt-tag">Student project</span><h5>Whole-body control of legged robots with MPPI</h5><p>A course project reproducing real-time model-predictive path integral control for legged robots.</p></div>
+          </div></div>
+          <div class="col-md-6 col-lg-4"><div class="yt-card">
+            <div class="yt-frame" data-yt="SjqWSnXJrNk" data-title="AI for robot autonomy: course introduction"><a href="https://www.youtube.com/watch?v=SjqWSnXJrNk">Watch on YouTube</a></div>
+            <div class="yt-body"><span class="yt-tag">Teaching</span><h5>AI for robot autonomy: course introduction</h5><p>Learning methods for robots, with stability and safety guarantees.</p></div>
+          </div></div>
+        </div>
+        <div class="yt-more"><a href="https://www.youtube.com/@rhpilab"><i class="bi bi-youtube" aria-hidden="true"></i> All videos on our YouTube channel</a></div>
       </div>
     </section>
 
@@ -248,6 +322,27 @@
       </div>
     </section>
 
+    <!-- ======= Industry ======= -->
+    <section id="industry">
+      <div class="container" data-aos="fade-up">
+        <header class="section-header">
+          <h3>Collaborate with us: industry</h3>
+          <p>We help companies build autonomous systems that learn from data and still respect their safety limits.</p>
+        </header>
+        <div class="row gy-4">
+          <div class="col-md-4"><div class="ind-card"><div class="ind-ic"><i class="bi bi-briefcase" aria-hidden="true"></i></div><h4>Sponsored research</h4><p>A project on a problem that matters to you, with a team of PhD students and staff, from algorithm to experiment.</p></div></div>
+          <div class="col-md-4"><div class="ind-card"><div class="ind-ic"><i class="bi bi-tools" aria-hidden="true"></i></div><h4>Consultancy</h4><p>Short engagements to review or design the control, estimation and learning algorithms in your robots, vehicles or processes.</p></div></div>
+          <div class="col-md-4"><div class="ind-card"><div class="ind-ic"><i class="bi bi-people" aria-hidden="true"></i></div><h4>Students</h4><p>Internships, BTech and MTech thesis projects, and industry-sponsored PhD positions on your problem.</p></div></div>
+        </div>
+        <div class="ind-bring"><span class="cred-k">What we bring</span> <span class="ind-chip">Learning-based control with safety guarantees (Deep MPC)</span> <span class="ind-chip">Planning under uncertainty (stochastic MPC)</span> <span class="ind-chip">Reinforcement learning</span> <span class="ind-chip">Uncertainty quantification and scientific ML</span> <span class="ind-chip">Quadruped robots, drones and GPU computing</span></div>
+        <div class="ind-cta">
+          <p>Formal agreements go through <a href="https://sric.iitkgp.ac.in/web4/">SRIC</a>, IIT Kharagpur's office for sponsored research and industrial consultancy. You are welcome to write to us first.</p>
+          <a class="btn-join" href="mailto:pkmishra@ai.iitkgp.ac.in?subject=Industry%20collaboration%20with%20RHPI%20Lab">Discuss a collaboration</a>
+          <a class="btn-join btn-outline" href="./research_projects.html">See our projects</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ======= Announcement Section ======= -->
     <section id="announcement" class="portfolio-details">
       <div class="container">
@@ -255,14 +350,14 @@
           <div class="portfolio-info">
             <h3>News</h3>
             <ol>
-              <li> [Dec, 2026] Our paper <a href="https://arxiv.org/abs/2607.12135">LQG solution for POMDP without estimating states: a minimum variance approach</a> by our PhD student <a href="./people.html">Ranjan Sarkar</a> and Prabhat Kumar Mishra is accepted at the Indian Control Conference 2026.</li>
-              <li> [Dec, 2026] Two papers on morphing aerial robots, in collaboration with <a href="https://amslab-iitkgp.github.io">AMSLab</a> (Dr. Aghna Mukherjee, Mechanical Engineering, IIT Kharagpur), accepted at the AIAA SciTech Forum 2027: "A Shape-Morphing Drone Based on Elastic Instabilities in 3D-Printed Compliant Mechanisms" (M. Chakraborty, K. Pradhan, U. Prasad, P. K. Mishra, A. Mukherjee) and "Model Reference Adaptive Control for a Morphing Quadrotor" (U. Prasad, M. Chakraborty, K. Pradhan, A. Mukherjee, P. K. Mishra).</li>
+              <li> [Dec, 2026] Our paper <a href="https://arxiv.org/abs/2607.12135">LQG solution for POMDP without estimating states: a minimum variance approach</a> with our PhD student <a href="./people.html">Ranjan Sarkar</a> is accepted at the Indian Control Conference 2026.</li>
+              <li> [Dec, 2026] Two papers on morphing aerial robots, in collaboration with <a href="https://amslab-iitkgp.github.io">AMSLab</a> (Prof. Aghna Mukherjee, Mechanical Engineering, IIT Kharagpur), accepted at the AIAA SciTech Forum 2027: "A Shape-Morphing Drone Based on Elastic Instabilities in 3D-Printed Compliant Mechanisms" (M. Chakraborty, K. Pradhan, U. Prasad, P. K. Mishra, A. Mukherjee) and "Model Reference Adaptive Control for a Morphing Quadrotor" (U. Prasad, M. Chakraborty, K. Pradhan, A. Mukherjee, P. K. Mishra).</li>
               <li> [Dec, 2026] <a href="./pkmishra.html">Prabhat Kumar Mishra</a> has been elevated to <a href="https://ieee-collabratec.ieee.org/app/p/pkmishra">IEEE Senior Member</a> grade.</li>
               <li> [Oct, 2026] <a href="./pkmishra.html">Prabhat Kumar Mishra</a> gave a talk titled "Safe Embodied AI in the Real World: Closing the gap between learning and deployment" (<a href="assets/docs/safe-embodied-ai-itu-2026.pdf">slides</a>) in the session "Industry Applications and Deployment" at the <a href="https://www.itu.int/en/ITU-T/Workshops-and-Seminars/2026/1016/Pages/programme.aspx">ITU Workshop on Embodied AI for Multimedia Technologies</a>, Hangzhou, China.</li>
               <li> [May, 2026] Our paper <a href="https://arxiv.org/abs/2406.10734">Polynomial chaos-based stochastic model predictive control: an overview and future research directions</a> is accepted for publication in IEEE Control Systems Magazine.</li>
               <li> [Jan, 2026] Congratulations, <a href="https://www.iitkgp.ac.in/department/AE/faculty/ae-priyam">Prof. Priyam Chakraborty</a> for joining the <a href="http://www.ae.iitkgp.ac.in">Department of Aerospace Engineering</a> as an Assistant Professor!</li>
             </ol>
-            <details class="older-news"><summary>Earlier news and acknowledgements</summary>
+            <details class="older-news"><summary>2024-25</summary>
             <ol start="7">
               <li> [Dec, 2025] Our paper <a href="https://arxiv.org/abs/2511.17233">Algorithmic design and implementation considerations of deep MPC</a> is accepted for publication in the 11th Indian Control Conference.</li>
               <li> [Dec, 2025] Thank you <a href="https://pavan-tallapragada.github.io">Prof. Pavan Tallapragada</a> and <a href="https://www.focaslab.com">Prof. Pushpak Jagtap</a> for inviting <a href="https://www.linkedin.com/in/mishra-p-k/">Prabhat Kumar Mishra</a> at the 11th Indian Control Conference as a young researcher.</li>
@@ -283,21 +378,27 @@
       </div>
     </section><!-- End Announcement Section -->
 
-    <!-- ======= Our Sponsors Section ======= -->
-    <section id="clients">
-      <div class="container" data-aos="zoom-in">
-
+    <!-- ======= Sponsors Section ======= -->
+    <section id="sponsors">
+      <div class="container" data-aos="fade-up">
         <header class="section-header">
           <h3>Sponsors</h3>
+          <p>Our research is funded by national agencies and by IIT Kharagpur.</p>
         </header>
-        <div class="clients-slider swiper">
-          <div class="swiper-wrapper align-items-center">
-            <div class="swiper-slide"><img src="assets/img/clients/DRDO.jpg" class="img-fluid" alt="DRDO" loading="lazy"></div>
-            <div class="swiper-slide"><img src="assets/img/clients/anrf.jpeg" class="img-fluid" alt="Anusandhan National Research Foundation (ANRF)" loading="lazy"></div>
-            <div class="swiper-slide"><img src="assets/img/clients/IITKgp.jpg" class="img-fluid" alt="IIT Kharagpur" loading="lazy"></div>
-          </div>
+        <div class="row gy-4 justify-content-center">
+          <div class="col-md-6 col-lg-4"><a class="sponsor-card" href="./research_projects.html#iquap">
+            <div class="sponsor-logo"><img src="assets/img/clients/anrf.jpeg" alt="Anusandhan National Research Foundation (ANRF) logo" loading="lazy"></div>
+            <div class="sponsor-body"><span class="sponsor-grant">Prime Minister Early Career Research Grant</span><h4>Anusandhan National Research Foundation</h4><p>IQuaP: intelligent quadruped robots for police</p><span class="go">About the project &rarr;</span></div>
+          </a></div>
+          <div class="col-md-6 col-lg-4"><a class="sponsor-card" href="./research_projects.html#auv-rul">
+            <div class="sponsor-logo"><img src="assets/img/clients/DRDO.jpg" alt="DRDO logo" loading="lazy"></div>
+            <div class="sponsor-body"><span class="sponsor-grant">DFTM</span><h4>DRDO, Ministry of Defence</h4><p>Reliability-based remaining useful life estimation for autonomous underwater vehicles</p><span class="go">About the project &rarr;</span></div>
+          </a></div>
+          <div class="col-md-6 col-lg-4"><a class="sponsor-card" href="./research_projects.html#safe-learning">
+            <div class="sponsor-logo"><img src="assets/img/clients/IITKgp.jpg" alt="IIT Kharagpur logo" loading="lazy"></div>
+            <div class="sponsor-body"><span class="sponsor-grant">Faculty Startup Research Grant, SRIC</span><h4>IIT Kharagpur</h4><p>Safe and robust learning for dynamical systems under uncertainties</p><span class="go">About the project &rarr;</span></div>
+          </a></div>
         </div>
-
       </div>
     </section><!-- End Sponsors Section -->
 
@@ -341,6 +442,7 @@
               <a href="https://scholar.google.co.in/citations?user=rXhwtr0AAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
               <a href="https://twitter.com/mishra_p_k" class="twitter" aria-label="X (Twitter)" title="X (Twitter)"><i class="bi bi-twitter" aria-hidden="true"></i></a>
               <a href="https://www.linkedin.com/in/mishra-p-k" class="linkedin" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+              <a href="https://www.youtube.com/@rhpilab" class="youtube" aria-label="YouTube" title="YouTube: RHPI Lab"><i class="bi bi-youtube" aria-hidden="true"></i></a>
               <a href="https://dblp.org/pid/175/9540.html" aria-label="DBLP" title="DBLP"><i class="ai ai-dblp" aria-hidden="true"></i></a>
               <a href="https://orcid.org/0000-0002-8507-8194" aria-label="ORCID" title="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a>
               <a href="https://www.webofscience.com/wos/author/record/I-4305-2012" aria-label="Web of Science ResearcherID" title="Web of Science ResearcherID"><i class="ai ai-researcherid" aria-hidden="true"></i></a>
