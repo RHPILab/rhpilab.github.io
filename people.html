@@ -7,7 +7,6 @@
 
   <title>People – RHPI Lab, IIT Kharagpur</title>
   <meta name="description" content="Members, alumni and collaborators of RHPI Lab at IIT Kharagpur: PhD and MS students working on learning-based control, model predictive control and reinforcement learning.">
-  <meta content="" name="description">
   <meta content="" name="keywords">
 
   
@@ -54,6 +53,12 @@
     .pp-thesis { background: #fff; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,.06); padding: 16px 18px; height: 100%; border-left: 4px solid #18d26e; }
     .pp-thesis h4 { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 4px; } .pp-thesis .pp-li { font-size: 16px; margin-left: 4px; }
     .pp-thesis p { font-size: 14px; color: #555; margin: 0; }
+    #mentors { padding: 60px 0; }
+    .pp-collab { padding: 18px 10px; }
+    .pp-collab .pp-photo { width: 110px; height: 110px; }
+    .pp-collab h4 { font-size: 16px; }
+    .pp-inst { font-size: 13px; color: #666; font-style: italic; margin-bottom: 4px; }
+    .pp-collab .pp-li { font-size: 17px; }
   </style>
 </head>
 
@@ -128,30 +133,27 @@
       <h3>Our Team</h3>
     </div>
 
-    <h5 class="pp-group">Principal investigator</h5>
     <div class="row gy-4 justify-content-center">
         <div class="col-lg-3 col-md-4 col-sm-6">
           <div class="pp-card">
             <img src="assets/img/People/pkmishra.jpeg" class="pp-photo" alt="Prabhat Kumar Mishra" loading="lazy">
             <h4><a href="./pkmishra.html">Prabhat Kumar Mishra</a></h4>
-            <p class="pp-role">Assistant Professor, Department of AI</p>
+            <p class="pp-role">Principal investigator</p>
+            <p class="pp-area">Assistant Professor, Department of AI</p>
             <p class="pp-area">Learning-based and stochastic model predictive control</p>
             <p class="pp-paper"><a href="./pkmishra.html">Full profile</a> · <a href="https://prabhatkmishra.github.io">Personal homepage</a></p>
             <p class="pp-email"><a href="mailto:pkmishra@rhpilab.in">pkmishra@rhpilab.in</a></p>
           </div>
         </div>
-    </div>
-
-    <h5 class="pp-group">PhD students</h5>
-    <div class="row gy-4 justify-content-center">
         <div class="col-lg-3 col-md-4 col-sm-6">
           <div class="pp-card">
             <img src="assets/img/People/Ranjan.jpeg" class="pp-photo" alt="Ranjan Sarkar" loading="lazy">
-            <h4>Ranjan Sarkar</h4>
+            <h4><a href="https://ranjan-sarkar.github.io">Ranjan Sarkar</a></h4>
             <p class="pp-role">PhD student</p>
             <p class="pp-area">Reinforcement learning and control of partially observed systems</p><p class="pp-paper">First paper: <a href="https://arxiv.org/abs/2607.12135">LQG for POMDPs without estimating states</a>, ICC 2026</p>
             <p class="pp-email"><a href="mailto:ranjan.sarkar@rhpilab.in">ranjan.sarkar@rhpilab.in</a></p>
             <a class="pp-li" href="https://www.linkedin.com/in/ranjan-sarkar/" aria-label="Ranjan Sarkar on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+            <a class="pp-li" href="https://ranjan-sarkar.github.io" aria-label="Ranjan Sarkar's personal homepage"><i class="bi bi-globe" aria-hidden="true"></i></a>
           </div>
         </div>
         <div class="col-lg-3 col-md-4 col-sm-6">
@@ -164,10 +166,6 @@
             <a class="pp-li" href="https://www.linkedin.com/in/aaryamashree/" aria-label="Aaryama Shree on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
           </div>
         </div>
-    </div>
-
-    <h5 class="pp-group">MS students</h5>
-    <div class="row gy-4 justify-content-center">
         <div class="col-lg-3 col-md-4 col-sm-6">
           <div class="pp-card">
             <img src="assets/img/People/ahon.jpeg" class="pp-photo" alt="Ahon Bandyopadhyay" loading="lazy">
@@ -177,10 +175,6 @@
             <a class="pp-li" href="https://www.linkedin.com/in/ahon-bandyopadhyay-50b02a196/" aria-label="Ahon Bandyopadhyay on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
           </div>
         </div>
-    </div>
-
-    <h5 class="pp-group">Staff</h5>
-    <div class="row gy-4 justify-content-center">
         <div class="col-lg-3 col-md-4 col-sm-6">
           <div class="pp-card">
             <img src="assets/img/People/ambalika.png" class="pp-photo" alt="Ambalika Raj" loading="lazy">
@@ -282,220 +276,138 @@
 
 
         
-  <section id="mentors">      
+  <section id="mentors" class="section-bg">
+    <div class="container" data-aos="fade-up">
       <div class="section-header">
-          <h3>Mentors &amp; Collaborators</h3>          
+        <h3>Mentors &amp; Collaborators</h3>
       </div>
-      <div class="container" data-aos="fade-up">
-       <div class="row">
-
-        <div class="col-lg-2 col-md-6">
-          <div class="member" data-aos="fade-up" data-aos-delay="100">
-            <img src="assets/img/People/Braatz.jpg" class="circular--landscape" alt="Richard D. Braatz" loading="lazy">
-            <div class="member-info">
-              <div class="member-info-content">
-                <h4>Richard D. Braatz</h4>
-                <span>MIT, USA</span>
-                <div class="social"> 
-                  <a href="https://www.linkedin.com/in/richardbraatz"><i class="bi bi-linkedin"></i></a>
-                </div>
-              </div>
-            </div>
+      <div class="row gy-4 justify-content-center">
+        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+          <div class="pp-card pp-collab">
+            <img src="assets/img/People/Braatz.jpg" class="pp-photo" alt="Richard D. Braatz" loading="lazy">
+            <h4>Richard D. Braatz</h4>
+            <p class="pp-inst">MIT, USA</p>
+            <a class="pp-li" href="https://www.linkedin.com/in/richardbraatz" aria-label="Richard D. Braatz on LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+            <a class="pp-li" href="https://en.wikipedia.org/wiki/Richard_D._Braatz" aria-label="Richard D. Braatz on Wikipedia" title="Wikipedia"><i class="bi bi-wikipedia" aria-hidden="true"></i></a>
           </div>
         </div>
-
-        <div class="col-lg-2 col-md-6">
-          <div class="member" data-aos="fade-up" data-aos-delay="200">
-            <img src="assets/img/People/Girish_Chowdhary.jpeg" class="circular--landscape" alt="Girish Chowdhary" loading="lazy">
-            <div class="member-info">
-              <div class="member-info-content">
-                <h4>Girish Chowdhary</h4>
-                <span>UIUC, USA</span>
-                <div class="social">                    
-                  <a href="https://www.linkedin.com/in/girishchowdhary"><i class="bi bi-linkedin"></i></a>
-                </div>
-              </div>
-            </div>
+        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+          <div class="pp-card pp-collab">
+            <img src="assets/img/People/Girish_Chowdhary.jpeg" class="pp-photo" alt="Girish Chowdhary" loading="lazy">
+            <h4>Girish Chowdhary</h4>
+            <p class="pp-inst">UIUC, USA</p>
+            <a class="pp-li" href="https://www.linkedin.com/in/girishchowdhary" aria-label="Girish Chowdhary on LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
           </div>
         </div>
-
-        <div class="col-lg-2 col-md-6">
-          <div class="member" data-aos="fade-up" data-aos-delay="300">
-            <img src="assets/img/People/DebasishChatterjee.jpg" class="circular--landscape" alt="Debasish Chatterjee" loading="lazy">
-            <div class="member-info">
-              <div class="member-info-content">
-                <h4>Debasish Chatterjee</h4>
-                <span>IITB, India</span>
-                <div class="social">                    
-                  <a href="https://www.sc.iitb.ac.in/~chatterjee/master/homepage"><i class="bi bi-link"></i></a>
-                </div>
-              </div>
-            </div>
+        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+          <div class="pp-card pp-collab">
+            <img src="assets/img/People/DebasishChatterjee.jpg" class="pp-photo" alt="Debasish Chatterjee" loading="lazy">
+            <h4>Debasish Chatterjee</h4>
+            <p class="pp-inst">IITB, India</p>
+            <a class="pp-li" href="https://www.sc.iitb.ac.in/~chatterjee/master/homepage" aria-label="Debasish Chatterjee's homepage" title="Homepage"><i class="bi bi-globe" aria-hidden="true"></i></a>
           </div>
         </div>
-
-        <div class="col-lg-2 col-md-6">
-          <div class="member" data-aos="fade-up" data-aos-delay="400">
-            <img src="assets/img/People/DanielQuevedo.jpg" class="circular--landscape" alt="Daniel Quevedo" loading="lazy">
-            <div class="member-info">
-              <div class="member-info-content">
-                <h4>Daniel Quevedo</h4>
-                <span>QUT, Australia</span>
-                <div class="social">                    
-                  <a href="https://www.linkedin.com/in/dquevedo"><i class="bi bi-linkedin"></i></a>
-                </div>
-              </div>
-            </div>
+        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+          <div class="pp-card pp-collab">
+            <img src="assets/img/People/DanielQuevedo.jpg" class="pp-photo" alt="Daniel Quevedo" loading="lazy">
+            <h4>Daniel Quevedo</h4>
+            <p class="pp-inst">QUT, Australia</p>
+            <a class="pp-li" href="https://www.linkedin.com/in/dquevedo" aria-label="Daniel Quevedo on LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
           </div>
         </div>
-
-        <div class="col-lg-2 col-md-6">
-          <div class="member" data-aos="fade-up" data-aos-delay="500">
-            <img src="assets/img/People/Prashant_Mehta.png" class="circular--landscape" alt="Prashant Mehta" loading="lazy">
-            <div class="member-info">
-              <div class="member-info-content">
-                <h4>Prashant Mehta</h4>
-                <span>UIUC, USA</span>
-                <div class="social">                    
-                  <a href="https://www.linkedin.com/in/mehtapg/"><i class="bi bi-linkedin"></i></a>
-                </div>
-              </div>
-            </div>
+        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+          <div class="pp-card pp-collab">
+            <img src="assets/img/People/Prashant_Mehta.png" class="pp-photo" alt="Prashant Mehta" loading="lazy">
+            <h4>Prashant Mehta</h4>
+            <p class="pp-inst">UIUC, USA</p>
+            <a class="pp-li" href="https://www.linkedin.com/in/mehtapg/" aria-label="Prashant Mehta on LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
           </div>
         </div>
-
-        <div class="col-lg-2 col-md-6">
-          <div class="member" data-aos="fade-up" data-aos-delay="600">
-            <img src="assets/img/People/ColinJones.jpg" class="circular--landscape" alt="Colin Jones" loading="lazy">
-            <div class="member-info">
-              <div class="member-info-content">
-                <h4>Colin Jones</h4>
-                <span>EPFL, Switzerland</span>
-                <div class="social">                    
-                  <a href="https://www.linkedin.com/in/colin-jones-b04a663"><i class="bi bi-linkedin"></i></a>
-                </div>
-              </div>
-            </div>
+        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+          <div class="pp-card pp-collab">
+            <img src="assets/img/People/ColinJones.jpg" class="pp-photo" alt="Colin Jones" loading="lazy">
+            <h4>Colin Jones</h4>
+            <p class="pp-inst">EPFL, Switzerland</p>
+            <a class="pp-li" href="https://www.linkedin.com/in/colin-jones-b04a663" aria-label="Colin Jones on LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
           </div>
         </div>
-
-      
-          <div class="col-lg-2 col-md-6">
-            <div class="member" data-aos="fade-up" data-aos-delay="100">
-              <img src="assets/img/People/Andres_Baquero.jpeg" class="circular--landscape" alt="Andres E. Baquero" loading="lazy">
-              <div class="member-info">
-                <div class="member-info-content">
-                  <h4>Andres E. Baquero</h4>
-                  <span>EarthSense, USA</span>
-                  <div class="social">                    
-                    <a href="https://www.linkedin.com/in/andres-baquero-49990896"><i class="bi bi-linkedin"></i></a>
-                  </div>
-                </div>
-              </div>
-            </div> 
+        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+          <div class="pp-card pp-collab">
+            <img src="assets/img/People/Andres_Baquero.jpeg" class="pp-photo" alt="Andres E. Baquero" loading="lazy">
+            <h4>Andres E. Baquero</h4>
+            <p class="pp-inst">EarthSense, USA</p>
+            <a class="pp-li" href="https://www.linkedin.com/in/andres-e-baquero-velasquez-49990896/" aria-label="Andres E. Baquero on LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
           </div>
-
-          <div class="col-lg-2 col-md-6">
-            <div class="member" data-aos="fade-up" data-aos-delay="200">
-              <img src="assets/img/People/leena.jpg" class="circular--landscape" alt="Leena Vachhani" loading="lazy">
-              <div class="member-info">
-                <div class="member-info-content">
-                  <h4>Leena Vachhani</h4>
-                  <span>IITB, India</span>
-                </div>
-              </div>
-            </div>
+        </div>
+        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+          <div class="pp-card pp-collab">
+            <img src="assets/img/People/leena.jpg" class="pp-photo" alt="Leena Vachhani" loading="lazy">
+            <h4>Leena Vachhani</h4>
+            <p class="pp-inst">IITB, India</p>
+            <a class="pp-li" href="https://www.linkedin.com/in/leenavachhani/" aria-label="Leena Vachhani on LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
           </div>
-
-          <div class="col-lg-2 col-md-6">
-            <div class="member" data-aos="fade-up" data-aos-delay="300">
-              <img src="assets/img/People/MateusGasparino.png" class="circular--landscape" alt="Mateus V. Gasparino" loading="lazy">
-              <div class="member-info">
-                <div class="member-info-content">
-                  <h4>Mateus V. Gasparino</h4>
-                  <span>UIUC, USA</span>
-                </div>
-              </div>
-            </div>
+        </div>
+        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+          <div class="pp-card pp-collab">
+            <img src="assets/img/People/MateusGasparino.png" class="pp-photo" alt="Mateus V. Gasparino" loading="lazy">
+            <h4><a href="https://mateusgasparino.com">Mateus V. Gasparino</a></h4>
+            <p class="pp-inst">Amazon Robotics, USA</p>
+            <a class="pp-li" href="https://www.linkedin.com/in/mateusvalverde/" aria-label="Mateus V. Gasparino on LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+            <a class="pp-li" href="https://mateusgasparino.com" aria-label="Mateus V. Gasparino's homepage" title="Homepage"><i class="bi bi-globe" aria-hidden="true"></i></a>
           </div>
-
-
-          <div class="col-lg-2 col-md-6">
-            <div class="member" data-aos="fade-up" data-aos-delay="400">
-              <img src="assets/img/People/mattia-gazzola.png" class="circular--landscape" alt="Mattia Gazzola" loading="lazy">
-              <div class="member-info">
-                <div class="member-info-content">
-                  <h4>Mattia Gazzola</h4>
-                  <span>UIUC, USA</span>
-                </div>
-              </div>
-            </div>
+        </div>
+        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+          <div class="pp-card pp-collab">
+            <img src="assets/img/People/mattia-gazzola.png" class="pp-photo" alt="Mattia Gazzola" loading="lazy">
+            <h4><a href="https://mattia-lab.com">Mattia Gazzola</a></h4>
+            <p class="pp-inst">UIUC, USA</p>
+            <a class="pp-li" href="https://www.linkedin.com/in/mattia-gazzola-82642a84/" aria-label="Mattia Gazzola on LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+            <a class="pp-li" href="https://mattia-lab.com" aria-label="Mattia Gazzola's homepage" title="Homepage"><i class="bi bi-globe" aria-hidden="true"></i></a>
           </div>
-
-          <div class="col-lg-2 col-md-6">
-            <div class="member" data-aos="fade-up" data-aos-delay="500">
-              <img src="assets/img/People/Sahaj_Saxena.jpg" class="circular--landscape" alt="Sahaj Saxena" loading="lazy">
-              <div class="member-info">
-                <div class="member-info-content">
-                  <h4>Sahaj Saxena</h4>
-                  <span>Thapar Univ, India</span>
-                </div>
-              </div>
-            </div>
+        </div>
+        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+          <div class="pp-card pp-collab">
+            <img src="assets/img/People/Sahaj_Saxena.jpg" class="pp-photo" alt="Sahaj Saxena" loading="lazy">
+            <h4><a href="https://sahajsaxena.github.io">Sahaj Saxena</a></h4>
+            <p class="pp-inst">Thapar Univ, India</p>
+            <a class="pp-li" href="https://www.linkedin.com/in/sahaj-saxena/" aria-label="Sahaj Saxena on LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+            <a class="pp-li" href="https://sahajsaxena.github.io" aria-label="Sahaj Saxena's homepage" title="Homepage"><i class="bi bi-globe" aria-hidden="true"></i></a>
           </div>
-
-          <div class="col-lg-2 col-md-6">
-            <div class="member" data-aos="fade-up" data-aos-delay="600">
-              <img src="assets/img/People/SanketDiwale.png" class="circular--landscape" alt="Sanket Diwale" loading="lazy">
-              <div class="member-info">
-                <div class="member-info-content">
-                  <h4>Sanket Diwale</h4>
-                  <span>MIT, USA</span>
-                </div>
-              </div>
-            </div>
+        </div>
+        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+          <div class="pp-card pp-collab">
+            <img src="assets/img/People/SanketDiwale.png" class="pp-photo" alt="Sanket Diwale" loading="lazy">
+            <h4>Sanket Diwale</h4>
+            <p class="pp-inst">MIT, USA</p>
+            <a class="pp-li" href="https://www.linkedin.com/in/sanketdiwale/" aria-label="Sanket Diwale on LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
           </div>
-
-          <div class="col-lg-2 col-md-6">
-            <div class="member" data-aos="fade-up" data-aos-delay="700">
-              <img src="assets/img/People/Tixian_Wang.jpg" class="circular--landscape" alt="Tixian Wang" loading="lazy">
-              <div class="member-info">
-                <div class="member-info-content">
-                  <h4>Tixian Wang</h4>
-                  <span>UIUC, USA</span>
-                </div>
-              </div>
-            </div>
+        </div>
+        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+          <div class="pp-card pp-collab">
+            <img src="assets/img/People/Tixian_Wang.jpg" class="pp-photo" alt="Tixian Wang" loading="lazy">
+            <h4>Tixian Wang</h4>
+            <p class="pp-inst">UIUC, USA</p>
+            <a class="pp-li" href="https://www.linkedin.com/in/tixianw/" aria-label="Tixian Wang on LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
           </div>
-
-          <div class="col-lg-2 col-md-6">
-            <div class="member" data-aos="fade-up" data-aos-delay="800">
-              <img src="assets/img/People/Atreyee_Kundu.jpg" class="circular--landscape" alt="Atreyee Kundu" loading="lazy">
-              <div class="member-info">
-                <div class="member-info-content">
-                  <h4>Atreyee Kundu</h4>
-                  <span>IITKgp, India</span>
-                </div>
-              </div>
-            </div>
+        </div>
+        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+          <div class="pp-card pp-collab">
+            <img src="assets/img/People/Atreyee_Kundu.jpg" class="pp-photo" alt="Atreyee Kundu" loading="lazy">
+            <h4>Atreyee Kundu</h4>
+            <p class="pp-inst">IITKgp, India</p>
+            <a class="pp-li" href="https://www.linkedin.com/in/atreyee-kundu-89ab74203/" aria-label="Atreyee Kundu on LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
           </div>
-
-          <div class="col-lg-2 col-md-6">
-            <div class="member" data-aos="fade-up" data-aos-delay="900">
-              <img src="assets/img/People/Rolf_Findeisen.jpg" class="circular--landscape" alt="Rolf Findeisen" loading="lazy">
-              <div class="member-info">
-                <div class="member-info-content">
-                  <h4>Rolf Findeisen</h4>
-                  <span>TUD, Germany</span>
-                </div>
-              </div>
-            </div>
+        </div>
+        <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+          <div class="pp-card pp-collab">
+            <img src="assets/img/People/Rolf_Findeisen.jpg" class="pp-photo" alt="Rolf Findeisen" loading="lazy">
+            <h4>Rolf Findeisen</h4>
+            <p class="pp-inst">TUD, Germany</p>
+            <a class="pp-li" href="https://www.linkedin.com/in/rolf-findeisen-42271011/" aria-label="Rolf Findeisen on LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
           </div>
-
-
-        
-       </div>
+        </div>
       </div>
+    </div>
   </section>
     
 
