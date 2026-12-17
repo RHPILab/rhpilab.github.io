@@ -6,7 +6,7 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
   <title>Facilities – RHPI Lab, IIT Kharagpur</title>
-  <meta content="Robots and computing at RHPI Lab, IIT Kharagpur: SVAN M2 quadruped robot, TurtleBot3, Crazyflie and Drona Aviation drones, a lab GPU server and IIT Kharagpur HPC clusters." name="description">
+  <meta content="Robots and computing at RHPI Lab, IIT Kharagpur: SVAN M2 quadruped robot, WAVEGO, Petoi Bittle and MechDog quadrupeds, TurtleBot3 and Kuongshun AD118 ground robots, Crazyflie and Drona Aviation drones, a lab GPU server and IIT Kharagpur HPC clusters." name="description">
   <meta content="" name="keywords">
 
   
@@ -36,19 +36,26 @@
   <style>
     #fc-intro { padding: 30px 0 0; } #fc-intro .lead-in { font-size: 17px; color: #444; max-width: 860px; }
     #robots, #computation { padding: 50px 0; }
-    .fc-card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 15px rgba(0,0,0,.08); height: 100%; display: flex; flex-direction: column; }
-    .fc-card.feat { flex-direction: row; } .fc-card.feat .fc-img { flex: 0 0 42%; height: auto; min-height: 260px; }
-    .fc-img { height: 190px; background: #fff; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #eef1f4; }
-    .fc-img img { max-width: 90%; max-height: 170px; object-fit: contain; }
+    .fc-card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 15px rgba(0,0,0,.08); height: 100%; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .fc-card:hover { transform: translateY(-3px); box-shadow: 0 6px 22px rgba(0,0,0,.12); }
+    .fc-img { aspect-ratio: 4 / 3; background: #fff; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #eef1f4; overflow: hidden; }
+    .fc-img img { max-width: 88%; max-height: 88%; object-fit: contain; }
     .fc-photo img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
     .fc-icon { background: linear-gradient(135deg, #0c2340, #13406b 60%, #0f5f4a); border: 0; } .fc-icon i { font-size: 72px; color: #5ef0a0; }
-    .fc-body { padding: 18px 20px; }
+    .fc-body { padding: 18px 20px; display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
+    .fc-body ul { align-self: stretch; }
+    .fc-foot { margin-top: auto !important; padding-top: 6px; }
+    .fc-new { background: #18d26e; color: #fff; }
+    .fc-video { font-size: 14px; font-weight: 600; color: #13406b; } .fc-video:hover { color: #13a456; } .fc-video i { color: #e62117; margin-right: 4px; }
+    .fc-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -10px 0 28px; }
+    .fc-filter button { border: 1px solid #cfd8e3; background: #fff; color: #13406b; border-radius: 50px; padding: 6px 16px; font-size: 14px; font-weight: 600; }
+    .fc-filter button span { color: #8a97a6; font-weight: 400; margin-left: 2px; }
+    .fc-filter button.active, .fc-filter button:hover { background: #13406b; border-color: #13406b; color: #fff; } .fc-filter button.active span, .fc-filter button:hover span { color: #cfe3f5; }
     .fc-body h4 { font-size: 19px; font-weight: 700; margin: 8px 0; } .fc-body h4 a { color: #111; } .fc-body h4 a:hover { color: #18d26e; }
     .fc-body ul { padding-left: 18px; margin-bottom: 8px; font-size: 14px; color: #555; } .fc-body li { margin-bottom: 4px; }
     .fc-tag { display: inline-block; background: #e3f7ec; color: #13a456; font-size: 11px; font-weight: 700; text-transform: uppercase; border-radius: 50px; padding: 2px 10px; letter-spacing: .3px; }
     .fc-use { font-size: 14px; font-weight: 600; color: #13406b; margin: 0; }
     .fc-cta { text-align: center; margin-top: 30px; font-size: 16px; }
-    @media (max-width: 767px) { .fc-card.feat { flex-direction: column; } .fc-card.feat .fc-img { min-height: 190px; } }
   </style>
 </head>
 
@@ -127,27 +134,47 @@
     <section id="robots">
       <div class="container" data-aos="fade-up">
         <header class="section-header"><h3>Robots</h3></header>
-        <div class="row gy-4">
-          <div class="col-lg-6"><div class="fc-card feat">
-            <div class="fc-img fc-photo"><img src="assets/img/resources/svan_m2.webp" alt="Our SVAN M2 quadruped robot in the lab" loading="lazy"></div>
-            <div class="fc-body"><span class="fc-tag">Quadruped robot · new</span><h4><a href="https://xterrarobotics.com/svan-m2/">SVAN M2</a></h4><ul><li>India's first commercial quadruped robot, by xTerra Robotics</li><li>12 actuated joints, top speed 1.0 m/s, payload about 5 kg</li><li>Climbs stairs and slopes; omnidirectional walking</li><li>Onboard Raspberry Pi 4B (8 GB) with ROS; 240 Wh battery</li></ul><p class="fc-use">Used for: reinforcement learning and learning-based MPC for legged locomotion (<a href="./research_projects.html#iquap">IQuaP</a>)</p></div>
-          </div></div>
-          <div class="col-md-6 col-lg-3"><div class="fc-card">
-            <div class="fc-img"><img src="assets/img/resources/turtlebot3.png" alt="TurtleBot3 ground robot" loading="lazy"></div>
-            <div class="fc-body"><span class="fc-tag">Ground robot</span><h4><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/">TurtleBot3</a></h4><ul><li>SLAM and autonomous navigation</li><li>Teleoperation</li><li>Obstacle avoidance</li></ul></div>
-          </div></div>
-          <div class="col-md-6 col-lg-3"><div class="fc-card">
-            <div class="fc-img"><img src="assets/img/resources/crazyflie.png" alt="Crazyflie nano quadcopter" loading="lazy"></div>
-            <div class="fc-body"><span class="fc-tag">Nano quadcopter</span><h4><a href="https://www.bitcraze.io">Crazyflie</a></h4><ul><li>Open-source flight stack, well suited to learning-based control</li><li>Examples: <a href="https://www.bitcraze.io/2019/10/learning-to-seek-autonomous-source-seeking-using-deep-reinforcement-learning-onboard-a-crazyflie/">source seeking with deep RL</a>, <a href="https://www.bitcraze.io/2023/11/adaptive-cooperative-flight-for-transportation-using-crazyflies/">adaptive cooperative flight</a></li><li><a href="https://www.bitcraze.io/2023/08/an-overview-of-our-repositories/">Overview of the Crazyflie repositories</a></li></ul></div>
-          </div></div>
+        <div class="fc-filter" role="group" aria-label="Filter robots by type">
+          <button type="button" class="active" data-filter="all">All <span>9</span></button>
+          <button type="button" data-filter="legged">Legged <span>4</span></button>
+          <button type="button" data-filter="wheeled">Wheeled <span>2</span></button>
+          <button type="button" data-filter="aerial">Aerial <span>3</span></button>
         </div>
-        <div class="row gy-4 mt-1">
-          <div class="col-md-6 col-lg-3"><div class="fc-card">
-            <div class="fc-img"><img src="assets/img/resources/Guru.png" alt="Guru drone" loading="lazy"></div>
+        <div class="row gy-4">
+          <div class="col-md-6 col-lg-4 fc-item" data-type="legged"><div class="fc-card">
+            <div class="fc-img fc-photo"><img src="assets/img/resources/svan_m2.webp" alt="Our SVAN M2 quadruped robot in the lab" loading="lazy"></div>
+            <div class="fc-body"><span class="fc-tag">Quadruped · xTerra Robotics</span> <span class="fc-tag fc-new">New</span><h4><a href="https://xterrarobotics.com/svan-m2/">SVAN M2</a></h4><ul><li>India's first commercial quadruped robot</li><li>12 actuated joints, top speed 1.0 m/s, payload about 5 kg</li><li>Climbs stairs and slopes; omnidirectional walking</li><li>Onboard Raspberry Pi 4B (8 GB) with ROS; 240 Wh battery</li></ul><p class="fc-use fc-foot">Used for: reinforcement learning and learning-based MPC for legged locomotion (<a href="./research_projects.html#iquap">IQuaP</a>)</p></div>
+          </div></div>
+          <div class="col-md-6 col-lg-4 fc-item" data-type="legged"><div class="fc-card">
+            <div class="fc-img fc-photo"><img src="assets/img/resources/robot.jpeg" alt="Waveshare WAVEGO quadruped with a lidar mounted on top" loading="lazy"></div>
+            <div class="fc-body"><span class="fc-tag">Quadruped · Waveshare</span><h4><a href="https://www.waveshare.com/wiki/WAVEGO">WAVEGO</a></h4><ul><li>12-DOF bionic quadruped, assembled in the lab</li><li>Fitted with a lidar for mapping and navigation</li></ul><a class="fc-video fc-foot" href="https://www.youtube.com/watch?v=z37LLCch7Ho"><i class="bi bi-play-circle-fill" aria-hidden="true"></i> Watch: first run after assembly</a></div>
+          </div></div>
+          <div class="col-md-6 col-lg-4 fc-item" data-type="legged"><div class="fc-card">
+            <div class="fc-img fc-photo"><img src="assets/img/resources/petoi.jpg" alt="Petoi Bittle robot dog" loading="lazy"></div>
+            <div class="fc-body"><span class="fc-tag">Robot dog · Petoi</span><h4><a href="https://www.petoi.com/pages/bittle-open-source-bionic-robot-dog">Petoi Bittle</a></h4><ul><li>Open-source, palm-sized robot dog</li><li>Responds to voice commands and touch</li></ul><a class="fc-video fc-foot" href="https://www.youtube.com/watch?v=r3hGggQcM8Y"><i class="bi bi-play-circle-fill" aria-hidden="true"></i> Watch: voice commands and touch sensor</a></div>
+          </div></div>
+          <div class="col-md-6 col-lg-4 fc-item" data-type="legged"><div class="fc-card">
+            <div class="fc-img fc-photo"><img src="assets/img/resources/sanpyl.jpg" alt="Hiwonder MechDog robot dog with ultrasonic sensor" loading="lazy"></div>
+            <div class="fc-body"><span class="fc-tag">Robot dog · Hiwonder</span><h4><a href="https://www.hiwonder.com/products/mechdog">MechDog</a></h4><ul><li>AI robot dog driven by coreless servos, with inverse-kinematics gaits</li><li>Vision version: camera for AI vision tasks; ultrasonic sensor for obstacle detection</li><li>ESP32 controller, programmable in Python, Scratch and Arduino</li></ul></div>
+          </div></div>
+          <div class="col-md-6 col-lg-4 fc-item" data-type="wheeled"><div class="fc-card">
+            <div class="fc-img"><img src="assets/img/resources/turtlebot3.webp" alt="TurtleBot3 ground robot" loading="lazy"></div>
+            <div class="fc-body"><span class="fc-tag">Ground robot · ROBOTIS</span><h4><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/">TurtleBot3</a></h4><ul><li>SLAM and autonomous navigation</li><li>Teleoperation</li><li>Obstacle avoidance</li></ul></div>
+          </div></div>
+          <div class="col-md-6 col-lg-4 fc-item" data-type="wheeled"><div class="fc-card">
+            <div class="fc-img fc-photo"><img src="assets/img/resources/Kuongshun.jpg" alt="Kuongshun AD118 four-wheel robot car kit with ultrasonic sensor" loading="lazy"></div>
+            <div class="fc-body"><span class="fc-tag">Robot car kit · Kuongshun</span><h4>Kuongshun AD118</h4><ul><li>Four-wheel-drive robot car kit, Arduino based</li><li>Ultrasonic sensor on a servo for obstacle avoidance</li><li>Bluetooth module for wireless control</li></ul><a class="fc-video fc-foot" href="https://www.youtube.com/watch?v=2IKf773JGDk"><i class="bi bi-play-circle-fill" aria-hidden="true"></i> Watch: lesson 01</a></div>
+          </div></div>
+          <div class="col-md-6 col-lg-4 fc-item" data-type="aerial"><div class="fc-card">
+            <div class="fc-img"><img src="assets/img/resources/crazyflie.webp" alt="Crazyflie nano quadcopter" loading="lazy"></div>
+            <div class="fc-body"><span class="fc-tag">Nano quadcopter · Bitcraze</span><h4><a href="https://www.bitcraze.io">Crazyflie</a></h4><ul><li>Open-source flight stack, well suited to learning-based control</li><li>Examples: <a href="https://www.bitcraze.io/2019/10/learning-to-seek-autonomous-source-seeking-using-deep-reinforcement-learning-onboard-a-crazyflie/">source seeking with deep RL</a>, <a href="https://www.bitcraze.io/2023/11/adaptive-cooperative-flight-for-transportation-using-crazyflies/">adaptive cooperative flight</a></li><li><a href="https://www.bitcraze.io/2023/08/an-overview-of-our-repositories/">Overview of the Crazyflie repositories</a></li></ul></div>
+          </div></div>
+          <div class="col-md-6 col-lg-4 fc-item" data-type="aerial"><div class="fc-card">
+            <div class="fc-img"><img src="assets/img/resources/Guru.webp" alt="Guru drone" loading="lazy"></div>
             <div class="fc-body"><span class="fc-tag">Drone · Drona Aviation</span><h4><a href="https://www.dronaaviation.com/product/guru/">Guru</a></h4><ul><li>Programmable flight controller</li><li>Integrates multiple sensors</li></ul></div>
           </div></div>
-          <div class="col-md-6 col-lg-3"><div class="fc-card">
-            <div class="fc-img"><img src="assets/img/resources/pluto.png" alt="Pluto X nano drone" loading="lazy"></div>
+          <div class="col-md-6 col-lg-4 fc-item" data-type="aerial"><div class="fc-card">
+            <div class="fc-img"><img src="assets/img/resources/pluto.webp" alt="Pluto X nano drone" loading="lazy"></div>
             <div class="fc-body"><span class="fc-tag">Nano drone · Drona Aviation</span><h4><a href="https://www.dronaaviation.com/plutox/">Pluto X</a></h4><ul><li>Programmable, with a 10-DOF sensor suite</li><li>Expansion I/O: 16 GPIOs, 2 DAC channels, 2 UARTs, 11 timer channels</li><li>4 MOSFET and 4 H-bridge drivers for add-ons</li></ul></div>
           </div></div>
         </div>
@@ -168,7 +195,7 @@
           </div></div>
           <div class="col-md-6 col-lg-4"><div class="yt-card">
             <div class="yt-frame" data-yt="2IKf773JGDk" data-title="Kuongshun AD118: lesson 01"><a href="https://www.youtube.com/watch?v=2IKf773JGDk">Watch on YouTube</a></div>
-            <div class="yt-body"><span class="yt-tag">Robot kit · Kuongshun</span><h5>Kuongshun AD118: lesson 01</h5></div>
+            <div class="yt-body"><span class="yt-tag">Robot car kit · Kuongshun</span><h5>Kuongshun AD118: lesson 01</h5></div>
           </div></div>
         </div>
         <div class="yt-more"><a href="https://www.youtube.com/@rhpilab"><i class="bi bi-youtube" aria-hidden="true"></i> More on our YouTube channel</a></div>
@@ -192,7 +219,7 @@
             <div class="fc-body"><span class="fc-tag">Institute HPC</span><h4>Shakti DGX cluster, IIT Kharagpur</h4><ul><li>NVIDIA DGX cluster</li><li>Up to 4 GPU nodes and 50 GB storage</li></ul></div>
           </div></div>
           <div class="col-md-6 col-lg-3"><div class="fc-card">
-            <div class="fc-img"><img src="assets/img/resources/Param_shakti.jpg" alt="ParamShakti supercomputer" loading="lazy"></div>
+            <div class="fc-img fc-photo"><img src="assets/img/resources/Param_shakti.jpg" alt="ParamShakti supercomputer" loading="lazy"></div>
             <div class="fc-body"><span class="fc-tag">Institute HPC</span><h4><a href="https://hpc.iitkgp.ac.in/HPCF/paramShakti">ParamShakti, IIT Kharagpur</a></h4><ul><li>Intel Xeon Skylake processors</li><li>NVIDIA Tesla V100 GPUs</li></ul></div>
           </div></div>
         </div>
@@ -312,6 +339,15 @@
   <!-- Template Main JS File -->
   <script src="assets/js/main.js"></script>
 
+  <script>
+    document.querySelectorAll('.fc-filter button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.dataset.filter;
+        document.querySelectorAll('.fc-filter button').forEach(function (b) { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn); });
+        document.querySelectorAll('#robots .fc-item').forEach(function (el) { el.style.display = (f === 'all' || el.dataset.type === f) ? '' : 'none'; });
+      });
+    });
+  </script>
 </body>
 
 </html>
